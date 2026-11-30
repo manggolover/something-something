@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algebra &amp; Exponents Practice</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --good: #059669;
+    --bad: #dc2626;
+    --tip: #fef3c7;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), #7c3aed);
+    color: white;
+    padding: 28px 20px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.9rem; }
+  header p { margin: 0; opacity: 0.9; }
+  nav.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .tab-btn {
+    border: none;
+    background: #eef2ff;
+    color: var(--primary-dark);
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .tab-btn.active { background: var(--primary); color: white; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .card h2 { margin-top: 0; font-size: 1.3rem; }
+  .question-num { font-weight: 700; color: var(--primary); }
+  .question-text { white-space: pre-line; margin: 8px 0 14px; }
+  .options { display: grid; gap: 8px; }
+  .opt {
+    text-align: left;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text);
+    transition: 0.15s;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--primary); background: #f5f3ff; }
+  .opt.correct { border-color: var(--good); background: #ecfdf5; }
+  .opt.wrong { border-color: var(--bad); background: #fef2f2; }
+  .opt:disabled { cursor: default; }
+  .feedback { margin-top: 10px; font-weight: 600; }
+  .feedback.good { color: var(--good); }
+  .feedback.bad { color: var(--bad); }
+  .btn {
+    margin-top: 12px;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .btn.secondary { background: #6b7280; }
+  .btn:hover { background: var(--primary-dark); }
+  .explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    background: #f9fafb;
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+  }
+  .explanation.show { display: block; }
+  .explanation ol { margin: 6px 0 0 18px; padding: 0; }
+  .explanation li { margin-bottom: 4px; }
+  .essay .answer-box { margin-top: 10px; }
+  .score-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--card);
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .note {
+    background: #fff7ed;
+    border-left: 4px solid #f97316;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-size: 0.95rem;
+  }
+  .tip-card { background: var(--tip); }
+  .tip-card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .tip-card p { margin: 0 0 14px; }
+  .tip-card:last-child { margin-bottom: 0; }
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .formula {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-family: Consolas, monospace;
+    font-size: 0.95rem;
+  }
+  .formula strong { display: block; font-family: system-ui, sans-serif; margin-bottom: 4px; }
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Algebra &amp; Exponents Practice</h1>
+  <p>GOOOOOON</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-target="start">Start Here</button>
+  <button class="tab-btn" data-target="mc">Multiple Choice</button>
+  <button class="tab-btn" data-target="essay">Essay Questions</button>
+  <button class="tab-btn" data-target="tips">Tips &amp; Tricks</button>
+</nav>
+
+<main>
+
+
+  <section id="start" class="section active">
+    <div class="card">
+      <h2>Welcome!</h2>
+      <p>This site has 25 multiple-choice questions and 15 essay questions. Each one comes with a clear explanation written for beginners.</p>
+      <p><strong>How to use it:</strong></p>
+      <ol>
+        <li>Try the question on scratch paper first.</li>
+        <li>Pick an answer. You will see right away if it is correct.</li>
+        <li>Press <em>Show explanation</em> to see each step.</li>
+        <li>Use the <em>Tips &amp; Tricks</em> tab whenever you feel stuck.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>Key Formulas to Remember</h2>
+      <div class="formula-grid">
+        <div class="formula"><strong>Exponent rules</strong>aᵐ × aⁿ = aᵐ⁺ⁿ<br>aᵐ ÷ aⁿ = aᵐ⁻ⁿ<br>(aᵐ)ⁿ = aᵐⁿ<br>a⁰ = 1<br>a⁻ⁿ = 1/aⁿ</div>
+        <div class="formula"><strong>Square roots</strong>√a × √b = √(ab)<br>√48 = 4√3<br>a√b ± c√b = (a ± c)√b</div>
+        <div class="formula"><strong>Difference of squares</strong>(a + b)(a − b) = a² − b²</div>
+        <div class="formula"><strong>Speed formula</strong>distance = speed × time<br>time = distance ÷ speed</div>
+        <div class="formula"><strong>Rational denominator</strong>1/(√a + √b) = (√a − √b)/(a − b)</div>
+        <div class="formula"><strong>Factoring</strong>ax² + bx + c: find two numbers that multiply to a·c and add to b</div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="mc" class="section">
+    <div class="score-bar">
+      <span>Score: <strong id="score">0</strong> / <span id="answered">0</span> answered</span>
+      <button class="btn secondary" onclick="resetMC()">Reset</button>
+    </div>
+    <div id="mc-list"></div>
+  </section>
+
+
+  <section id="essay" class="section">
+    <div id="essay-list"></div>
+  </section>
+
+
+  <section id="tips" class="section">
+    <div class="card tip-card">
+      <h3>1. Read the question twice</h3>
+      <p>Underline the key words, such as "dari" (from), "paling sederhana" (simplest form), or "rasional" (rational). They tell you what to do.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>2. "A dari B" means B − A</h3>
+      <p>"Kurangkan A dari B" means B minus A. The number after "dari" is the one you start with.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>3. Same base? Compare exponents.</h3>
+      <p>If both sides have the same base, such as 2, 3, or 5, you can drop the base and compare the powers. Example: 2^(3x−1) = 2⁷ means 3x − 1 = 7.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>4. Turn big numbers into powers</h3>
+      <p>Write numbers as products of prime factors. For example, 49³ = (7²)³ = 7⁶ and 343 = 7³.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>5. Remove square roots from the bottom</h3>
+      <p>Multiply the top and bottom by the conjugate. Example: 1/(√7 + √3) × (√7 − √3)/(√7 − √3). The bottom becomes 7 − 3 = 4.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>6. Simplify radicals first</h3>
+      <p>Break a root into a perfect square times something else. √48 = √(16 · 3) = 4√3. Then you can add and subtract like terms.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>7. Use a variable for unknown ages or amounts</h3>
+      <p>Write "ayah = x" and "anak = y" before writing equations. This makes word problems much easier to solve.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>8. Check with a simple number</h3>
+      <p>After you find an answer, substitute a number back into the original problem to see if both sides match.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>9. Watch for the minus sign</h3>
+      <p>When subtracting a whole expression, change the sign of every term inside the brackets. −(4p − 7q + 5r) = −4p + 7q − 5r.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>10. Work-rate and proportion problems</h3>
+      <p>Multiply workers × days to get the total work. If the job is done faster, the same total work is divided by fewer days.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>11. If your answer is not an option</h3>
+      <p>Recheck your steps first. If you are confident, the answer key may contain a typo. Choose the closest option and note the difference.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+
+const mcQuestions = [
+  { q: "1. Hasil pengurangan 4p − 7q + 5r dari 9p − 2q − 3r adalah ....",
+    opts: ["5p + 5q − 8r", "5p − 9q + 2r", "−5p − 5q + 8r", "13p − 9q + 2r"], ans: 0,
+    steps: ["\"A dari B\" means B − A, so we compute (9p − 2q − 3r) − (4p − 7q + 5r).", "Remove the brackets by changing every sign inside: 9p − 2q − 3r − 4p + 7q − 5r.", "Combine like terms: 5p + 5q − 8r."] },
+  { q: "2. Bentuk sederhana dari 3m(2m − 4n) − 2(m² − 5mn + 3n²) adalah ....",
+    opts: ["4m² − 2mn − 6n²", "4m² − 22mn + 6n²", "8m² − 2mn − 6n²", "4m² − 7mn − 3n²"], ans: 0,
+    steps: ["Expand 3m(2m − 4n) = 6m² − 12mn.", "Expand −2(m² − 5mn + 3n²) = −2m² + 10mn − 6n².", "Add: 4m² − 2mn − 6n²."] },
+  { q: "3. Papan kayu panjang 12/(√7 + √3) meter. Bentuk rasional panjangnya adalah ....",
+    opts: ["3(√7 − √3) meter", "4(√7 − √3) meter", "3(√7 + √3) meter", "6(√7 − √3) meter"], ans: 0,
+    steps: ["Multiply the top and bottom by the conjugate (√7 − √3).", "Bottom: (√7 + √3)(√7 − √3) = 7 − 3 = 4.", "Top: 12(√7 − √3). Divide by 4: 3(√7 − √3)."] },
+  { q: "4. Bentuk sederhana dari (16³ × 27²) / (8² × 9⁴) adalah ....",
+    opts: ["2⁶ × 3⁻²", "2¹⁸ × 3²", "2⁶ × 3²", "2¹⁰ × 3⁻²"], ans: 0,
+    steps: ["Write each number as a power of 2 or 3: 16³ = 2¹², 27² = 3⁶, 8² = 2⁶, 9⁴ = 3⁸.", "Top: 2¹² × 3⁶. Bottom: 2⁶ × 3⁸.", "Subtract the exponents: 2⁶ × 3⁻²."] },
+  { q: "5. Proyek renovasi selesai dalam 24 hari dengan 15 pekerja. Agar selesai dalam 18 hari, banyaknya pekerja tambahan adalah ....",
+    opts: ["15 orang", "10 orang", "20 orang", "5 orang"], ans: 3,
+    steps: ["Total work = 15 × 24 = 360 worker-days.", "Workers needed for 18 days = 360 ÷ 18 = 20.", "Extra workers = 20 − 15 = 5."] },
+  { q: "6. Titik Q terletak di antara P dan R. PQ = (4x − 3) cm, QR = (2x + 7) cm, PR = 58 cm. Selisih PQ dan QR adalah ....",
+    opts: ["5 cm", "8 cm", "12 cm", "14 cm"], ans: 1,
+    steps: ["Since Q is between P and R: PQ + QR = PR, so (4x − 3) + (2x + 7) = 58.", "6x + 4 = 58, so x = 9.", "PQ = 33 cm, QR = 25 cm. Difference = 8 cm."] },
+  { q: "7. Diketahui 3^p × 3^q = 729 dan p = q + 2. Nilai p × q adalah ....",
+    opts: ["6", "8", "12", "16"], ans: 1,
+    steps: ["729 = 3⁶, so 3^(p+q) = 3⁶ and p + q = 6.", "Substitute p = q + 2: (q + 2) + q = 6, so q = 2 and p = 4.", "p × q = 4 × 2 = 8."] },
+  { q: "8. Bentuk sederhana dari (3x² + 5x − 2) / (9x² − 1) adalah ....",
+    opts: ["(x − 2)/(3x − 1)", "(x + 2)/(3x − 1)", "(3x − 1)/(x + 2)", "(x + 2)/(3x + 1)"], ans: 3,
+    steps: ["Factor the top: 3x² + 5x − 2 = (3x − 1)(x + 2).", "Factor the bottom (difference of squares): 9x² − 1 = (3x − 1)(3x + 1).", "Cancel (3x − 1): (x + 2)/(3x + 1)."] },
+  { q: "9. Selisih umur ayah dan anak adalah 28 tahun. Jika umur ayah tiga kali umur anaknya, jumlah umur mereka 5 tahun lagi adalah ....",
+    opts: ["56 tahun", "61 tahun", "66 tahun", "70 tahun"], ans: 2,
+    steps: ["Let ayah = x and anak = y.", "x − y = 28 and x = 3y, so 3y − y = 28, giving y = 14 and x = 42.", "In 5 years: (42 + 5) + (14 + 5) = 66."] },
+  { q: "10. Bentuk rasional dari 18/√6 m² adalah ....",
+    opts: ["3√6 m²", "6√3 m²", "2√6 m²", "3√3 m²"], ans: 0,
+    steps: ["Multiply by √6/√6: 18√6 / 6.", "18/6 = 3, so the result is 3√6."] },
+  { q: "11. Sifat operasi bilangan berpangkat yang benar adalah ....",
+    opts: ["(5³)⁴ = 5⁷", "4⁵ × 4⁻² = 4³", "6⁸ : 6² = 6⁴", "2³ + 2³ = 2⁶"], ans: 1,
+    steps: ["Check each option.", "(5³)⁴ = 5¹² (not 5⁷). 6⁸ : 6² = 6⁶ (not 6⁴). 2³ + 2³ = 16, but 2⁶ = 64.", "4⁵ × 4⁻² = 4³ is correct."] },
+  { q: "12. Hasil dari (2y + 3)/4 − (y − 5)/6 adalah ....",
+    opts: ["(4y + 19)/12", "(4y − 1)/12", "(8y + 19)/12", "(4y + 1)/12"], ans: 0,
+    steps: ["Use 12 as the common denominator: 3(2y + 3) − 2(y − 5), all over 12.", "= (6y + 9 − 2y + 10)/12.", "= (4y + 19)/12."] },
+  { q: "13. Bentuk pemfaktoran yang ekuivalen dengan 6x² + 11x − 10 adalah ....\n(1) (3x − 2)(2x + 5)\n(2) (6x − 4)(x + 5/2)\n(3) (3x + 5)(2x − 2)\n(4) 2(3x − 2)(x + 5/2)",
+    opts: ["(1), (3), dan (4)", "(1) dan (3) saja", "(2) dan (3) saja", "(1), (2), dan (4)"], ans: 3,
+    steps: ["First factor: 6x² + 11x − 10 = (3x − 2)(2x + 5).", "(1) is the same, so it is correct.", "(2) = 2(3x − 2) · ½(2x + 5) = (3x − 2)(2x + 5), correct.", "(3) = 6x² + 4x − 10, which is wrong.", "(4) = 2 · ½ · (3x − 2)(2x + 5) = (3x − 2)(2x + 5), correct.", "So the correct statements are (1), (2), and (4)."] },
+  { q: "14. Hasil dari 49³ × 343⁴ dalam bentuk pangkat dengan basis 7 adalah ....",
+    opts: ["7¹²", "7¹⁸", "7²⁴", "7³⁶"], ans: 1,
+    steps: ["49³ = (7²)³ = 7⁶.", "343⁴ = (7³)⁴ = 7¹².", "7⁶ × 7¹² = 7¹⁸."] },
+  { q: "15. Jika −4k + 9 dikurangkan dari 6k − 5, hasilnya adalah ....",
+    opts: ["10k − 14", "−10k + 14", "2k + 4", "10k + 4"], ans: 0,
+    steps: ["Compute (6k − 5) − (−4k + 9).", "= 6k − 5 + 4k − 9.", "= 10k − 14."] },
+  { q: "16. Bentuk sederhana dari 5(3p − 2q) − 3(4p − 5q) adalah ....",
+    opts: ["3p − 25q", "27p + 5q", "3p + 5q", "3p − 5q"], ans: 2,
+    steps: ["Expand: 15p − 10q − 12p + 15q.", "Combine: 3p + 5q."] },
+  { q: "17. Jika 64^(2n−4) = (−13)⁰, nilai n adalah ....",
+    opts: ["0", "1", "2", "4"], ans: 2,
+    steps: ["Any nonzero number to the power 0 equals 1, so (−13)⁰ = 1.", "64 = 2⁶, so 64^(2n−4) = 2^(6(2n−4)).", "We need 6(2n − 4) = 0, so 2n − 4 = 0 and n = 2."] },
+  { q: "18. Perhatikan pernyataan berikut:\n(1) 8³ × 4⁵ = 2¹⁹\n(2) aᵖ : aᑫ = aᵖ⁻ᑫ (a ≠ 0)\n(3) 5⁻² × 5⁻³ = 1/5⁶\n(4) (x³y²)⁴ = x¹²y⁸\nPernyataan yang benar adalah ....",
+    opts: ["(1), (2), dan (3)", "(1) dan (3) saja", "(1), (2), dan (4)", "(2), (3), dan (4)"], ans: 2,
+    steps: ["(1) 8³ × 4⁵ = 2⁹ × 2¹⁰ = 2¹⁹, correct.", "(2) Dividing powers with the same base subtracts exponents, correct.", "(3) 5⁻² × 5⁻³ = 5⁻⁵ = 1/5⁵, not 1/5⁶, so it is wrong.", "(4) (x³y²)⁴ = x¹²y⁸, correct.", "The correct statements are (1), (2), and (4)."] },
+  { q: "19. Diketahui 2^(3x−1) = 128. Nilai dari 2x + 3 adalah ....",
+    opts: ["6", "7", "8", "10"], ans: 2,
+    steps: ["128 = 2⁷, so 3x − 1 = 7, giving x = 8/3.", "2x + 3 = 16/3 + 3 = 25/3 ≈ 8.33.", "NOTE: 25/3 is not an option. The closest is 8 (C), but the answer key may have an error."], note: true },
+  { q: "20. Bentuk paling sederhana dari (12a⁴b⁻²c⁵) / (18a³b³c²) adalah ....",
+    opts: ["2a³c³ / (3b⁵)", "2c³ / (3a³b⁵)", "2b⁵c³ / (3a³)", "3c³ / (2a³b⁵)"], ans: 0,
+    steps: ["Simplify the number: 12/18 = 2/3.", "a: a⁴ ÷ a³ = a¹ = a.", "b: b⁻² ÷ b³ = b⁻⁵ = 1/b⁵.", "c: c⁵ ÷ c² = c³.", "Result: 2ac³ / (3b⁵).", "NOTE: No option matches exactly. Option A (2a³c³/3b⁵) is closest, but the correct power of a is 1, not 3. The answer key may have an error."], note: true },
+  { q: "21. Hasil dari 3√48 − 2√27 + √75 adalah ....",
+    opts: ["9√3", "10√3", "11√3", "23√3"], ans: 2,
+    steps: ["Simplify each root: √48 = 4√3, √27 = 3√3, √75 = 5√3.", "3(4√3) − 2(3√3) + 5√3 = 12√3 − 6√3 + 5√3.", "= 11√3."] },
+  { q: "22. Hasil perkalian (2√5 + 3)(2√5 − 3) adalah ....",
+    opts: ["1", "11", "17", "29"], ans: 1,
+    steps: ["This is the difference of squares: (a + b)(a − b) = a² − b².", "(2√5)² − 3² = 20 − 9 = 11."] },
+  { q: "23. Jarak rata-rata planet ke bintang 1,5 × 10⁸ km. Kecepatan cahaya 3 × 10⁵ km/detik. Waktu cahaya dari bintang ke planet adalah ....",
+    opts: ["50 detik", "500 detik", "2.000 detik", "5.000 detik"], ans: 1,
+    steps: ["Use time = distance ÷ speed.", "(1.5 × 10⁸) ÷ (3 × 10⁵) = 0.5 × 10³ = 500 seconds."] },
+  { q: "24. Mobil boks dengan kapasitas 1.200 kg. Berat mobil 140 kg. Setiap kotak 35 kg. Banyak kotak maksimal yang dapat diangkut adalah ....",
+    opts: ["29 kotak", "30 kotak", "31 kotak", "34 kotak"], ans: 1,
+    steps: ["Remaining capacity = 1,200 − 140 = 1,060 kg.", "1,060 ÷ 35 ≈ 30.3.", "Only whole boxes count, so the answer is 30."] },
+  { q: "25. Sewa lapangan futsal: biaya tetap Rp50.000 + Rp85.000 per jam. Total yang dibayar Rp390.000 untuk h jam. Model matematika dan lama sewa adalah ....",
+    opts: ["85.000h + 50.000 = 390.000; 4 jam", "50.000h + 85.000 = 390.000; 4 jam", "85.000h − 50.000 = 390.000; 5 jam", "135.000h = 390.000; 3 jam"], ans: 0,
+    steps: ["Total cost = fixed cost + hourly cost: 85.000h + 50.000 = 390.000.", "85.000h = 340.000, so h = 4 hours."] }
+];
+
+
+const essays = [
+  { q: "1. A pool is a rectangle with length (6 + √12) m and width (4 + √3) m.\na) Find the perimeter in simplest form.\nb) Find the area in simplest form.",
+    steps: ["Rewrite √12 = 2√3, so length = 6 + 2√3.", "a) Perimeter = 2(length + width) = 2(10 + 3√3) = 20 + 6√3 m.", "b) Area = (6 + 2√3)(4 + √3) = 24 + 6√3 + 8√3 + 6 = 30 + 14√3 m²."],
+    ans: "a) 20 + 6√3 m     b) 30 + 14√3 m²" },
+  { q: "2. A rectangular garden has area (3x² + 14x − 24) m². Its length is (3x − 4) m. Find the width.",
+    steps: ["Factor the area: 3x² + 14x − 24 = (3x − 4)(x + 6).", "Width = area ÷ length = (x + 6) m."],
+    ans: "(x + 6) m" },
+  { q: "3. Daniel cycles to the park at 12 km/h. He returns home at 18 km/h. The total cycling time is 50 minutes. Find the distance.",
+    steps: ["Let the distance be d km. Convert 50 minutes to 5/6 hour.", "d/12 + d/18 = 5/6. Multiply everything by 36: 3d + 2d = 30.", "5d = 30, so d = 6 km."],
+    ans: "6 km" },
+  { q: "4. Ibu Rina has batik cloth of area 24√3 dm². It is cut into (3 + √3) equal pieces. Find the area of each piece in simplest rational form.",
+    steps: ["Area of each piece = 24√3 / (3 + √3).", "Multiply by the conjugate (3 − √3)/(3 − √3). The bottom becomes 9 − 3 = 6.", "Top: 24√3(3 − √3) = 72√3 − 72. Divide by 6: 12√3 − 12."],
+    ans: "12√3 − 12 dm² (≈ 8.78 dm²)" },
+  { q: "5. An olympiad has 40 questions. A correct answer gives +4, a wrong answer gives −2, and an unanswered question gives −1.\na) Michelle: 28 correct, 7 wrong, 5 unanswered.\nb) Kevin: 31 correct, 4 unanswered, 5 wrong.",
+    steps: ["Model: score = 4(correct) + (−2)(wrong) + (−1)(unanswered).", "a) 4(28) − 2(7) − 1(5) = 112 − 14 − 5 = 93.", "b) 4(31) − 2(5) − 1(4) = 124 − 10 − 4 = 110."],
+    ans: "a) 4(28) − 2(7) − 1(5) = 93     b) 4(31) − 2(5) − 1(4) = 110" },
+  { q: "6. Evaluate: 27^(2/3) + 16^(3/4) − (1/5)^(−2).",
+    steps: ["27^(2/3) = (∛27)² = 3² = 9.", "16^(3/4) = (⁴√16)³ = 2³ = 8.", "(1/5)^(−2) = 5² = 25.", "9 + 8 − 25 = −8."],
+    ans: "−8" },
+  { q: "7. Write in positive exponents and simplify: ( 4x⁻³y⁵z² / (12x²y⁻¹z⁴) )²",
+    steps: ["Simplify inside: 4/12 = 1/3. x: x⁻³⁻² = x⁻⁵. y: y⁵⁺¹ = y⁶. z: z²⁻⁴ = z⁻².", "Inside = (1/3)x⁻⁵y⁶z⁻².", "Square: (1/9)x⁻¹⁰y¹²z⁻⁴ = y¹² / (9x¹⁰z⁴)."],
+    ans: "y¹² / (9x¹⁰z⁴)" },
+  { q: "8. Find x: 25^(x + 2) = 125^(2x − 4).",
+    steps: ["Write both sides with base 5: 25 = 5², 125 = 5³.", "5^(2(x+2)) = 5^(3(2x−4)).", "2x + 4 = 6x − 12, so 16 = 4x, giving x = 4."],
+    ans: "x = 4" },
+  { q: "9. Simplify: 10/(√8 − √3) − 2√18 + √12.",
+    steps: ["Rationalize: 10/(√8 − √3) = 10(√8 + √3)/5 = 2√8 + 2√3 = 4√2 + 2√3.", "2√18 = 2 · 3√2 = 6√2.", "√12 = 2√3.", "Total: 4√2 + 2√3 − 6√2 + 2√3 = 4√3 − 2√2."],
+    ans: "4√3 − 2√2" },
+  { q: "10. A right triangle has legs (3√2 + 1) cm and (3√2 − 1) cm. Find the hypotenuse in simplest form.",
+    steps: ["Use Pythagoras: c² = a² + b².", "(3√2 + 1)² = 18 + 6√2 + 1 = 19 + 6√2.", "(3√2 − 1)² = 19 − 6√2.", "Sum = 38, so c = √38 cm."],
+    ans: "√38 cm" },
+  { q: "11. In a school shop, 3 notebooks and 2 pens cost Rp23,000. A notebook costs Rp1,000 more than a pen. Find the price of each.",
+    steps: ["Let a pen = p. Then a notebook = p + 1,000.", "3(p + 1,000) + 2p = 23,000.", "5p + 3,000 = 23,000, so p = 4,000.", "Notebook = 5,000."],
+    ans: "Notebook: Rp5,000    Pen: Rp4,000" },
+  { q: "12. Simplify: (x² − 16)/(2x² + 7x − 4) : (x + 4)/(2x − 1).",
+    steps: ["Division becomes multiplication by the reciprocal.", "Factor: x² − 16 = (x − 4)(x + 4). 2x² + 7x − 4 = (2x − 1)(x + 4).", "Cancel (x + 4) and (2x − 1): (x − 4)/(x + 4)."],
+    ans: "(x − 4)/(x + 4)" },
+  { q: "13. A dormitory has food for 36 residents for 20 days. After 5 days, 6 residents leave for good. How many more days will the food last?",
+    steps: ["Total food = 36 × 20 = 720 person-days.", "Used in 5 days = 36 × 5 = 180, so 540 remains.", "30 residents remain: 540 ÷ 30 = 18 days."],
+    ans: "18 more days" },
+  { q: "14. A photo is a rectangle with length (3x + 5) cm and width (2x − 1) cm. Its perimeter is at most 58 cm, and x > ½. Find the range of x and the maximum size.",
+    steps: ["Perimeter = 2[(3x + 5) + (2x − 1)] = 10x + 8 ≤ 58.", "10x ≤ 50, so x ≤ 5.", "Combined with x > ½: ½ < x ≤ 5.", "At x = 5: length = 20 cm and width = 9 cm."],
+    ans: "½ < x ≤ 5; maximum size 20 cm × 9 cm" },
+  { q: "15. A bacteria doubles every 20 minutes. At 08.00 there are 50 bacteria. How many are there at 10.20 the same day?",
+    steps: ["From 08.00 to 10.20 is 140 minutes.", "140 ÷ 20 = 7 doublings.", "50 × 2⁷ = 50 × 128 = 6,400."],
+    ans: "6,400 bacteria" }
+];
+
+let score = 0, answered = 0;
+const mcList = document.getElementById("mc-list");
+
+function renderMC() {
+  mcList.innerHTML = "";
+  mcQuestions.forEach((item, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const labels = ["A", "B", "C", "D"];
+    let html = `<div class="question-num">Question ${i + 1}</div>
+      <div class="question-text">${escapeHtml(item.q.replace(/^\d+\.\s*/, ""))}</div>
+      <div class="options">`;
+    item.opts.forEach((o, j) => {
+      html += `<button class="opt" data-q="${i}" data-o="${j}">${labels[j]}. ${escapeHtml(o)}</button>`;
+    });
+    html += `</div>
+      <div class="feedback" id="fb-${i}"></div>
+      <button class="btn secondary" onclick="toggleExp(${i})">Show explanation</button>
+      <div class="explanation" id="exp-${i}">
+        <strong>Step-by-step:</strong>
+        <ol>${item.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+      </div>`;
+    card.innerHTML = html;
+    mcList.appendChild(card);
+  });
+}
+
+mcList.addEventListener("click", e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  const qi = +btn.dataset.q, oi = +btn.dataset.o;
+  const item = mcQuestions[qi];
+  const card = btn.closest(".card");
+  const all = card.querySelectorAll(".opt");
+  all.forEach(b => b.disabled = true);
+  const fb = document.getElementById(`fb-${qi}`);
+  answered++;
+  if (oi === item.ans) {
+    btn.classList.add("correct");
+    score++;
+    fb.textContent = "Correct! 🎉";
+    fb.className = "feedback good";
+  } else {
+    btn.classList.add("wrong");
+    all[item.ans].classList.add("correct");
+    fb.textContent = `Not quite. The answer is ${["A","B","C","D"][item.ans]}.`;
+    fb.className = "feedback bad";
+  }
+  document.getElementById("score").textContent = score;
+  document.getElementById("answered").textContent = answered;
+});
+
+function toggleExp(i) {
+  document.getElementById(`exp-${i}`).classList.toggle("show");
+}
+
+function resetMC() {
+  score = 0; answered = 0;
+  document.getElementById("score").textContent = 0;
+  document.getElementById("answered").textContent = 0;
+  renderMC();
+}
+
+
+const essayList = document.getElementById("essay-list");
+essays.forEach((item, i) => {
+  const card = document.createElement("div");
+  card.className = "card essay";
+  card.innerHTML = `
+    <div class="question-num">Essay ${i + 1}</div>
+    <div class="question-text">${escapeHtml(item.q.replace(/^\d+\.\s*/, ""))}</div>
+    <button class="btn secondary" onclick="document.getElementById('ea-${i}').classList.toggle('show')">Show solution</button>
+    <div class="explanation" id="ea-${i}">
+      <strong>Step-by-step:</strong>
+      <ol>${item.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+      <p><strong>Final answer:</strong> ${escapeHtml(item.ans)}</p>
+    </div>`;
+  essayList.appendChild(card);
+});
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+document.addEventListener("contextmenu", event => event.preventDefault());
+
+document.addEventListener("keydown", event => {
+  const key = event.key.toLowerCase();
+  const modifier = event.ctrlKey || event.metaKey;
+  const inspectShortcut =
+    event.key === "F12" ||
+    (modifier && key === "u") ||
+    ((event.ctrlKey && event.shiftKey) || (event.metaKey && event.altKey)) &&
+      ["i", "j", "c"].includes(key);
+
+  if (inspectShortcut) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+}, true);
+
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.target).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+renderMC();
+</script>
+</body>
+</html>
