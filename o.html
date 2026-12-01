@@ -1,0 +1,1453 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bio Thingamabab (English)</title>
+<style>
+  :root {
+    --bg: #f0fdf4;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #047857;
+    --primary-dark: #065f46;
+    --accent: #0ea5e9;
+    --good: #059669;
+    --bad: #dc2626;
+    --tip: #fef9c3;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    padding: 28px 20px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.9rem; }
+  header p { margin: 0; opacity: 0.92; }
+  .lang-switch {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    opacity: 0.95;
+  }
+  .lang-switch a { color: #ffffff; font-weight: 700; text-decoration: underline; }
+  .lang-switch .current { font-weight: 700; }
+  nav.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 16px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .tab-btn, .chip {
+    border: none;
+    background: #d1fae5;
+    color: var(--primary-dark);
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.93rem;
+    font-weight: 600;
+  }
+  .tab-btn.active, .chip.active { background: var(--primary); color: white; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .card h2 { margin-top: 0; font-size: 1.3rem; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .card ul { margin: 6px 0 0 20px; padding: 0; }
+  .card li { margin-bottom: 6px; }
+  .card ol { margin: 6px 0 0 20px; padding: 0; }
+  .card ol li { margin-bottom: 6px; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .topic-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .topic-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .topic-thumb {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+  }
+  .btn {
+    margin-top: auto;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    align-self: flex-start;
+    font-family: inherit;
+    font-size: 0.93rem;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn.secondary { background: #6b7280; }
+  .btn.secondary:hover { background: #4b5563; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .btn-row .btn { margin-top: 0; }
+  .filter-row, .score-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--card);
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .filter-row { justify-content: center; }
+  .question-num { font-weight: 700; color: var(--primary); font-size: 0.92rem; }
+  .topic-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-left: 6px;
+    font-weight: 600;
+  }
+  .question-text { white-space: pre-line; margin: 8px 0 14px; }
+  .q-fig {
+    margin: 0 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f8fafc;
+    overflow: hidden;
+    max-width: 560px;
+  }
+  .q-fig a { display: block; cursor: zoom-in; }
+  .q-fig img { display: block; width: 100%; height: auto; }
+  .q-fig a:hover img { opacity: 0.9; }
+  .q-fig figcaption {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  .options { display: grid; gap: 8px; }
+  .opt {
+    text-align: left;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text);
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--primary); background: #ecfdf5; }
+  .opt.correct { border-color: var(--good); background: #ecfdf5; }
+  .opt.wrong { border-color: var(--bad); background: #fef2f2; }
+  .opt:disabled { cursor: default; }
+  .feedback { margin-top: 10px; font-weight: 600; }
+  .feedback.good { color: var(--good); }
+  .feedback.bad { color: var(--bad); }
+  .explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    background: #f9fafb;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+  }
+  .explanation.show { display: block; }
+  .tip-card { background: var(--tip); }
+  .tip-card p { margin: 0; }
+  .tip-card + .tip-card { margin-top: 0; }
+  .empty { text-align: center; color: var(--muted); padding: 30px 0; }
+  .note-box {
+    background: #fff7ed;
+    border-left: 4px solid #f97316;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 0.95rem;
+  }
+  figure.edu-fig { margin: 16px 0 6px; }
+  figure.edu-fig img {
+    width: 100%;
+    max-height: 430px;
+    object-fit: contain;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  figure.edu-fig figcaption {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 6px;
+  }
+  .img-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  table.cmp { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+  table.cmp th { background: #d1fae5; color: var(--primary-dark); text-align: left; }
+  table.cmp th, table.cmp td { border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; }
+  table.cmp tr:nth-child(even) td { background: #f8fafc; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0; }
+  .flow .step {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: var(--primary-dark);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .flow .arr { color: var(--accent); font-weight: 700; }
+  .why-box {
+    background: #eff6ff;
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-size: 0.95rem;
+  }
+  details.terms {
+    margin-top: 14px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: #f9fafb;
+  }
+  details.terms summary { cursor: pointer; font-weight: 700; color: var(--primary-dark); }
+  details.terms ul { margin: 10px 0 2px 18px; }
+  details.terms li { margin-bottom: 4px; font-size: 0.93rem; }
+  .video-group-title {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin: 22px 0 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .video-group-title h2 { margin: 0; font-size: 1.1rem; }
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+  }
+  .video-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .video-thumb {
+    position: relative;
+    cursor: pointer;
+    background: #0f172a;
+    aspect-ratio: 16 / 9;
+    border: none;
+    padding: 0;
+    width: 100%;
+    display: block;
+  }
+  .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .play-tri {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 0;
+    height: 0;
+    border-left: 22px solid rgba(255,255,255,0.95);
+    border-top: 13px solid transparent;
+    border-bottom: 13px solid transparent;
+    filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4));
+  }
+  .video-thumb:hover .play-tri { border-left-color: #38bdf8; }
+  .video-frame { width: 100%; height: 100%; border: 0; display: block; }
+  .video-info { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .video-info h3 { margin: 0; font-size: 0.98rem; line-height: 1.4; }
+  .video-info p { margin: 0; color: var(--muted); font-size: 0.88rem; flex: 1; }
+  .video-channel { font-size: 0.78rem; color: var(--primary); font-weight: 600; }
+  .lang-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    background: #fef3c7;
+    color: #92400e;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-weight: 700;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .tf-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tf-opt {
+    text-align: center;
+    padding: 14px;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: var(--text);
+    transition: 0.15s;
+  }
+  .tf-opt.true:hover:not(:disabled) { border-color: var(--good); background: #ecfdf5; }
+  .tf-opt.false:hover:not(:disabled) { border-color: var(--bad); background: #fef2f2; }
+  .tf-opt.correct { border-color: var(--good); background: #ecfdf5; }
+  .tf-opt.wrong { border-color: var(--bad); background: #fef2f2; }
+  .tf-opt:disabled { cursor: default; }
+  .video-note {
+    background: #eff6ff;
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 8px;
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.5rem; }
+    .tf-options { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Bio Thingamabab</h1>
+  <p>Nervous System &bull; Human Reproductive System &bull; Plant Reproduction &mdash; illustrated notes, videos, and practice questions</p>
+  <div class="lang-switch"><span class="current">English</span> &bull; <a href="bio-thingamabab.html">Bahasa Indonesia</a></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-target="start">Start</button>
+  <button class="tab-btn" data-target="materi">Materials</button>
+  <button class="tab-btn" data-target="video">Videos</button>
+  <button class="tab-btn" data-target="latihan">MCQ Practice</button>
+  <button class="tab-btn" data-target="benarsalah">True / False</button>
+  <button class="tab-btn" data-target="tips">Tips &amp; Tricks</button>
+</nav>
+
+<main>
+
+  <section id="start" class="section active">
+    <div class="card">
+      <h2>Welcome!</h2>
+      <p>This site helps you understand grade 9 Biology/Science in a simple way. It has <strong>study notes with pictures</strong>, <strong><span id="count-video"></span> learning videos</strong>, <strong><span id="count-pg"></span> multiple-choice questions</strong>, and <strong><span id="count-tf"></span> true/false statements</strong>, plus tricks for remembering the things that often confuse students.</p>
+      <p><strong>Recommended way to study:</strong></p>
+      <ol>
+        <li>Read the illustrated notes in the <em>Materials</em> tab &mdash; start with the part you find hardest.</li>
+        <li>Still confused? Watch a relevant video in the <em>Videos</em> tab.</li>
+        <li>Try the questions in the <em>MCQ Practice</em> tab before looking at the explanations.</li>
+        <li>Test yourself with the <em>True / False</em> statements &mdash; here you must be truly sure of the concept, not just guessing between options.</li>
+        <li>After you answer, the explanation appears right away. Read it carefully even when you got it right.</li>
+        <li>If you keep getting one topic wrong, open the <em>Tips &amp; Tricks</em> tab.</li>
+      </ol>
+    </div>
+
+    <div class="topic-grid">
+      <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg" alt="Structure of a neuron (nerve cell)">
+        <h3>Nervous System</h3>
+        <p>Neurons, types of nerves, the brain, reflexes, the autonomic nervous system, nerve impulses, plus a bonus on systole &amp; diastole.</p>
+        <div class="btn-row">
+          <button class="btn" data-goto="saraf">MCQ Practice</button>
+          <button class="btn secondary" data-tf-goto="saraf">True/False</button>
+        </div>
+      </div>
+      <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg" alt="Diagram of the female reproductive system">
+        <h3>Human Reproductive System</h3>
+        <p>Male and female reproductive organs, hormones, the menstrual cycle, pregnancy, and sexually transmitted diseases.</p>
+        <div class="btn-row">
+          <button class="btn" data-goto="repro">MCQ Practice</button>
+          <button class="btn secondary" data-tf-goto="repro">True/False</button>
+        </div>
+      </div>
+      <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0ccc02cf96f4.jpg" alt="Ginger rhizome">
+        <h3>Plant Reproduction</h3>
+        <p>Natural vegetative reproduction and double fertilization in Angiospermae (flowering plants).</p>
+        <div class="btn-row">
+          <button class="btn" data-goto="tumbuhan">MCQ Practice</button>
+          <button class="btn secondary" data-tf-goto="tumbuhan">True/False</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="materi" class="section">
+    <div class="card">
+      <h2>1. Nervous System</h2>
+      <p>Imagine your body as a big city. There is a <strong>headquarters</strong> (the brain) that makes decisions, <strong>thousands of roads</strong> (nerves) connecting the headquarters to every part of the city, and <strong>small guard posts</strong> (receptors in your sense organs) that report what is happening around you. That is exactly how your nervous system works: it receives messages, processes them, and orders your body to react &mdash; all within a fraction of a second.</p>
+
+      <h3>1.1 Neurons: the smallest unit of the nervous system</h3>
+      <figure class="edu-fig">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg" alt="Neuron structure: dendrites, cell body, axon, myelin sheath, node of Ranvier, axon terminals">
+        <figcaption>The structure of a neuron. Dendrites receive the stimulus, the cell body processes it, the axon carries the impulse out, and the myelin sheath makes the impulse travel much faster.</figcaption>
+      </figure>
+      <ul>
+        <li>A <strong>neuron</strong> (nerve cell) is the smallest unit of the nervous system. Think of a neuron as your body's electrical cable.</li>
+        <li>The <strong>dendrite</strong> receives the stimulus and brings it <em>in</em> to the cell body. The <strong>cell body</strong> is the control center where the impulse is processed. The <strong>axon</strong> carries the impulse <em>away</em> from the cell body toward another neuron or a muscle.</li>
+        <li>The <strong>myelin sheath</strong> works like the plastic coating of a cable: it protects the axon and speeds up the impulse. Between the myelin segments are the <strong>nodes of Ranvier</strong> &mdash; the impulse "jumps" from one node to the next to travel faster.</li>
+        <li>The end of the axon branches into <strong>axon terminals</strong>, which reach the next neuron across a tiny gap called a <strong>synapse</strong>.</li>
+      </ul>
+
+      <h3>1.2 Three types of neurons: the one coming in, the one going out, and the connector</h3>
+      <table class="cmp">
+        <tr><th>Type of neuron</th><th>Job</th><th>Direction of the impulse</th></tr>
+        <tr><td><strong>Sensory</strong> (afferent)</td><td>Carries messages from receptors (sense organs) to the center</td><td>Toward the CNS (brain &amp; spinal cord)</td></tr>
+        <tr><td><strong>Motor</strong> (efferent)</td><td>Carries commands to muscles or glands (effectors)</td><td>From the CNS to the effector</td></tr>
+        <tr><td><strong>Connector</strong> (association / interneuron)</td><td>Connects sensory neurons with motor neurons</td><td>Inside the CNS</td></tr>
+      </table>
+      <p>Memory trick: <strong>sensory = in</strong> (from the word <em>sensor</em> &mdash; it senses the stimulus and reports it inward), <strong>motor = out</strong> (from the word <em>motor</em> &mdash; it moves the body).</p>
+
+      <h3>1.3 The central nervous system (CNS): brain and spinal cord</h3>
+      <figure class="edu-fig">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3000839cc742.png" alt="The cerebrum seen from above with its four lobes: frontal, parietal, temporal, occipital">
+        <figcaption>The cerebrum seen from above. The four lobes sit in different places &mdash; and their position reveals their function.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Cerebrum</strong> &mdash; the largest part of the brain: the center of intelligence, memory, consciousness, and voluntary movement.</li>
+        <li><strong>Cerebellum</strong> &mdash; controls body balance and coordinates movements, like when you walk, dance, or write.</li>
+        <li><strong>Medulla oblongata</strong> (in the brain stem) &mdash; automatically manages the heartbeat, breathing, and blood pressure.</li>
+        <li><strong>Spinal cord (medulla spinalis)</strong> &mdash; the highway for impulses traveling to and from the brain, and also the control center for reflexes.</li>
+      </ul>
+      <table class="cmp">
+        <tr><th>Lobe of the cerebrum</th><th>Position</th><th>Main function</th></tr>
+        <tr><td><strong>Frontal</strong></td><td>Front</td><td>Thinking, planning, problem-solving, voluntary movement</td></tr>
+        <tr><td><strong>Parietal</strong></td><td>Top</td><td>Touch, pressure, temperature, pain</td></tr>
+        <tr><td><strong>Temporal</strong></td><td>Sides (near the ears)</td><td>Hearing and smell</td></tr>
+        <tr><td><strong>Occipital</strong></td><td>Back</td><td>Vision</td></tr>
+      </table>
+
+      <h3>1.4 Voluntary movement vs reflex movement</h3>
+      <figure class="edu-fig">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/752f3db97818.jpg" alt="Reflex arc schematic through the spinal cord">
+        <figcaption>The reflex arc: the stimulus travels from the receptor through the sensory neuron to the spinal cord, and the motor neuron immediately orders the muscle to move &mdash; without waiting for the brain.</figcaption>
+      </figure>
+      <table class="cmp">
+        <tr><th></th><th>Voluntary movement</th><th>Reflex movement</th></tr>
+        <tr><td><strong>Through the brain?</strong></td><td>Yes</td><td>No &mdash; its center is the spinal cord</td></tr>
+        <tr><td><strong>Intentional?</strong></td><td>Yes, deliberate</td><td>No &mdash; fast and automatic</td></tr>
+        <tr><td><strong>Speed</strong></td><td>Slower (you think first)</td><td>Very fast (protects the body)</td></tr>
+        <tr><td><strong>Examples</strong></td><td>Writing, walking, eating</td><td>Pulling your hand from something hot, blinking</td></tr>
+      </table>
+      <p>The impulse paths:</p>
+      <div class="flow">
+        <span class="step">Voluntary movement</span>
+        <span class="step">Receptor</span><span class="arr">&rarr;</span>
+        <span class="step">Sensory neuron</span><span class="arr">&rarr;</span>
+        <span class="step">Brain</span><span class="arr">&rarr;</span>
+        <span class="step">Motor neuron</span><span class="arr">&rarr;</span>
+        <span class="step">Effector</span>
+      </div>
+      <div class="flow">
+        <span class="step">Reflex movement</span>
+        <span class="step">Receptor</span><span class="arr">&rarr;</span>
+        <span class="step">Sensory neuron</span><span class="arr">&rarr;</span>
+        <span class="step">Spinal cord</span><span class="arr">&rarr;</span>
+        <span class="step">Motor neuron</span><span class="arr">&rarr;</span>
+        <span class="step">Effector</span>
+      </div>
+
+      <h3>1.5 Synapses and neurotransmitters</h3>
+      <ul>
+        <li>A <strong>synapse</strong> is the tiny gap between the end of one neuron's axon and the dendrite of the next neuron. The impulse cannot "jump" this gap on its own.</li>
+        <li>That is where <strong>neurotransmitters</strong> (chemical messengers) do their job: when the impulse reaches the axon terminal, a chemical is released into the synaptic cleft and carries the message to the next neuron.</li>
+        <li>Examples: <strong>acetylcholine</strong> triggers skeletal muscle contraction; <strong>serotonin</strong> regulates mood, appetite, and sleep (its levels are often low in people with depression).</li>
+      </ul>
+
+      <h3>1.6 The autonomic nervous system: sympathetic (alert) vs parasympathetic (relaxed)</h3>
+      <p>The autonomic nervous system manages your organs <em>without</em> you noticing (heartbeat, breathing, digestion). It has two divisions that work in opposite ways, like an accelerator and a brake:</p>
+      <table class="cmp">
+        <tr><th>Organ</th><th>Sympathetic (alert mode / accelerator)</th><th>Parasympathetic (rest mode / brake)</th></tr>
+        <tr><td>Heart</td><td>Speeds up the heartbeat</td><td>Slows down the heartbeat</td></tr>
+        <tr><td>Airways (bronchi)</td><td>Widen so more oxygen gets in</td><td>Narrow</td></tr>
+        <tr><td>Digestion</td><td>Slowed down</td><td>Stimulated (works harder)</td></tr>
+        <tr><td>Pupils of the eyes</td><td>Widen</td><td>Narrow</td></tr>
+      </table>
+      <p>Example: when a dog suddenly chases you, the sympathetic system turns on (alert mode) &mdash; your heart pounds and your breathing speeds up. When you sleep or feel full, the parasympathetic system takes over.</p>
+
+      <h3>1.7 Bonus: Systole and diastole &mdash; how your nerves control your heartbeat</h3>
+      <div class="why-box">Why is this covered in the nervous system chapter? Because your heart beats <em>without</em> you thinking about it &mdash; and the "switch" that controls its pace is the <strong>autonomic nervous system</strong> you just read about above.</div>
+      <figure class="edu-fig">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg" alt="Phases of the cardiac cycle: diastole and systole with blood pressure curves">
+        <figcaption>The cardiac cycle. In the <strong>diastole</strong> phase the heart relaxes and fills with blood; in the <strong>systole</strong> phase the heart muscle contracts and pumps blood out.</figcaption>
+      </figure>
+      <ul>
+        <li>Every single heartbeat has two phases: <strong>systole</strong> (the heart muscle <em>contracts</em> and pumps blood out) and <strong>diastole</strong> (the heart muscle <em>relaxes</em> and the heart refills with blood).</li>
+        <li>That is why blood pressure is always written with two numbers, for example <strong>120/80 mmHg</strong>: the first number is the <strong>systolic pressure</strong> (while the heart pumps) and the second number is the <strong>diastolic pressure</strong> (while the heart relaxes). A reading around 120/80 is considered normal for adults.</li>
+        <li>How it connects to the autonomic nervous system: when the <strong>sympathetic</strong> system is active (for example when you run or feel scared), the heart beats <em>faster and stronger</em>, so blood pressure rises. When the <strong>parasympathetic</strong> system dominates (for example while resting), the heartbeat <em>slows down</em>.</li>
+        <li>So even though "systole" and "diastole" come from discussions of the heart (the circulatory system), exams often connect them to the autonomic nervous system &mdash; memorize them together.</li>
+      </ul>
+
+      <h3>1.8 Nervous system disorders</h3>
+      <ul>
+        <li><strong>Stroke</strong> &mdash; happens when a blood vessel in the brain becomes blocked or bursts, cutting off the blood (and oxygen) supply to the brain; brain tissue can be damaged.</li>
+        <li><strong>Depression</strong> &mdash; often linked to low levels of <strong>serotonin</strong>.</li>
+        <li><strong>Psychoactive substances:</strong> depressants like alcohol and tranquilizers slow down brain activity (they boost the inhibitory neurotransmitter, GABA), while stimulants like caffeine and amphetamine speed up brain activity and make it hard to sleep.</li>
+        <li>A hard blow to the head can disturb the lobe underneath it: an impact at the back of the head (occipital) can disturb vision.</li>
+      </ul>
+
+      <details class="terms">
+        <summary>Mini glossary of the nervous system (click to open)</summary>
+        <ul>
+          <li><strong>CNS</strong> &mdash; central nervous system: the brain + spinal cord.</li>
+          <li><strong>Impulse</strong> &mdash; the electrical signal traveling along a neuron.</li>
+          <li><strong>Receptor</strong> &mdash; the receiver of a stimulus (for example in the skin, eyes, or ears).</li>
+          <li><strong>Effector</strong> &mdash; the executor of the command: a muscle or a gland.</li>
+          <li><strong>Synapse</strong> &mdash; the gap between two neurons.</li>
+          <li><strong>Neurotransmitter</strong> &mdash; the chemical messenger released at the synapse.</li>
+          <li><strong>Myelin</strong> &mdash; the fatty layer around the axon that speeds up impulses.</li>
+          <li><strong>Systole</strong> &mdash; the heart's contraction phase, which pumps blood out.</li>
+          <li><strong>Diastole</strong> &mdash; the heart's relaxation phase, when blood fills the chambers.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>2. Human Reproductive System</h2>
+      <p>The reproductive system is the group of organs that prepares the body to have offspring. When you enter <strong>puberty</strong>, hormones make these organs start working and the body develops secondary sex characteristics &mdash; for example, boys' voices become deeper and Adam's apples grow, triggered by the hormone <strong>testosterone</strong>.</p>
+
+      <h3>2.1 The male reproductive organs</h3>
+      <figure class="edu-fig">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2b7f104d9193.jpg" alt="Illustration of the testis, epididymis, and vas deferens with their parts">
+        <figcaption>The testes produce sperm, the sperm mature in the epididymis, and then travel through the vas deferens toward the urethra.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Testis</strong> &mdash; the main factory: produces sperm cells and the hormone testosterone.</li>
+        <li><strong>Epididymis</strong> &mdash; where sperm mature and are stored temporarily (like a "dormitory" for sperm).</li>
+        <li><strong>Vas deferens</strong> &mdash; the tube that transports sperm from the epididymis to the urethra.</li>
+        <li><strong>Urethra</strong> &mdash; the final channel through which sperm leave the body (urine also passes through it).</li>
+        <li><strong>Scrotum</strong> &mdash; the pouch that holds the testes and keeps them slightly cooler than body temperature so the sperm stay healthy.</li>
+      </ul>
+      <p>The sperm path that examiners love to ask about (remember <strong>TEVU</strong>):</p>
+      <div class="flow">
+        <span class="step">Testis</span><span class="arr">&rarr;</span>
+        <span class="step">Epididymis</span><span class="arr">&rarr;</span>
+        <span class="step">Vas deferens</span><span class="arr">&rarr;</span>
+        <span class="step">Urethra</span>
+      </div>
+
+      <h3>2.2 The female reproductive organs</h3>
+      <figure class="edu-fig">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg" alt="Diagram of the female reproductive system: ovary, fallopian tube, uterus, cervix, vagina">
+        <figcaption>The female reproductive organs. Fertilization happens in the fallopian tube, while the fetus develops in the uterus (womb).</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Ovary</strong> &mdash; produces ova (egg cells) and the hormones <strong>estrogen</strong> and <strong>progesterone</strong>.</li>
+        <li><strong>Fallopian tube (oviduct)</strong> &mdash; the tube where <strong>fertilization</strong> (the meeting of sperm and ovum) takes place. Its finger-like ends, the <strong>fimbriae</strong>, catch the egg during ovulation.</li>
+        <li><strong>Uterus (womb)</strong> &mdash; where the fetus grows and develops until birth. Its inner lining is called the <strong>endometrium</strong>.</li>
+        <li><strong>Cervix</strong> &mdash; the neck of the womb; it connects the uterus to the vagina.</li>
+        <li><strong>Vagina</strong> &mdash; the canal that opens to the outside of the body.</li>
+      </ul>
+
+      <h3>2.3 The menstrual cycle: a room prepared every month</h3>
+      <figure class="edu-fig">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c8b510b54391.jpg" alt="Menstrual cycle hormone chart: FSH, LH, estrogen, progesterone with follicular and luteal phases">
+        <figcaption>Hormone changes during one cycle (about 28 days). Notice the LH spike around day 14 &mdash; that is what triggers ovulation.</figcaption>
+      </figure>
+      <p>Think of the uterus as a <strong>guest room that gets prepared every month</strong>: if the guest (an embryo) arrives, the room stays ready; if not, the room is reset and prepared again. Here is the sequence:</p>
+      <ol>
+        <li><strong>Follicular phase</strong> (days 1&ndash;13): <strong>FSH</strong> stimulates the follicles in the ovary to grow; <strong>estrogen</strong> rises and makes the uterine wall (endometrium) thicken as preparation.</li>
+        <li><strong>Ovulation</strong> (around day 14): <strong>LH surges</strong> and triggers the release of the mature egg (secondary oocyte) from the ovary toward the fallopian tube. This is the most fertile time.</li>
+        <li><strong>Luteal phase</strong> (days 15&ndash;28): the empty follicle becomes the corpus luteum, which produces <strong>progesterone</strong> to keep the endometrium thick.</li>
+        <li><strong>If there is no pregnancy:</strong> progesterone drops, the endometrium sheds and leaves the body with blood as <strong>menstruation</strong> &mdash; then the cycle restarts at day 1.</li>
+        <li><strong>If there is a pregnancy:</strong> progesterone stays high so the endometrium does not shed, and the fetus keeps a place to develop.</li>
+      </ol>
+
+      <h3>2.4 From fertilization to pregnancy</h3>
+      <div class="flow">
+        <span class="step">Ovulation</span><span class="arr">&rarr;</span>
+        <span class="step">Fertilization in the fallopian tube</span><span class="arr">&rarr;</span>
+        <span class="step">Zygote</span><span class="arr">&rarr;</span>
+        <span class="step">Embryo</span><span class="arr">&rarr;</span>
+        <span class="step">Implantation (attaching to the endometrium)</span><span class="arr">&rarr;</span>
+        <span class="step">Pregnancy</span>
+      </div>
+      <ul>
+        <li>The <strong>placenta</strong> &mdash; the bridge between mother and fetus: it delivers food and oxygen to the fetus and removes waste. The mother's blood and the fetus's blood <em>do not</em> mix &mdash; only substances are exchanged.</li>
+        <li>The <strong>amniotic sac (amnion)</strong> &mdash; a fluid-filled sac that acts as a cushion protecting the fetus from shocks.</li>
+        <li>Pregnancy lasts about <strong>9 months</strong> before the baby is born.</li>
+      </ul>
+
+      <h3>2.5 Sexually transmitted diseases (STDs) and staying healthy</h3>
+      <table class="cmp">
+        <tr><th>Disease</th><th>Cause</th><th>Typical signs</th></tr>
+        <tr><td><strong>Gonorrhea</strong></td><td>Bacterium <em>Neisseria gonorrhoeae</em></td><td>Pain when urinating, pus discharge</td></tr>
+        <tr><td><strong>Syphilis</strong></td><td>Bacterium <em>Treponema pallidum</em></td><td>Sores (ulcers) on the genitals</td></tr>
+        <tr><td><strong>HIV / AIDS</strong></td><td>HIV virus</td><td>Attacks CD4 T cells, weakening the immune system</td></tr>
+      </table>
+      <ul>
+        <li>Ways to keep the reproductive organs healthy: wash and clean the genital area from <strong>front to back</strong> (away from the anus), dry it with a clean towel, avoid underwear that is too tight, and do not hold your urine for too long.</li>
+      </ul>
+
+      <details class="terms">
+        <summary>Mini glossary of the reproductive system (click to open)</summary>
+        <ul>
+          <li><strong>Fertilization</strong> &mdash; the meeting of sperm and ovum (in the fallopian tube).</li>
+          <li><strong>Zygote</strong> &mdash; the cell formed by fertilization, which develops into an embryo.</li>
+          <li><strong>Implantation</strong> &mdash; the embryo attaching itself to the endometrium.</li>
+          <li><strong>Ovulation</strong> &mdash; the release of a mature egg from the ovary.</li>
+          <li><strong>Menstruation</strong> &mdash; the shedding of the endometrium when progesterone drops.</li>
+          <li><strong>Endometrium</strong> &mdash; the inner lining of the uterine wall, which thickens every cycle.</li>
+          <li><strong>Placenta</strong> &mdash; the organ that exchanges substances between mother and fetus.</li>
+          <li><strong>Amnion</strong> &mdash; the fluid sac that protects the fetus.</li>
+          <li><strong>Puberty</strong> &mdash; the stage when the reproductive organs mature and start working.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>3. Plant Reproduction</h2>
+      <p>Plants can reproduce <strong>sexually (generatively)</strong> &mdash; through flowers, seeds, and pollination &mdash; or <strong>asexually (vegetatively)</strong> &mdash; without seeds. This chapter focuses on two things: natural vegetative reproduction and double fertilization in seed plants.</p>
+
+      <h3>3.1 Natural vegetative reproduction: growing without seeds</h3>
+      <table class="cmp">
+        <tr><th>Method</th><th>Short explanation</th><th>Examples</th></tr>
+        <tr><td><strong>Rhizome</strong></td><td>A stem that grows horizontally underground and has nodes; new shoots sprout from the nodes</td><td>Ginger, turmeric, galangal</td></tr>
+        <tr><td><strong>Bulb</strong></td><td>Wide, layered leaves that store food reserves and wrap around a bud</td><td>Onion, garlic, lily</td></tr>
+        <tr><td><strong>Stem tuber / root tuber</strong></td><td>Large food-storage tissue; stem tubers have "eyes" (buds)</td><td>Potato (stem tuber), sweet potato and cassava (root tubers)</td></tr>
+        <tr><td><strong>Runner (stolon)</strong></td><td>A stem that creeps along the ground surface; new plants grow at its nodes</td><td>Strawberry, some types of grass</td></tr>
+        <tr><td><strong>Shoots / suckers</strong></td><td>New shoots sprout from the parent stem or root</td><td>Banana, bamboo, sugarcane</td></tr>
+      </table>
+      <div class="img-grid">
+        <figure class="edu-fig">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0ccc02cf96f4.jpg" alt="Fresh ginger rhizomes with their leaves">
+          <figcaption>Ginger <strong>rhizome</strong>: an underground stem with nodes, where new shoots grow.</figcaption>
+        </figure>
+        <figure class="edu-fig">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b6f2c5acd839.jpg" alt="Illustration of onion bulbs planted in layers in a pot">
+          <figcaption>Onion <strong>bulb</strong>: layered leaves that store food reserves.</figcaption>
+        </figure>
+        <figure class="edu-fig">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ba1eefb3461c.jpg" alt="Strawberry plants with runners creeping across the ground">
+          <figcaption>Strawberry <strong>runners (stolons)</strong>: creeping stems that grow into new plants.</figcaption>
+        </figure>
+      </div>
+
+      <h3>3.2 Double fertilization in Angiospermae (two fusions)</h3>
+      <figure class="edu-fig">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ac84b3031a.png" alt="Double fertilization diagram: the pollen tube carries two sperm to the embryo sac containing the egg cell and polar nuclei">
+        <figcaption>Double fertilization: the pollen tube carries two sperm nuclei into the embryo sac. The first sperm fuses with the egg cell (making the zygote); the second fuses with the secondary embryo sac nucleus (making the endosperm).</figcaption>
+      </figure>
+      <ol>
+        <li>A pollen grain lands on the stigma and grows a <strong>pollen tube</strong> toward the embryo sac inside the ovule.</li>
+        <li>The pollen tube carries <strong>two sperm nuclei</strong> down to the embryo sac.</li>
+        <li><strong>First fusion:</strong> the first sperm nucleus + the egg cell (oosphere) &rarr; a <strong>zygote</strong>, which becomes the embryo of the seed.</li>
+        <li><strong>Second fusion:</strong> the second sperm nucleus + the secondary embryo sac nucleus (polar nuclei) &rarr; the <strong>endosperm</strong>, the food reserve of the seed.</li>
+        <li>Because there are two fusions, the event is called <strong>double fertilization</strong> &mdash; the signature of Angiospermae (flowering plants with closed seeds).</li>
+      </ol>
+
+      <h3>3.3 Angiospermae vs Gymnospermae</h3>
+      <table class="cmp">
+        <tr><th></th><th>Angiospermae</th><th>Gymnospermae</th></tr>
+        <tr><td><strong>Ovule</strong></td><td>Protected inside the ovary (closed seeds)</td><td>Not protected by a fruit wall (naked seeds)</td></tr>
+        <tr><td><strong>Fertilization</strong></td><td>Double (two fusions)</td><td>Single</td></tr>
+        <tr><td><strong>Examples</strong></td><td>Mango, rice, orange</td><td>Pine, cedar, ginkgo</td></tr>
+      </table>
+
+      <details class="terms">
+        <summary>Mini glossary of plant reproduction (click to open)</summary>
+        <ul>
+          <li><strong>Vegetative</strong> &mdash; reproducing without mating or seeds (for example through rhizomes).</li>
+          <li><strong>Generative</strong> &mdash; reproducing through the fusion of gametes (flowers, pollination, seeds).</li>
+          <li><strong>Rhizome</strong> &mdash; an underground stem with nodes.</li>
+          <li><strong>Runner (stolon)</strong> &mdash; a stem that creeps along the ground surface.</li>
+          <li><strong>Bulb</strong> &mdash; layered leaves that store food.</li>
+          <li><strong>Embryo sac</strong> &mdash; the chamber inside the ovule where fertilization happens.</li>
+          <li><strong>Endosperm</strong> &mdash; the seed's food reserve, produced by the second fusion.</li>
+          <li><strong>Pollination</strong> &mdash; pollen landing on the stigma.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+
+  <section id="video" class="section">
+    <div class="card">
+      <h2>Learning videos</h2>
+      <p>A hand-picked collection of videos that match the material on this site, grouped by topic. Click a thumbnail to play &mdash; the videos stream straight from YouTube, so you need an internet connection.</p>
+      <div class="video-note">Videos tagged <span class="lang-tag">ID</span> are in Indonesian. Untagged videos are in English &mdash; their animations are excellent and easy to follow even without narration in your own language.</div>
+    </div>
+    <div id="video-list"></div>
+  </section>
+
+
+  <section id="latihan" class="section">
+    <div class="filter-row" id="filters">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="saraf">Nervous System</button>
+      <button class="chip" data-filter="repro">Reproductive System</button>
+      <button class="chip" data-filter="tumbuhan">Plant Reproduction</button>
+    </div>
+    <div class="score-bar">
+      <span>Score: <strong id="score">0</strong> correct out of <span id="answered">0</span> questions answered</span>
+      <button class="btn secondary" id="resetBtn">Start over</button>
+    </div>
+    <div id="quiz-list"></div>
+  </section>
+
+
+  <section id="benarsalah" class="section">
+    <div class="card">
+      <h2>True / False practice</h2>
+      <p>Read each statement carefully, then decide <strong>True</strong> or <strong>False</strong>. Be careful: a single word (like "always", "only", or "in the brain") can make a statement that looks right turn out to be false. The explanation appears after you answer.</p>
+    </div>
+    <div class="filter-row" id="tf-filters">
+      <button class="chip active" data-tffilter="all">All</button>
+      <button class="chip" data-tffilter="saraf">Nervous System</button>
+      <button class="chip" data-tffilter="repro">Reproductive System</button>
+      <button class="chip" data-tffilter="tumbuhan">Plant Reproduction</button>
+    </div>
+    <div class="score-bar">
+      <span>Score: <strong id="tf-score">0</strong> correct out of <span id="tf-answered">0</span> statements answered</span>
+      <button class="btn secondary" id="tf-resetBtn">Start over</button>
+    </div>
+    <div id="tf-list"></div>
+  </section>
+
+
+  <section id="tips" class="section">
+    <div class="card tip-card">
+      <h3>1. Dendrites deliver in, axons carry away</h3>
+      <p>Dendrites receive the stimulus, so the signal comes "in" to the cell body. Axons carry the impulse "away" from the cell body. Remember: A for Away.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>2. Sensory goes in to the brain, motor goes out from the brain</h3>
+      <p>Sensory comes from the word sensor (sensing the stimulus and carrying it in). Motor comes from the word motor (moving the body and carrying commands out).</p>
+    </div>
+    <div class="card tip-card">
+      <h3>3. Memorize the movement path: R-S-B-M-E</h3>
+      <p>Voluntary movement: Receptor → Sensory neuron → Brain → Motor neuron → Effector. Reflex: Receptor → Sensory neuron → Spinal cord → Motor neuron → Effector.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>4. Sympathetic = stress, parasympathetic = peaceful</h3>
+      <p>The sympathetic system activates when you are scared or in a hurry: the heart races and the airways widen. The parasympathetic system activates when you are calm: the heart slows and digestion runs smoothly.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>5. The lobe's position reveals its function</h3>
+      <p>The occipital lobe is at the back of the head, so it handles vision. The temporal lobe is on the side near the ears, so it handles hearing and smell. The parietal lobe is on top, so it handles touch. The frontal lobe is at the front, so it handles thinking.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>6. The sperm path: TEVU</h3>
+      <p>Testis → Epididymis → Vas deferens → Urethra. Exams love this order, so it is worth memorizing.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>7. Remember each hormone's job</h3>
+      <p>FSH grows the follicles early in the cycle. LH surges and triggers ovulation. Progesterone thickens the uterine wall. When progesterone drops, menstruation begins.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>8. Follow the location of each event</h3>
+      <p>Fertilization happens in the fallopian tube. Implantation happens in the endometrium. The fetus develops in the uterus. If you know where something happens, many questions become easy.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>9. Oogenesis vs spermatogenesis</h3>
+      <p>Spermatogenesis produces 4 functional sperm cells. Oogenesis produces only 1 functional ovum &mdash; the rest become polar bodies that eventually disappear.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>10. Watch for keywords in the question</h3>
+      <p>Pay attention to words like "conscious" and "unconscious", "most likely", "except", and "not". These words are often traps and decide which answer is correct.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>11. Numbered statements (1), (2), (3)</h3>
+      <p>Check each statement one by one and mark it true or false. Then look for the option that contains exactly the numbers you marked as true.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>12. How to study effectively</h3>
+      <p>Guess the answer first, then read the explanation. If you got it wrong, rewrite the reason in your own words. This helps you remember far longer than simply re-reading.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>13. Systole = shoot out, diastole = draw in</h3>
+      <p>Systole: the heart contracts and shoots blood out. Diastole: the heart relaxes and draws blood in. That is why blood pressure has two numbers: systolic on top (e.g. 120) and diastolic below (e.g. 80).</p>
+    </div>
+    <div class="card tip-card">
+      <h3>14. Beware of "always" and "all" in True/False questions</h3>
+      <p>Statements that use words like "always", "all", or "never" are usually false, because biology is full of exceptions. Re-read the statement word by word before answering.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+
+document.addEventListener("contextmenu", event => event.preventDefault());
+
+document.addEventListener("keydown", event => {
+  const key = event.key.toLowerCase();
+  const blocked =
+    key === "f12" ||
+    ((event.ctrlKey || event.metaKey) && event.shiftKey &&
+      ["i", "j", "c", "k"].includes(key)) ||
+    ((event.ctrlKey || event.metaKey) && ["u", "s", "p"].includes(key));
+
+  if (blocked) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+}, true);
+
+const questions = [
+
+  ["repro", "In a normal female reproductive system, where does fertilization (the meeting of the egg cell and the sperm cell) take place?",
+    ["Ovary", "Uterus (womb)", "Fallopian tube (oviduct)", "Vagina"], 2,
+    "Fertilization happens in the fallopian tube. The sperm meets the egg in this tube, and then the zygote moves toward the uterus.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Female reproductive organs (diagram)"]],
+
+  ["repro", "Which hormone triggers ovulation (the release of a mature egg cell from the ovarian follicle) during the menstrual cycle?",
+    ["Progesterone and oxytocin", "Estrogen and prolactin", "Luteinizing Hormone (LH)", "Follicle-Stimulating Hormone (FSH) alone, without a surge of any other hormone"], 2,
+    "LH surges in the middle of the cycle and triggers ovulation. FSH works earlier, to grow the follicles.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c8b510b54391.jpg", "Hormone levels during one menstrual cycle"]],
+
+  ["repro", "Consider the following pairs of male reproductive organs and their functions:\n(1) Testis: produces sperm cells and the hormone testosterone\n(2) Epididymis: where sperm mature and are stored temporarily\n(3) Vas deferens: the tube that carries sperm from the epididymis to the urethra\n(4) Scrotum: where the embryo develops before birth\nWhich pairs are correct?",
+    ["1, 2, and 3", "1, 2, and 4", "1, 3, and 4", "2, 3, and 4"], 0,
+    "Statement (4) is wrong. The scrotum only wraps the testes and keeps them cool. The embryo does not develop in the scrotum - it develops in the uterus.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2b7f104d9193.jpg", "Illustration of the testis, epididymis, and vas deferens"]],
+
+  ["repro", "If progesterone levels drop sharply near the end of the menstrual cycle and fertilization does not happen, what happens to the uterine wall (endometrium)?",
+    ["The endometrium thickens even more to prepare for implantation", "The endometrium sheds and leaves the body with blood as menstruation", "The ovaries stop producing egg cells forever", "The egg cell gets fertilized inside the uterus"], 1,
+    "Progesterone keeps the uterine wall thick. When progesterone drops, the wall sheds and leaves the body as menstruation.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c8b510b54391.jpg", "Hormone levels during one menstrual cycle"]],
+
+  ["saraf", "A person has a nervous system disorder: the coordination of their hand and leg movements becomes irregular, even though they remain fully conscious. Which part of the nervous system is most likely affected?",
+    ["The cerebellum", "The occipital lobe", "The sympathetic nerves", "The receptors in the skin"], 0,
+    "The cerebellum controls the coordination and balance of movement. Good consciousness shows the cerebrum is fine.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c373bf979f2f.png", "Sagittal (side) view of the human brain"]],
+
+  ["repro", "Which sequence shows the journey of a sperm cell, from where it is produced to where it leaves the male body, most accurately?",
+    ["Testis → vas deferens → epididymis → urethra", "Testis → epididymis → vas deferens → urethra", "Epididymis → testis → vas deferens → urethra", "Vas deferens → testis → epididymis → urethra"], 1,
+    "Sperm is made in the testis, matures in the epididymis, travels through the vas deferens, and leaves through the urethra. Remember TEVU.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2b7f104d9193.jpg", "Illustration of the testis, epididymis, and vas deferens"]],
+
+  ["repro", "Consider the following traits:\n(1) Produces egg cells (ova)\n(2) Produces the hormones estrogen and progesterone\n(3) Where the fetus grows and develops until birth\nWhich traits belong to the ovary?",
+    ["1 and 2", "1 and 3", "2 and 3", "1, 2, and 3"], 0,
+    "The ovary produces ova and hormones. Statement (3) is the job of the uterus, not the ovary.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Female reproductive organs (diagram)"]],
+
+  ["repro", "What is the part of the uterine wall that regularly thickens to prepare for the attachment of the embryo (implantation) called?",
+    ["Cervix", "Endometrium", "Oviduct", "Hymen"], 1,
+    "The endometrium is the inner lining of the uterine wall. It thickens every cycle to receive an embryo.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Female reproductive organs (diagram)"]],
+
+  ["repro", "The release of a secondary oocyte (egg cell) from the ovary toward the fallopian tube is called...",
+    ["Menstruation", "Ovulation", "Implantation", "Ovary"], 1,
+    "Ovulation is the release of the egg cell. Menstruation is different - it is the shedding of the uterine wall.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c8b510b54391.jpg", "Hormone levels during one menstrual cycle"]],
+
+  ["repro", "Which hormone stimulates the growth and maturation of follicles inside the ovary at the beginning of the menstrual cycle?",
+    ["Follicle-Stimulating Hormone (FSH)", "Oxytocin", "Prolactin", "Adrenaline"], 0,
+    "FSH means follicle-stimulating hormone. It works early in the cycle, when the follicles start to grow.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c8b510b54391.jpg", "Hormone levels during one menstrual cycle"]],
+
+  ["repro", "If fertilization happens and the zygote successfully attaches to the uterine wall, which hormonal condition usually follows?",
+    ["Progesterone drops sharply so that menstruation can occur", "Progesterone stays high to keep the uterine wall thick", "The ovaries immediately stop producing all reproductive hormones", "The endometrium sheds completely"], 1,
+    "During pregnancy, progesterone stays high so the uterine wall does not shed. That way, the fetus keeps a place to develop.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c8b510b54391.jpg", "Hormone levels during one menstrual cycle"]],
+
+  ["repro", "What is the main difference between oogenesis and spermatogenesis in humans?",
+    ["Spermatogenesis produces four functional sperm cells, while oogenesis usually produces one functional ovum plus polar bodies", "Oogenesis continues throughout life from birth, while spermatogenesis only happens before birth", "Spermatogenesis produces diploid cells, while oogenesis produces haploid cells", "Oogenesis happens in the testis, while spermatogenesis happens in the ovary"], 0,
+    "From one parent cell, spermatogenesis produces 4 functional sperm. Oogenesis produces only 1 functional ovum - the other three cells are polar bodies."],
+
+  ["repro", "Which part of the female reproductive tract connects the uterine cavity (uterus) to the vagina?",
+    ["Fallopian tube", "Cervix (neck of the womb)", "Fimbriae", "Endometrium"], 1,
+    "The cervix is the neck of the womb. It connects the uterus to the vagina.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Female reproductive organs (diagram)"]],
+
+  ["repro", "What do we call the finger-shaped structures at the end of the fallopian tube that help catch the egg cell during ovulation?",
+    ["Cervix", "Fimbriae", "Placenta", "Amnion"], 1,
+    "Fimbriae look like little fingers at the end of the tube. They sweep the egg from the ovary into the tube.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Female reproductive organs (diagram)"]],
+
+  ["repro", "A student observes that during puberty, teenage boys' voices become deeper and their Adam's apples grow. Which hormone triggers these changes?",
+    ["Estrogen", "Progesterone", "Testosterone", "Oxytocin"], 2,
+    "Testosterone is the main male hormone. It triggers secondary sex characteristics such as a deeper voice and a growing Adam's apple."],
+
+  ["repro", "During pregnancy, which structure delivers nutrients and oxygen from the mother's blood to the fetus's blood, and removes the fetus's metabolic waste?",
+    ["Placenta", "Epididymis", "Scrotum", "Vas deferens"], 0,
+    "The placenta is the exchange bridge between mother and fetus. It does not mix their blood, but still passes substances between them.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ccd6c441951.jpg", "The fetus develops inside the uterus (womb)"]],
+
+  ["repro", "Which fluid-filled sac protects the fetus from mechanical shocks while it is inside the uterus?",
+    ["Amniotic sac (amnion)", "Urethra", "Seminal vesicle", "Prostate gland"], 0,
+    "The amniotic sac is a fluid cushion. It protects the fetus from bumps.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ccd6c441951.jpg", "The fetus in the uterus, surrounded by protective membranes"]],
+
+  ["repro", "Which sequence from fertilization to attachment on the uterine wall is the most accurate?",
+    ["Zygote → embryo/blastocyst → implantation", "Blastocyst → zygote → ovulation", "Zygote → menstruation → implantation", "Embryo → ovulation → fertilization"], 0,
+    "After fertilization, a zygote forms. The zygote develops into a blastocyst or embryo, and then attaches to the uterine wall (implantation).", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Female reproductive organs (diagram)"]],
+
+  ["repro", "Which sexually transmitted disease (STD) is caused by the bacterium Neisseria gonorrhoeae and causes pain when urinating as well as pus coming out of the urinary/genital tract?",
+    ["Gonorrhea (clap)", "Candidiasis", "Athlete's foot (tinea pedis)", "Bronchial asthma"], 0,
+    "Gonorrhea is caused by the bacterium Neisseria gonorrhoeae. Its symptoms are pain when urinating and pus discharge."],
+
+  ["repro", "Which infection of the reproductive tract is marked by sores (ulcers) on the genitals and is caused by the bacterium Treponema pallidum?",
+    ["Syphilis", "Genital herpes", "Vaginal thrush", "Cervical cancer"], 0,
+    "Syphilis is caused by the bacterium Treponema pallidum and is marked by sores (ulcers) on the genitals."],
+
+  ["repro", "The Human Immunodeficiency Virus (HIV) attacks the human immune system, especially which cells?",
+    ["Red blood cells (erythrocytes)", "Certain T lymphocytes (CD4 T cells)", "Platelets (thrombocytes)", "Motor nerve cells"], 1,
+    "HIV attacks CD4 T cells, which are key to immunity. When their number falls, the body struggles to fight infections."],
+
+  ["repro", "Which daily habit is the most appropriate way to keep the reproductive organs healthy after urinating?",
+    ["Wiping from back to front (from the anus toward the genitals) to stay clean", "Wiping from front to back using clean water, then drying with a clean towel or tissue", "Wearing very tight underwear made of thick synthetic fabric all day long", "Holding urine for too long so you do not go to the toilet too often"], 1,
+    "Wiping from front to back stops bacteria from the anus from reaching the genital area. Drying the area also helps prevent infection."],
+
+  ["repro", "If a woman has both fallopian tubes blocked, what is the most likely direct consequence?",
+    ["Sperm cannot reach the egg cell, so natural fertilization in the fallopian tube cannot happen", "The ovaries can no longer produce any estrogen at all", "The uterine wall cannot shed during menstruation because there is no cervix", "Sperm cannot enter the vagina"], 0,
+    "Fertilization happens in the fallopian tube. If the tubes are blocked, sperm and egg cannot meet naturally.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Female reproductive organs (diagram)"]],
+
+  ["saraf", "If the sensory neuron in a person's leg is damaged, what is most likely to happen?",
+    ["The leg muscles cannot contract even though the brain sends commands", "Stimuli from the leg's skin cannot be forwarded to the central nervous system", "The heartbeat stops immediately", "The brain can no longer control body balance"], 1,
+    "Sensory neurons carry stimuli from the skin to the central nervous system. If they are damaged, stimuli from the leg never reach the brain.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Structure of a neuron (labeled diagram)"]],
+
+  ["saraf", "Receptors in the skin that are sensitive to touch, pressure, pain, and temperature changes work as...",
+    ["Effectors that produce movement", "Stimulus receivers that convert stimuli into nerve impulses", "Connectors between axons inside the brain", "Protectors of the spinal cord"], 1,
+    "Receptors receive stimuli. They turn stimuli from outside into nerve impulses."],
+
+  ["saraf", "When a person is suddenly chased by a dog, their body reacts by speeding up the heartbeat and widening the airways. Which part of the nervous system mainly triggers this response?",
+    ["Parasympathetic", "Sympathetic", "Conscious (voluntary)", "Reflex"], 1,
+    "The sympathetic system activates when we are scared or in a hurry - fight or flight. The heart beats faster and the airways widen.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg", "Phases of the cardiac cycle with the blood-pressure curve"]],
+
+  ["saraf", "The smallest structural and functional unit of the nervous system is called...",
+    ["Nephron", "Neuron", "Alveolus", "Axon", "Synapse"], 1,
+    "The neuron is the nerve cell. The nephron is part of the kidney, and the alveolus is in the lungs.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Structure of a neuron (labeled diagram)"]],
+
+  ["saraf", "Which part of the nerve cell receives stimuli from outside or from other neurons?",
+    ["Axon", "Cell body", "Dendrite", "Myelin sheath", "Node of Ranvier"], 2,
+    "The dendrite receives the stimuli. Remember: dendrites deliver the signal in.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Structure of a neuron (labeled diagram)"]],
+
+  ["saraf", "Which part of the nerve cell carries impulses away from the cell body toward other neurons or effectors?",
+    ["Dendrite", "Axon (neurite)", "Cell nucleus", "Schwann cell", "Nissl body"], 1,
+    "The axon carries impulses out of the cell body. Remember: axon = away.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Structure of a neuron (labeled diagram)"]],
+
+  ["saraf", "Which fatty sheath wraps around the axon and protects it while speeding up the nerve impulse?",
+    ["Myelin sheath", "Node of Ranvier", "Neurotransmitter", "Synapse", "Axon"], 0,
+    "The myelin sheath is a fatty layer. It protects the axon and makes impulses travel faster.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Structure of a neuron (labeled diagram)"]],
+
+  ["saraf", "Which gaps in the axon that are not covered by the myelin sheath speed up impulse transmission by making the impulse jump?",
+    ["Synaptic cleft", "Node of Ranvier", "Schwann cell", "Dendrite", "Cell body"], 1,
+    "Nodes of Ranvier are the empty gaps between myelin sheaths. The impulse jumps from one node to the next.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Structure of a neuron (labeled diagram)"]],
+
+  ["saraf", "Which type of neuron carries impulses from the receptors (sense organs) to the central nervous system?",
+    ["Motor neuron", "Sensory neuron", "Connector neuron", "Interneuron", "Multipolar neuron"], 1,
+    "Sensory neurons carry impulses from the receptors into the CNS. Remember: sensory = in.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/752f3db97818.jpg", "Schematic of the impulse loop in a fast movement"]],
+
+  ["saraf", "Which type of neuron carries commands from the central nervous system to the muscles or glands (effectors)?",
+    ["Sensory neuron", "Afferent neuron", "Motor neuron", "Association neuron", "Unipolar neuron"], 2,
+    "Motor neurons carry commands out of the CNS to the effectors. Remember: motor = movement.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/752f3db97818.jpg", "Schematic of the impulse loop in a fast movement"]],
+
+  ["saraf", "The human central nervous system (CNS) consists of...",
+    ["The brain and spinal cord", "The brain and cranial nerves", "The spinal cord and spinal nerves", "The sympathetic and parasympathetic nerves", "Receptors and effectors"], 0,
+    "The CNS consists of the brain and spinal cord. Cranial and spinal nerves belong to the peripheral nervous system."],
+
+  ["saraf", "Which part of the brain is the largest and acts as the center of intelligence, memory, consciousness, and voluntary movement?",
+    ["Cerebellum", "Cerebrum", "Medulla oblongata", "Pons Varolii", "Hypothalamus"], 1,
+    "The cerebrum is the largest part of the brain. It handles intelligence, memory, and voluntary movement.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3000839cc742.png", "The cerebrum seen from above with its four lobes"]],
+
+  ["saraf", "Which part of the brain controls body balance and the coordination of muscle movements?",
+    ["Cerebrum", "Cerebellum", "Occipital lobe", "Medulla spinalis", "Frontal lobe"], 1,
+    "The cerebellum controls balance and coordination of movement, like when you walk or write.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c373bf979f2f.png", "Sagittal (side) view of the human brain"]],
+
+  ["saraf", "Which part of the brain stem controls the heartbeat, breathing, and blood pressure?",
+    ["Cerebellum", "Hypothalamus", "Medulla oblongata", "Occipital lobe", "Corpus luteum"], 2,
+    "The medulla oblongata sits in the brain stem and works automatically. It manages breathing, the heart, and blood pressure.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c373bf979f2f.png", "Sagittal (side) view of the human brain"]],
+
+  ["saraf", "Which lobe of the cerebrum acts as the center of vision?",
+    ["Frontal lobe", "Parietal lobe", "Temporal lobe", "Occipital lobe", "Insular lobe"], 3,
+    "The occipital lobe is at the back of the head, near the eyes. Remember: the eyes are at the back, so the occipital lobe handles vision.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3000839cc742.png", "The cerebrum seen from above with its four lobes"]],
+
+  ["saraf", "Which lobe of the cerebrum is the center of hearing and smell?",
+    ["Frontal lobe", "Parietal lobe", "Temporal lobe", "Occipital lobe", "Cerebellum"], 2,
+    "The temporal lobe is on the side of the head, near the ears. That is why it handles hearing and smell.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3000839cc742.png", "The cerebrum seen from above with its four lobes"]],
+
+  ["saraf", "Which lobe of the cerebrum plays a role in thinking, planning, problem-solving, and controlling voluntary movements?",
+    ["Frontal lobe", "Parietal lobe", "Temporal lobe", "Occipital lobe", "Medulla oblongata"], 0,
+    "The frontal lobe is at the front of the head. It handles thinking, planning, and problem-solving.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3000839cc742.png", "The cerebrum seen from above with its four lobes"]],
+
+  ["saraf", "Which lobe of the cerebrum processes the sensations of touch, pressure, temperature, and pain?",
+    ["Frontal lobe", "Parietal lobe", "Temporal lobe", "Occipital lobe", "Hypothalamus"], 1,
+    "The parietal lobe sits on top of the head. It processes touch, pressure, temperature, and pain.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3000839cc742.png", "The cerebrum seen from above with its four lobes"]],
+
+  ["saraf", "What is the narrow junction between the end of one neuron's axon and the dendrite of the next neuron called?",
+    ["Node of Ranvier", "Synapse", "Axon", "Effector", "Ganglion"], 1,
+    "A synapse is the tiny gap between two neurons. The impulse crosses this gap.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Structure of a neuron (labeled diagram)"]],
+
+  ["saraf", "Which chemical released at the synapse carries the impulse from one neuron to the next neuron?",
+    ["Hormone", "Enzyme", "Neurotransmitter", "Lysozyme", "Hemoglobin"], 2,
+    "Neurotransmitters are the chemical messengers in the synaptic cleft.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Structure of a neuron (labeled diagram)"]],
+
+  ["saraf", "Which is the most common example of a neurotransmitter that triggers the contraction of the skeletal muscles?",
+    ["Adrenaline", "Acetylcholine", "Serotonin", "Dopamine", "Endorphin"], 1,
+    "Acetylcholine triggers muscle contraction. It is released at the junction between nerves and muscles.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Structure of a neuron (labeled diagram)"]],
+
+  ["saraf", "What do we call a fast, unintentional movement that protects the body from danger?",
+    ["Voluntary movement", "Reflex movement", "Peristaltic movement", "Autonomic movement", "Synergistic movement"], 1,
+    "Reflexes are fast and unintentional - like pulling your hand away from something hot.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/752f3db97818.jpg", "Schematic of the impulse loop in a fast movement"]],
+
+  ["saraf", "Where is the control center for the body's reflex movements (like pulling your hand away from something hot) located?",
+    ["Cerebrum", "Cerebellum", "Spinal cord (medulla spinalis)", "Hypothalamus", "Temporal lobe"], 2,
+    "The reflex center is in the spinal cord, so the response happens fast without waiting for a command from the brain.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/752f3db97818.jpg", "Schematic of the impulse loop in a fast movement"]],
+
+  ["saraf", "Which is the correct path of impulses in a normal (conscious) movement?",
+    ["Receptor → Motor neuron → Brain → Sensory neuron → Effector", "Receptor → Sensory neuron → Brain → Motor neuron → Effector", "Receptor → Sensory neuron → Spinal cord → Motor neuron → Effector", "Effector → Sensory neuron → Brain → Motor neuron → Receptor", "Brain → Sensory neuron → Receptor → Motor neuron → Effector"], 1,
+    "Conscious movement passes through the brain. The order is: receptor, sensory neuron, brain, motor neuron, then effector.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/752f3db97818.jpg", "Schematic of the impulse loop in a fast movement"]],
+
+  ["saraf", "Which is the correct path of impulses in a reflex movement?",
+    ["Receptor → Sensory neuron → Brain → Motor neuron → Effector", "Receptor → Motor neuron → Spinal cord → Sensory neuron → Effector", "Receptor → Sensory neuron → Spinal cord → Motor neuron → Effector", "Receptor → Connector neuron → Brain → Motor neuron → Effector", "Effector → Motor neuron → Spinal cord → Sensory neuron → Receptor"], 2,
+    "Reflexes skip the brain. The impulse is passed on in the spinal cord and goes straight to the motor neuron.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/752f3db97818.jpg", "Schematic of the impulse loop in a fast movement"]],
+
+  ["saraf", "The autonomic nervous system is divided into two parts that work in opposite (antagonistic) ways. They are...",
+    ["Cranial and spinal", "Sensory and motor", "Sympathetic and parasympathetic", "Afferent and efferent", "Cerebrum and cerebellum"], 2,
+    "The autonomic nervous system consists of the sympathetic (alert) and parasympathetic (rest) divisions. They work against each other."],
+
+  ["saraf", "Which of the following activities is triggered by the sympathetic nerves?",
+    ["Slowing down the heartbeat", "Constricting the pupils of the eyes", "Speeding up the heartbeat and widening the bronchi", "Increasing saliva production", "Increasing the peristalsis of the intestines"], 2,
+    "The sympathetic system is alert mode. The heart beats faster and the bronchi widen so more oxygen gets in.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg", "Phases of the cardiac cycle with the blood-pressure curve"]],
+
+  ["saraf", "Which of the following activities is triggered by the parasympathetic nerves?",
+    ["Increasing blood pressure", "Inhibiting digestion", "Widening the pupils of the eyes", "Slowing down the heartbeat and stimulating digestion", "Triggering the release of glucose from the liver"], 3,
+    "The parasympathetic system is rest mode. The heart slows down and digestion runs better.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg", "Phases of the cardiac cycle with the blood-pressure curve"]],
+
+  ["saraf", "What is the condition of a neuron's plasma membrane at rest (not transmitting an impulse), in which the outside is positively charged and the inside is negatively charged, called?",
+    ["Depolarization", "Repolarization", "Polarization", "Hyperpolarization", "Action potential"], 2,
+    "At rest, the membrane is polarized: positive on the outside and negative on the inside.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/46773210c10b.jpg", "Membrane potential (mV) changes during one nerve impulse"]],
+
+  ["saraf", "What do we call the rapid inflow of Na+ ions into the axon that makes the charge inside the membrane more positive than outside the membrane?",
+    ["Polarization", "Depolarization", "Repolarization", "Hyperpolarization", "Synapse"], 1,
+    "Depolarization happens when Na+ ions enter and flip the membrane's charges. This event starts the impulse.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/46773210c10b.jpg", "Membrane potential (mV) changes during one nerve impulse"]],
+
+  ["saraf", "If someone suffers a hard blow to the back of the head (occipital lobe), which functional disorder is most likely to happen?",
+    ["Loss of the ability to speak", "Vision problems or cortical blindness", "Loss of balance while walking", "Permanent deafness", "Paralysis of the right leg"], 1,
+    "The occipital lobe is the vision center. A blow to the back of the head can disturb vision.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3000839cc742.png", "The cerebrum seen from above with its four lobes"]],
+
+  ["saraf", "Which nervous system disorder happens when a blood vessel in the brain becomes blocked or bursts, stopping the oxygen supply to the brain tissue?",
+    ["Epilepsy", "Stroke", "Migraine", "Amnesia", "Vertigo"], 1,
+    "A stroke happens when blood flow to the brain is disturbed. Brain tissue lacks oxygen and can be damaged.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3000839cc742.png", "The cerebrum seen from above with its four lobes"]],
+
+  ["saraf", "Which neurotransmitter regulates mood, appetite, and sleep, and often drops in people with depression?",
+    ["Acetylcholine", "Serotonin", "Glutamate", "Histamine", "Noradrenaline"], 1,
+    "Serotonin affects mood, appetite, and sleep. Its levels are often low in depression."],
+
+  ["saraf", "How do depressant drugs such as alcohol and tranquilizers work on the central nervous system?",
+    ["Triggering excessive adrenaline release", "Boosting the effect of the inhibitory neurotransmitter (GABA), which slows down brain activity", "Inhibiting the enzyme acetylcholinesterase", "Permanently destroying the myelin sheath", "Increasing the frequency of action potentials in sensory neurons"], 1,
+    "Depressants slow down brain activity. They boost GABA, an inhibitory neurotransmitter."],
+
+  ["saraf", "How do stimulant psychoactive substances like caffeine and amphetamine affect the nervous system?",
+    ["Blocking dopamine and norepinephrine receptors", "Increasing central nervous system activity, causing alertness and reducing sleepiness", "Suppressing the breathing center in the medulla oblongata", "Inhibiting the release of glutamate in the cerebral cortex", "Triggering hyperpolarization of all motor neurons"], 1,
+    "Stimulants make the brain more active, so we feel alert and less sleepy."],
+
+  ["saraf", "Which phase of the heartbeat happens when the heart muscle contracts and pumps blood out of the heart?",
+    ["Diastole", "Systole", "Implantation", "Ovulation"], 1,
+    "Systole is the contraction phase of the heart, when blood is pumped out. Diastole is the relaxation phase, when the heart refills with blood.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg", "Phases of the cardiac cycle with the blood-pressure curve"]],
+
+  ["saraf", "A person's blood pressure is recorded as 120/80 mmHg. The second number (80) shows the blood pressure while the heart relaxes and fills with blood, which is called the ... pressure.",
+    ["Systolic", "Diastolic", "Ranvier", "Acetylcholine"], 1,
+    "The first number (120) is the systolic pressure, when the heart pumps. The second number (80) is the diastolic pressure, when the heart relaxes.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg", "Phases of the cardiac cycle with the blood-pressure curve"]],
+
+  ["tumbuhan", "Ginger, turmeric, and galangal reproduce vegetatively (naturally) using an underground stem that grows sideways and has nodes. What is this stem called?",
+    ["Bulb", "Rhizome", "Runner (stolon)", "Root tuber"], 1,
+    "A rhizome is a stem that grows horizontally underground and has nodes. Ginger and turmeric are examples.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0ccc02cf96f4.jpg", "Ginger plant: the stem grows sideways underground"]],
+
+  ["tumbuhan", "In flowering plants (Angiospermae), double fertilization occurs. What is the result of one sperm nucleus fusing with the egg cell?",
+    ["Ovule", "Endosperm", "Haploid pollen grain", "Hard fruit wall", "Zygote"], 4,
+    "One sperm nucleus fuses with the egg cell and forms the zygote. The egg cell lies inside the embryo sac within the ovule.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ac84b3031a.png", "Double fertilization in a flowering plant (diagram)"]],
+
+  ["tumbuhan", "In the double fertilization of Angiospermae, the other sperm nucleus fuses with the secondary embryo sac nucleus (polar nuclei) to form...",
+    ["Ovule", "Endosperm", "Style", "Calyx (sepal)"], 1,
+    "The second fusion produces the endosperm, the food reserve for the growing seed.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ac84b3031a.png", "Double fertilization in a flowering plant (diagram)"]],
+
+  ["tumbuhan", "What is the fundamental difference between fertilization in Angiospermae and Gymnospermae?",
+    ["Angiospermae undergo double fertilization and their ovules are protected inside the fruit, while Gymnospermae undergo single fertilization and their ovules are not protected by a fruit wall", "Gymnospermae undergo double fertilization, while Angiospermae do not undergo fertilization at all", "Angiospermae do not have ovules", "Gymnospermae always reproduce with bulbs"], 0,
+    "Angiospermae have an ovary that protects the ovule and undergo double fertilization. Gymnospermae have no ovary and only single fertilization.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ac84b3031a.png", "Double fertilization in a flowering plant (diagram)"]]
+];
+
+const tfQuestions = [
+
+  ["saraf", "Dendrites receive stimuli and carry them toward the cell body.", true,
+    "Dendrites are the receivers of stimuli. Remember: dendrites deliver the signal in to the cell body.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Structure of a neuron (labeled diagram)"]],
+
+  ["saraf", "Axons carry impulses away from the cell body toward other neurons or effectors.", true,
+    "Axons carry impulses out of the cell body. Remember: axon = away.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Structure of a neuron (labeled diagram)"]],
+
+  ["saraf", "The control center for reflex movements is located in the cerebrum.", false,
+    "The reflex center is in the spinal cord, not the cerebrum. That is exactly why reflexes happen fast, without thinking first.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/752f3db97818.jpg", "Schematic of the impulse loop in a fast movement"]],
+
+  ["saraf", "The cerebellum controls body balance and the coordination of muscle movements.", true,
+    "The cerebellum is indeed the center of balance and coordination, like when walking or writing.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c373bf979f2f.png", "Sagittal (side) view of the human brain"]],
+
+  ["saraf", "When a person panics or runs, the sympathetic nerves speed up the heartbeat and widen the airways.", true,
+    "That is the fight-or-flight alert mode of the sympathetic system: the heart pounds and breathing gets faster.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg", "Phases of the cardiac cycle with the blood-pressure curve"]],
+
+  ["saraf", "Systole is the phase when the heart muscle relaxes and blood flows in to fill the heart.", false,
+    "The opposite is true: systole is the CONTRACTION phase that pumps blood out. The relaxation phase that fills the heart is called diastole.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg", "Phases of the cardiac cycle with the blood-pressure curve"]],
+
+  ["saraf", "In a blood pressure reading of 120/80 mmHg, the number 120 shows the diastolic pressure.", false,
+    "The first number (120) is the systolic pressure, when the heart pumps. The second number (80) is the diastolic pressure, when the heart relaxes.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg", "Phases of the cardiac cycle with the blood-pressure curve"]],
+
+  ["saraf", "Impulses cross the synaptic gap between neurons with the help of chemicals called neurotransmitters.", true,
+    "Neurotransmitters (like acetylcholine) pass the message from one neuron to the next across the synapse.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Structure of a neuron (labeled diagram)"]],
+
+  ["repro", "In a normal pregnancy, fertilization (the meeting of sperm and egg) happens inside the uterus.", false,
+    "Fertilization happens in the fallopian tube (oviduct). Only afterwards does the zygote move to the uterus to attach (implantation).", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Female reproductive organs (diagram)"]],
+
+  ["repro", "The ovary produces ova as well as the hormones estrogen and progesterone.", true,
+    "The ovary's two main jobs: producing egg cells and the female reproductive hormones.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Female reproductive organs (diagram)"]],
+
+  ["repro", "The scrotum keeps the testes slightly cooler than body temperature so that sperm stay healthy.", true,
+    "Sperm need a temperature slightly lower than body temperature - that is the job of the scrotum.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2b7f104d9193.jpg", "Illustration of the testis, epididymis, and vas deferens"]],
+
+  ["repro", "The hormone progesterone keeps the uterine wall (endometrium) thick.", true,
+    "Progesterone is the caretaker of the endometrium. When its level drops, the lining sheds as menstruation.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c8b510b54391.jpg", "Hormone levels during one menstrual cycle"]],
+
+  ["repro", "Menstruation happens because of a surge in the hormone LH.", false,
+    "The LH surge triggers ovulation, not menstruation. Menstruation happens because progesterone drops and the endometrium sheds.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c8b510b54391.jpg", "Hormone levels during one menstrual cycle"]],
+
+  ["repro", "During pregnancy, the mother's blood and the fetus's blood mix directly in the placenta.", false,
+    "The placenta only transports substances (nutrients, oxygen, waste). The mother's blood and the fetus's blood stay separate.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ccd6c441951.jpg", "The fetus develops inside the uterus (womb)"]],
+
+  ["repro", "HIV attacks CD4 T lymphocytes, weakening the immune system.", true,
+    "That is why people with HIV are very vulnerable to other infections."],
+
+  ["repro", "Mature sperm are stored temporarily in the vas deferens.", false,
+    "Sperm mature and are stored in the epididymis. The vas deferens only carries sperm toward the urethra.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2b7f104d9193.jpg", "Illustration of the testis, epididymis, and vas deferens"]],
+
+  ["tumbuhan", "A rhizome is a stem that grows horizontally underground and has nodes, like ginger and turmeric.", true,
+    "Rhizome traits: underground, horizontal, with nodes, and new shoots grow from the nodes.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0ccc02cf96f4.jpg", "Ginger plant: the stem grows sideways underground"]],
+
+  ["tumbuhan", "Onions reproduce naturally through vegetative reproduction using bulbs.", true,
+    "The layers of an onion are leaves that store food, and new shoots grow from the sides.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b6f2c5acd839.jpg", "Onion bulb: layers of scaly leaves"]],
+
+  ["tumbuhan", "A runner (stolon) is a stem that grows along the ground surface and can produce new plants, like in strawberry.", true,
+    "New plants grow at the nodes of runners - just look at a strawberry plant.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ba1eefb3461c.jpg", "Strawberry plant with stems creeping along the ground"]],
+
+  ["tumbuhan", "In double fertilization, the fusion of the first sperm nucleus with the egg cell produces the endosperm.", false,
+    "The first fusion produces the ZYGOTE. The endosperm comes from the second fusion (the second sperm nucleus + the secondary embryo sac nucleus).", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ac84b3031a.png", "Double fertilization in a flowering plant (diagram)"]],
+
+  ["tumbuhan", "The endosperm serves as the food reserve of the seed.", true,
+    "This product of the second fusion stores food for the growing embryo inside the seed.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ac84b3031a.png", "Double fertilization in a flowering plant (diagram)"]],
+
+  ["tumbuhan", "Gymnospermae undergo double fertilization just like Angiospermae.", false,
+    "Gymnospermae undergo SINGLE fertilization, and their ovules are not protected by an ovary.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ac84b3031a.png", "Double fertilization in a flowering plant (diagram)"]],
+
+  ["tumbuhan", "In Angiospermae, the ovule is protected inside the ovary.", true,
+    "Angio means closed seed: the ovule is safe inside the ovary. That is the difference from Gymnospermae.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ac84b3031a.png", "Double fertilization in a flowering plant (diagram)"]],
+
+  ["tumbuhan", "Natural vegetative reproduction means plants reproduce through seeds produced by pollination.", false,
+    "Natural vegetative reproduction happens WITHOUT seeds (through rhizomes, bulbs, runners, and shoots). Reproduction through seeds and pollination is called generative (sexual)."]
+];
+
+const videoData = [
+  { group: "Nervous System", videos: [
+    { id: "mADuTi6zQ9o", title: "Grade 9: Summary of the Coordination System & Homeostasis (Indonesian curriculum)", ch: "Bu And' Channel", lang: "id",
+      desc: "A summary of the grade 9 science material that matches the Indonesian national curriculum - connects best with the practice questions on this site." },
+    { id: "bNTjxOvIvNU", title: "The Nervous System in Humans", ch: "Edu Sains Indonesia", lang: "id",
+      desc: "A general explanation of the nervous system: neurons, the central nervous system, and the peripheral nerves." },
+    { id: "WDUIoYj4Vj4", title: "How a Reflex Movement Happens", ch: "wirahadiecom", lang: "id",
+      desc: "An animation of the reflex path from receptor to effector - great for understanding impulse-order questions." },
+    { id: "Yx02kQkCDPU", title: "Central and Peripheral Nervous System", ch: "Zelvi Sapitri", lang: "id",
+      desc: "The difference between the central and peripheral nervous systems, explained simply." }
+  ]},
+  { group: "Human Reproductive System", videos: [
+    { id: "xdQarav62i0", title: "Human Reproductive System, Fertilization and Pregnancy", ch: "ICCHA JESSICA", lang: "id",
+      desc: "Complete grade 9 material: reproductive organs, fertilization, all the way to pregnancy." },
+    { id: "5amu9zl2sok", title: "Male Reproductive Organs - Grade 9 Science", ch: "Lexy Belantara", lang: "id",
+      desc: "Focuses on the male reproductive organs and their functions (grade 9, semester 1)." },
+    { id: "QRmG2h3Rui0", title: "The Menstrual Cycle - Educational Animation", ch: "Dolewak", lang: "id",
+      desc: "A popular animation (watched millions of times) explaining the phases of the menstrual cycle." },
+    { id: "Ic9tizeW06A", title: "Ovulation and the Menstrual Cycle - 3D Animation", ch: "suciresvi MD", lang: "id",
+      desc: "A 3D animation of the egg's journey and the fertile window in one cycle." },
+    { id: "9LfGvnRXFBg", title: "Grade 9 Reproduction Practice Questions - Froggy Jump Game", ch: "ayah tanto", lang: "id",
+      desc: "Learn by playing: grade 9 reproduction questions in a game format." }
+  ]},
+  { group: "Plant Reproduction", videos: [
+    { id: "pgWBGzdL4Jo", title: "Grade 9 Science Chapter 2 - Vegetative Reproduction in Angiosperms", ch: "DEVLAS KEREN", lang: "id",
+      desc: "Grade 9 chapter 2 material about vegetative reproduction in plants." },
+    { id: "B4bKLeHQ5bY", title: "Natural Vegetative Reproduction in Plants", ch: "Achmad Juanda", lang: "id",
+      desc: "Examples of natural vegetative reproduction: rhizomes, bulbs, runners, and shoots." },
+    { id: "6QRxGdBNMAw", title: "Double Fertilization | Plant Biology", ch: "sci-ology",
+      desc: "An animation of the two sperm nuclei in double fertilization - very clear for understanding the process." },
+    { id: "QMBGMUgAqCs", title: "Angiosperm Reproduction (Amoeba Sisters)", ch: "Amoeba Sisters",
+      desc: "A world-famous channel: flower parts, pollination, and double fertilization explained in a light, funny style." }
+  ]}
+];
+
+let currentFilter = "all";
+let tfFilter = "all";
+let score = 0, answered = 0;
+let tfScore = 0, tfAnswered = 0;
+const answeredMap = {};
+const tfAnsweredMap = {};
+const labels = ["A", "B", "C", "D", "E"];
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function qFigHtml(img) {
+  if (!img) return "";
+  return `<figure class="q-fig"><a href="${img[0]}" target="_blank" rel="noopener" title="Click to enlarge"><img src="${img[0]}" alt="${escapeHtml(img[1])}" loading="lazy"></a><figcaption>${escapeHtml(img[1])}</figcaption></figure>`;
+}
+
+const topicNames = { saraf: "Nervous System", repro: "Reproductive System", tumbuhan: "Plant Reproduction" };
+
+function visibleIndexes() {
+  return questions
+    .map((q, i) => ({ q, i }))
+    .filter(x => currentFilter === "all" || x.q[0] === currentFilter)
+    .map(x => x.i);
+}
+
+function renderQuiz() {
+  const list = document.getElementById("quiz-list");
+  const idxs = visibleIndexes();
+  list.innerHTML = "";
+  idxs.forEach((i, pos) => {
+    const [topic, stem, opts, ans, exp] = questions[i];
+    const img = questions[i][5];
+    const card = document.createElement("div");
+    card.className = "card";
+    const chosen = answeredMap[i];
+    const done = chosen !== undefined;
+    let html = `<div class="question-num">Question ${pos + 1}<span class="topic-tag">${topicNames[topic]}</span></div>
+      <div class="question-text">${escapeHtml(stem)}</div>` +
+      qFigHtml(img) + `
+      <div class="options">`;
+    opts.forEach((o, j) => {
+      let cls = "opt";
+      if (done) {
+        if (j === ans) cls += " correct";
+        if (j === chosen && chosen !== ans) cls += " wrong";
+      }
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${done ? "disabled" : ""}>${labels[j]}. ${escapeHtml(o)}</button>`;
+    });
+    html += `</div>`;
+    if (done) {
+      const correct = chosen === ans;
+      html += `<div class="feedback ${correct ? "good" : "bad"}">${correct ? "Correct!" : `Not quite. The answer is ${labels[ans]}.`}</div>`;
+      html += `<div class="explanation show"><strong>Explanation:</strong><br>${escapeHtml(exp)}</div>`;
+    }
+    card.innerHTML = html;
+    list.appendChild(card);
+  });
+  if (idxs.length === 0) list.innerHTML = `<div class="empty">No questions for this topic yet.</div>`;
+}
+
+function updateScore() {
+  score = 0; answered = 0;
+  Object.keys(answeredMap).forEach(k => {
+    answered++;
+    if (answeredMap[k] === questions[k][3]) score++;
+  });
+  document.getElementById("score").textContent = score;
+  document.getElementById("answered").textContent = answered;
+}
+
+function visibleTfIndexes() {
+  return tfQuestions
+    .map((q, i) => ({ q, i }))
+    .filter(x => tfFilter === "all" || x.q[0] === tfFilter)
+    .map(x => x.i);
+}
+
+function renderTF() {
+  const list = document.getElementById("tf-list");
+  const idxs = visibleTfIndexes();
+  list.innerHTML = "";
+  idxs.forEach((i, pos) => {
+    const [topic, stem, isTrue, exp] = tfQuestions[i];
+    const img = tfQuestions[i][4];
+    const card = document.createElement("div");
+    card.className = "card";
+    const chosen = tfAnsweredMap[i];
+    const done = chosen !== undefined;
+    let html = `<div class="question-num">Statement ${pos + 1}<span class="topic-tag">${topicNames[topic]}</span></div>
+      <div class="question-text">${escapeHtml(stem)}</div>` +
+      qFigHtml(img) + `
+      <div class="tf-options">`;
+    const kinds = [["true", "True"], ["false", "False"]];
+    kinds.forEach(([kind, label]) => {
+      let cls = "tf-opt " + kind;
+      if (done) {
+        const correctKind = isTrue ? "true" : "false";
+        if (kind === correctKind) cls += " correct";
+        if (kind === chosen && chosen !== correctKind) cls += " wrong";
+      }
+      html += `<button class="${cls}" data-tf="${i}" data-kind="${kind}" ${done ? "disabled" : ""}>${label}</button>`;
+    });
+    html += `</div>`;
+    if (done) {
+      const correctKind = isTrue ? "true" : "false";
+      const correct = chosen === correctKind;
+      const verdict = isTrue ? "this statement is TRUE." : "this statement is actually FALSE.";
+      html += `<div class="feedback ${correct ? "good" : "bad"}">${correct ? "Exactly right! " + verdict : `Not quite. Actually, ${verdict}`}</div>`;
+      html += `<div class="explanation show"><strong>Explanation:</strong><br>${escapeHtml(exp)}</div>`;
+    }
+    card.innerHTML = html;
+    list.appendChild(card);
+  });
+  if (idxs.length === 0) list.innerHTML = `<div class="empty">No statements for this topic yet.</div>`;
+}
+
+function updateTfScore() {
+  tfScore = 0; tfAnswered = 0;
+  Object.keys(tfAnsweredMap).forEach(k => {
+    tfAnswered++;
+    const isTrue = tfQuestions[k][2];
+    const correctKind = isTrue ? "true" : "false";
+    if (tfAnsweredMap[k] === correctKind) tfScore++;
+  });
+  document.getElementById("tf-score").textContent = tfScore;
+  document.getElementById("tf-answered").textContent = tfAnswered;
+}
+
+function renderVideos() {
+  const wrap = document.getElementById("video-list");
+  let total = 0;
+  wrap.innerHTML = videoData.map(group => {
+    total += group.videos.length;
+    return `<div class="video-group-title"><h2>${group.group}</h2><span class="topic-tag">${group.videos.length} videos</span></div>
+      <div class="video-grid">` +
+      group.videos.map(v => `
+        <div class="video-card">
+          <div class="video-media" data-yt="${v.id}">
+            <button class="video-thumb" aria-label="Play video: ${escapeHtml(v.title)}">
+              <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="Video thumbnail: ${escapeHtml(v.title)}" loading="lazy">
+              <span class="play-tri"></span>
+            </button>
+          </div>
+          <div class="video-info">
+            <h3>${escapeHtml(v.title)}${v.lang === "id" ? '<span class="lang-tag">ID</span>' : ""}</h3>
+            <p>${escapeHtml(v.desc)}</p>
+            <span class="video-channel">${escapeHtml(v.ch)}</span>
+          </div>
+        </div>`).join("") +
+      `</div>`;
+  }).join("");
+  document.getElementById("count-video").textContent = total;
+}
+
+document.getElementById("quiz-list").addEventListener("click", e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  const qi = +btn.dataset.q, oi = +btn.dataset.o;
+  answeredMap[qi] = oi;
+  updateScore();
+  renderQuiz();
+});
+
+document.getElementById("filters").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll("#filters .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  currentFilter = btn.dataset.filter;
+  renderQuiz();
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  Object.keys(answeredMap).forEach(k => delete answeredMap[k]);
+  updateScore();
+  renderQuiz();
+});
+
+document.getElementById("tf-list").addEventListener("click", e => {
+  const btn = e.target.closest(".tf-opt");
+  if (!btn || btn.disabled) return;
+  const qi = +btn.dataset.tf, kind = btn.dataset.kind;
+  tfAnsweredMap[qi] = kind;
+  updateTfScore();
+  renderTF();
+});
+
+document.getElementById("tf-filters").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll("#tf-filters .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  tfFilter = btn.dataset.tffilter;
+  renderTF();
+});
+
+document.getElementById("tf-resetBtn").addEventListener("click", () => {
+  Object.keys(tfAnsweredMap).forEach(k => delete tfAnsweredMap[k]);
+  updateTfScore();
+  renderTF();
+});
+
+document.getElementById("video-list").addEventListener("click", e => {
+  const thumb = e.target.closest(".video-thumb");
+  if (!thumb) return;
+  const media = thumb.closest(".video-media");
+  const yt = media.dataset.yt;
+  media.innerHTML = `<iframe class="video-frame" src="https://www.youtube.com/embed/${yt}?autoplay=1&rel=0" title="Learning video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+});
+
+function showTab(target) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.target === target));
+  document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === target));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => showTab(btn.dataset.target));
+});
+
+document.querySelectorAll("[data-goto]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentFilter = btn.dataset.goto;
+    document.querySelectorAll("#filters .chip").forEach(c => c.classList.toggle("active", c.dataset.filter === currentFilter));
+    renderQuiz();
+    showTab("latihan");
+  });
+});
+
+document.querySelectorAll("[data-tf-goto]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    tfFilter = btn.dataset.tfGoto;
+    document.querySelectorAll("#tf-filters .chip").forEach(c => c.classList.toggle("active", c.dataset.tffilter === tfFilter));
+    renderTF();
+    showTab("benarsalah");
+  });
+});
+
+renderQuiz();
+updateScore();
+renderTF();
+updateTfScore();
+renderVideos();
+document.getElementById("count-pg").textContent = questions.length;
+document.getElementById("count-tf").textContent = tfQuestions.length;
+</script>
+</body>
+</html>
