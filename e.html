@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bio Thingamabab</title>
+<style>
+  :root {
+    --bg: #f0fdf4;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #047857;
+    --primary-dark: #065f46;
+    --accent: #0ea5e9;
+    --good: #059669;
+    --bad: #dc2626;
+    --tip: #fef9c3;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    padding: 28px 20px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.9rem; }
+  header p { margin: 0; opacity: 0.92; }
+  nav.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 16px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .tab-btn, .chip {
+    border: none;
+    background: #d1fae5;
+    color: var(--primary-dark);
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.93rem;
+    font-weight: 600;
+  }
+  .tab-btn.active, .chip.active { background: var(--primary); color: white; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .card h2 { margin-top: 0; font-size: 1.3rem; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .card ul { margin: 6px 0 0 20px; padding: 0; }
+  .card li { margin-bottom: 6px; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .topic-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .topic-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .btn {
+    margin-top: auto;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    align-self: flex-start;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn.secondary { background: #6b7280; }
+  .btn.secondary:hover { background: #4b5563; }
+  .filter-row, .score-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--card);
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .filter-row { justify-content: center; }
+  .question-num { font-weight: 700; color: var(--primary); font-size: 0.92rem; }
+  .topic-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-left: 6px;
+    font-weight: 600;
+  }
+  .question-text { white-space: pre-line; margin: 8px 0 14px; }
+  .options { display: grid; gap: 8px; }
+  .opt {
+    text-align: left;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text);
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--primary); background: #ecfdf5; }
+  .opt.correct { border-color: var(--good); background: #ecfdf5; }
+  .opt.wrong { border-color: var(--bad); background: #fef2f2; }
+  .opt:disabled { cursor: default; }
+  .feedback { margin-top: 10px; font-weight: 600; }
+  .feedback.good { color: var(--good); }
+  .feedback.bad { color: var(--bad); }
+  .explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    background: #f9fafb;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+  }
+  .explanation.show { display: block; }
+  .tip-card { background: var(--tip); }
+  .tip-card p { margin: 0; }
+  .tip-card + .tip-card { margin-top: 0; }
+  .empty { text-align: center; color: var(--muted); padding: 30px 0; }
+  .note-box {
+    background: #fff7ed;
+    border-left: 4px solid #f97316;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 0.95rem;
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Bio Thingamabab</h1>
+  <p>Sistem Saraf &bull; Sistem Reproduksi &bull; Reproduksi Tumbuhan</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-target="start">Mulai</button>
+  <button class="tab-btn" data-target="materi">Materi</button>
+  <button class="tab-btn" data-target="latihan">Latihan</button>
+  <button class="tab-btn" data-target="tips">Kiat &amp; Trik</button>
+</nav>
+
+<main>
+
+  <section id="start" class="section active">
+    <div class="card">
+      <h2>Selamat datang!</h2>
+      <p>Situs ini membantu kamu memahami materi Biologi kelas 9 dengan cara yang sederhana. Ada ringkasan materi, 62 soal pilihan ganda, dan kiat untuk mengingat hal-hal yang sering membingungkan.</p>
+      <p><strong>Cara belajar yang disarankan:</strong></p>
+      <ol>
+        <li>Baca ringkasan materi di tab <em>Materi</em>.</li>
+        <li>Coba jawab soal di tab <em>Latihan</em> sebelum melihat pembahasan.</li>
+        <li>Setelah menjawab, pembahasan langsung muncul. Baca dengan teliti walaupun jawabanmu benar.</li>
+        <li>Jika sering salah di satu topik, buka tab <em>Kiat &amp; Trik</em>.</li>
+      </ol>
+    </div>
+
+    <div class="topic-grid">
+      <div class="topic-card">
+        <h3>Sistem Saraf</h3>
+        <p>Neuron, jenis saraf, otak, refleks, saraf otonom, dan impuls saraf.</p>
+        <button class="btn" data-goto="saraf">Latihan Sistem Saraf</button>
+      </div>
+      <div class="topic-card">
+        <h3>Sistem Reproduksi</h3>
+        <p>Organ reproduksi pria dan wanita, hormon, menstruasi, kehamilan, dan PMS.</p>
+        <button class="btn" data-goto="repro">Latihan Sistem Reproduksi</button>
+      </div>
+      <div class="topic-card">
+        <h3>Reproduksi Tumbuhan</h3>
+        <p>Perkembangbiakan vegetatif alami dan pembuahan ganda pada Angiospermae.</p>
+        <button class="btn" data-goto="tumbuhan">Latihan Reproduksi Tumbuhan</button>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="materi" class="section">
+    <div class="card">
+      <h2>1. Sistem Saraf</h2>
+      <ul>
+        <li><strong>Neuron</strong> (sel saraf) adalah unit terkecil sistem saraf. Bagian-bagiannya: dendrit (penerima rangsangan), badan sel (pusat sel), akson (penghantar impuls), dan selubung mielin (pelindung dan pempercepat impuls).</li>
+        <li><strong>Jenis neuron:</strong> neuron sensorik membawa impuls dari reseptor ke otak atau sumsum tulang belakang. Neuron motorik membawa perintah dari otak atau sumsum ke otot atau kelenjar (efektor). Neuron konektor menghubungkan keduanya di dalam SSP.</li>
+        <li><strong>Sistem saraf pusat (SSP)</strong> terdiri dari otak dan sumsum tulang belakang. Otak besar (serebrum) mengatur kecerdasan dan gerak sadar. Otak kecil (serebelum) mengatur keseimbangan dan koordinasi. Medula oblongata mengatur jantung, napas, dan tekanan darah.</li>
+        <li><strong>Lobus otak besar:</strong> lobus oksipital untuk penglihatan, lobus temporal untuk pendengaran dan penciuman, lobus parietal untuk sentuhan dan suhu, lobus frontal untuk berpikir dan merencanakan.</li>
+        <li><strong>Gerak sadar</strong> melewati otak. <strong>Gerak refleks</strong> cepat dan tidak disadari, dengan pusat kendali di sumsum tulang belakang.</li>
+        <li><strong>Sinapsis</strong> adalah celah antara dua neuron. Impuls berpindah melalui <strong>neurotransmitter</strong>, misalnya asetilkolin untuk kontraksi otot.</li>
+        <li><strong>Saraf otonom</strong> terdiri dari simpatik (siaga, mempercepat jantung) dan parasimpatik (istirahat, memperlambat jantung dan merangsang pencernaan).</li>
+        <li><strong>Gangguan:</strong> stroke terjadi saat aliran darah ke otak terhenti, sedangkan kekurangan serotonin sering dikaitkan dengan depresi.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2. Sistem Reproduksi Manusia</h2>
+      <ul>
+        <li><strong>Pria:</strong> testis (menghasilkan sperma dan testosteron), epididimis (tempat sperma matang dan disimpan), vas deferens (menyalurkan sperma), dan uretra. Skrotum menjaga testis tetap sedikit lebih dingin dari suhu tubuh agar sperma sehat.</li>
+        <li><strong>Wanita:</strong> ovarium (menghasilkan ovum, estrogen, dan progesteron), tuba fallopi (tempat fertilisasi), uterus atau rahim (tempat janin berkembang), serviks (leher rahim), dan vagina.</li>
+        <li><strong>Siklus menstruasi:</strong> FSH merangsang folikel tumbuh di awal siklus. LH mengalami lonjakan dan memicu ovulasi. Progesteron membuat dinding rahim (endometrium) menebal. Jika tidak terjadi kehamilan, progesteron turun dan endometrium luruh sebagai menstruasi.</li>
+        <li><strong>Fertilisasi</strong> terjadi di tuba fallopi. Zigot kemudian berkembang menjadi embrio dan menempel di endometrium (implantasi).</li>
+        <li><strong>Kehamilan:</strong> plasenta menyalurkan makanan dan oksigen dari ibu ke janin, serta membuang zat sisa. Cairan ketuban (amnion) melindungi janin dari guncangan.</li>
+        <li><strong>PMS:</strong> gonore disebabkan bakteri <em>Neisseria gonorrhoeae</em>, sifilis disebabkan bakteri <em>Treponema pallidum</em>, dan HIV menyerang limfosit T CD4 sehingga daya tahan tubuh melemah.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>3. Reproduksi Tumbuhan</h2>
+      <ul>
+        <li><strong>Reproduksi vegetatif alami:</strong> tumbuhan berkembang biak tanpa biji, misalnya lewat rimpang (jahe, kunyit, lengkuas), umbi lapis, geragih (stolon), dan umbi akar.</li>
+        <li><strong>Angiospermae (berbiji tertutup)</strong> mengalami pembuahan ganda. Satu inti sperma melebur dengan sel telur menjadi zigot. Inti sperma lainnya melebur dengan kandung lembaga sekunder menjadi endosperma, yaitu cadangan makanan untuk biji.</li>
+        <li><strong>Gymnospermae (berbiji terbuka)</strong> mengalami pembuahan tunggal. Bakal bijinya tidak terlindungi oleh bakal buah.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section id="latihan" class="section">
+    <div class="filter-row" id="filters">
+      <button class="chip active" data-filter="all">Semua</button>
+      <button class="chip" data-filter="saraf">Sistem Saraf</button>
+      <button class="chip" data-filter="repro">Sistem Reproduksi</button>
+      <button class="chip" data-filter="tumbuhan">Reproduksi Tumbuhan</button>
+    </div>
+    <div class="score-bar">
+      <span>Skor: <strong id="score">0</strong> benar dari <span id="answered">0</span> soal dijawab</span>
+      <button class="btn secondary" id="resetBtn">Ulangi dari awal</button>
+    </div>
+    <div id="quiz-list"></div>
+  </section>
+
+
+  <section id="tips" class="section">
+    <div class="card tip-card">
+      <h3>1. Dendrit = datang, akson = keluar</h3>
+      <p>Dendrit menerima rangsangan, jadi ia "datang" ke badan sel. Akson membawa impuls "keluar" dari badan sel. Huruf D untuk datang dan A untuk keluar.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>2. Sensorik masuk ke otak, motorik keluar dari otak</h3>
+      <p>Sensorik berasal dari kata sensor (merasakan dan membawa masuk). Motorik berasal dari kata motor (menggerakkan dan membawa keluar).</p>
+    </div>
+    <div class="card tip-card">
+      <h3>3. Hafalkan urutan gerak dengan singkatan R-S-O-M-E</h3>
+      <p>Gerak sadar: Reseptor → Sensorik → Otak → Motorik → Efektor. Gerak refleks melewati otak: Reseptor → Sensorik → Sumsum tulang belakang → Motorik → Efektor.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>4. Simpatik = siaga, parasimpatik = santai</h3>
+      <p>Simpatik aktif saat takut atau terburu-buru: jantung berdetak cepat dan saluran napas melebar. Parasimpatik aktif saat tenang: jantung melambat dan pencernaan berjalan.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>5. Letak lobus menunjukkan fungsinya</h3>
+      <p>Oksipital ada di belakang kepala, jadi untuk mata. Temporal ada di samping dekat telinga, jadi untuk pendengaran dan penciuman. Parietal ada di atas, jadi untuk sentuhan. Frontal ada di depan, jadi untuk berpikir.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>6. Jalur sperma: TEVU</h3>
+      <p>Testis → Epididimis → Vas deferens → Uretra. Urutan ini dipakai di banyak soal, jadi sebaiknya kamu hafal.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>7. Ingat peran tiap hormon</h3>
+      <p>FSH menumbuhkan folikel di awal siklus. LH melonjak dan memicu ovulasi. Progesteron menebalkan dinding rahim. Jika progesteron turun, terjadi menstruasi.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>8. Ikuti lokasi setiap peristiwa</h3>
+      <p>Fertilisasi terjadi di tuba fallopi. Implantasi terjadi di endometrium. Janin berkembang di uterus. Jika kamu tahu di mana sesuatu terjadi, banyak soal bisa dijawab dengan mudah.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>9. Perbedaan oogenesis dan spermatogenesis</h3>
+      <p>Spermatogenesis menghasilkan 4 sperma fungsional. Oogenesis hanya menghasilkan 1 ovum fungsional, sisanya badan polar yang akhirnya hilang.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>10. Waspadai kata kunci dalam soal</h3>
+      <p>Perhatikan kata seperti "sadar" dan "tidak disadari", "paling mungkin", "kecuali", dan "bukan". Kata-kata ini sering menjadi jebakan dan menentukan jawaban yang benar.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>11. Soal bernomor (1), (2), (3)</h3>
+      <p>Periksa setiap pernyataan satu per satu dan beri tanda benar atau salah. Setelah itu, cari pilihan yang memuat semua nomor yang benar.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>12. Cara belajar yang efektif</h3>
+      <p>Tebak jawabanmu dulu, baru lihat pembahasan. Jika salah, tulis ulang alasannya dengan kata-katamu sendiri. Cara ini membantu kamu mengingat lebih lama daripada sekadar membaca ulang.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+
+document.addEventListener("contextmenu", event => event.preventDefault());
+
+document.addEventListener("keydown", event => {
+  const key = event.key.toLowerCase();
+  const blocked =
+    key === "f12" ||
+    ((event.ctrlKey || event.metaKey) && event.shiftKey &&
+      ["i", "j", "c", "k"].includes(key)) ||
+    ((event.ctrlKey || event.metaKey) && ["u", "s", "p"].includes(key));
+
+  if (blocked) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+}, true);
+
+const questions = [
+
+  ["repro", "Tempat terjadinya fertilisasi (pembuahan sel telur oleh sel sperma) pada sistem reproduksi wanita normal adalah...",
+    ["Ovarium", "Uterus (rahim)", "Tuba fallopi (oviduk)", "Vagina"], 2,
+    "Fertilisasi terjadi di tuba fallopi. Sperma bertemu sel telur di saluran ini, lalu zigot bergerak menuju rahim."],
+
+  ["repro", "Hormon yang memicu terjadinya ovulasi (pelepasan sel telur matang dari folikel ovarium) pada siklus menstruasi adalah...",
+    ["Progesteron dan oksitosin", "Estrogen dan prolaktin", "Luteinizing Hormone (LH)", "Follicle-Stimulating Hormone (FSH) saja tanpa lonjakan hormon lain"], 2,
+    "LH mengalami lonjakan di tengah siklus dan memicu ovulasi. FSH bekerja lebih awal untuk menumbuhkan folikel."],
+
+  ["repro", "Perhatikan pasangan organ reproduksi pria dan fungsinya berikut:\n(1) Testis: menghasilkan sel sperma dan hormon testosteron\n(2) Epididimis: tempat pematangan dan penyimpanan sementara sperma\n(3) Vas deferens: saluran yang menyalurkan sperma dari epididimis ke uretra\n(4) Skrotum: tempat perkembangan embrio sebelum dilahirkan\nPasangan yang tepat ditunjukkan oleh nomor...",
+    ["1, 2, dan 3", "1, 2, dan 4", "1, 3, dan 4", "2, 3, dan 4"], 0,
+    "Pernyataan (4) salah. Skrotum hanya membungkus testis dan menjaga suhunya. Embrio tidak berkembang di skrotum, melainkan di rahim."],
+
+  ["repro", "Jika kadar hormon progesteron menurun drastis menjelang akhir siklus menstruasi dan tidak terjadi pembuahan, peristiwa yang akan terjadi pada dinding rahim (endometrium) adalah...",
+    ["Endometrium menebal semakin kuat untuk mempersiapkan implantasi", "Endometrium meluruh bersama darah yang keluar sebagai menstruasi", "Ovarium berhenti memproduksi sel telur selamanya", "Terjadi pembuahan sel telur di dalam rahim"], 1,
+    "Progesteron menjaga dinding rahim tetap tebal. Jika progesteron turun, dinding itu luruh dan keluar sebagai menstruasi."],
+
+  ["saraf", "Seseorang mengalami gangguan pada sistem saraf sehingga koordinasi gerak tangan dan kakinya menjadi tidak teratur, meskipun kesadarannya tetap baik. Bagian sistem saraf yang paling mungkin mengalami gangguan adalah...",
+    ["Otak kecil", "Lobus oksipital", "Saraf simpatik", "Reseptor pada kulit"], 0,
+    "Otak kecil (serebelum) mengatur koordinasi dan keseimbangan gerak. Kesadaran yang tetap baik menunjukkan bahwa otak besar tidak bermasalah."],
+
+  ["repro", "Urutan perjalanan sel sperma mulai dari tempat diproduksi hingga keluar dari tubuh pria yang paling tepat adalah...",
+    ["Testis → vas deferens → epididimis → uretra", "Testis → epididimis → vas deferens → uretra", "Epididimis → testis → vas deferens → uretra", "Vas deferens → testis → epididimis → uretra"], 1,
+    "Sperma dibuat di testis, lalu matang di epididimis, lalu dialirkan lewat vas deferens, dan keluar lewat uretra. Ingat singkatan TEVU."],
+
+  ["repro", "Perhatikan ciri-ciri berikut:\n(1) Menghasilkan sel ovum (sel telur)\n(2) Menghasilkan hormon estrogen dan progesteron\n(3) Tempat pertumbuhan dan perkembangan janin hingga lahir\nFungsi yang dimiliki oleh ovarium ditunjukkan oleh nomor...",
+    ["1 dan 2", "1 dan 3", "2 dan 3", "1, 2, dan 3"], 0,
+    "Ovarium menghasilkan ovum dan hormon. Pernyataan (3) adalah fungsi rahim, bukan ovarium."],
+
+  ["repro", "Bagian dinding rahim yang menebal secara berkala untuk mempersiapkan penempelan embrio (implantasi) disebut...",
+    ["Serviks", "Endometrium", "Oviduk", "Himen"], 1,
+    "Endometrium adalah lapisan dalam dinding rahim. Lapisan ini menebal setiap siklus untuk menerima embrio."],
+
+  ["repro", "Peristiwa pelepasan oosit sekunder (sel telur) dari ovarium menuju tuba fallopi disebut...",
+    ["Menstruasi", "Ovulasi", "Implantasi", "Ovarium"], 1,
+    "Ovulasi adalah pelepasan sel telur. Menstruasi berbeda karena itu adalah luruhnya dinding rahim."],
+
+  ["repro", "Hormon yang berperan merangsang pertumbuhan dan pematangan folikel di dalam ovarium pada awal siklus menstruasi adalah...",
+    ["Follicle-Stimulating Hormone (FSH)", "Oksitosin", "Prolaktin", "Adrenalin"], 0,
+    "FSH berarti hormon perangsang folikel. Ia bekerja di awal siklus, saat folikel mulai tumbuh."],
+
+  ["repro", "Jika pembuahan (fertilisasi) terjadi dan zigot berhasil menempel pada dinding rahim, kondisi hormonal yang umumnya terjadi adalah...",
+    ["Kadar progesteron turun drastis agar terjadi menstruasi", "Kadar progesteron tetap tinggi untuk mempertahankan ketebalan dinding rahim", "Ovarium langsung berhenti menghasilkan semua hormon reproduksi", "Terjadi peluruhan endometrium secara menyeluruh"], 1,
+    "Saat hamil, progesteron tetap tinggi agar dinding rahim tidak luruh. Dengan begitu, janin mendapat tempat untuk berkembang."],
+
+  ["repro", "Perbedaan utama antara oogenesis dan spermatogenesis pada manusia adalah...",
+    ["Spermatogenesis menghasilkan empat sel sperma fungsional, sedangkan oogenesis umumnya menghasilkan satu ovum fungsional dan badan polar", "Oogenesis berlangsung seumur hidup sejak lahir, sedangkan spermatogenesis hanya terjadi sebelum lahir", "Spermatogenesis menghasilkan sel diploid, sedangkan oogenesis menghasilkan sel haploid", "Oogenesis terjadi di dalam testis, sedangkan spermatogenesis terjadi di dalam ovarium"], 0,
+    "Dari satu sel induk, spermatogenesis menghasilkan 4 sperma fungsional. Oogenesis hanya menghasilkan 1 ovum fungsional, sedangkan tiga sel lainnya adalah badan polar."],
+
+  ["repro", "Bagian saluran reproduksi wanita yang menghubungkan rongga rahim (uterus) dengan saluran vagina adalah...",
+    ["Tuba fallopi", "Serviks (leher rahim)", "Fimbriae", "Endometrium"], 1,
+    "Serviks adalah leher rahim. Ia menjadi penghubung antara rahim dan vagina."],
+
+  ["repro", "Struktur berbentuk seperti jari-jari di ujung tuba fallopi yang membantu menangkap sel telur saat ovulasi disebut...",
+    ["Serviks", "Fimbriae", "Plasenta", "Amnion"], 1,
+    "Fimbriae seperti jari-jari di ujung tuba. Mereka menyapu sel telur dari ovarium masuk ke dalam tuba."],
+
+  ["repro", "Seorang siswa mengamati bahwa pada masa pubertas, remaja laki-laki mengalami perubahan suara menjadi lebih berat dan tumbuhnya jakun. Perubahan tersebut dipicu oleh hormon...",
+    ["Estrogen", "Progesteron", "Testosteron", "Oksitosin"], 2,
+    "Testosteron adalah hormon utama pria. Ia memicu ciri kelamin sekunder seperti suara berat dan tumbuhnya jakun."],
+
+  ["repro", "Selama kehamilan, struktur yang berfungsi menyalurkan zat makanan dan oksigen dari darah ibu ke darah janin serta membuang zat sisa metabolisme janin adalah...",
+    ["Plasenta", "Epididimis", "Skrotum", "Vas deferens"], 0,
+    "Plasenta adalah jembatan pertukaran zat antara ibu dan janin. Ia tidak mencampur darah keduanya, tetapi tetap saling memberi zat."],
+
+  ["repro", "Kantung berisi cairan yang berfungsi melindungi janin dari guncangan mekanis selama berada di dalam rahim adalah...",
+    ["Ketuban (amnion)", "Uretra", "Vesikula seminalis", "Kelenjar prostat"], 0,
+    "Ketuban adalah kantung cairan yang berfungsi sebagai bantalan. Ia melindungi janin dari benturan."],
+
+  ["repro", "Urutan perkembangan setelah fertilisasi hingga menempel pada dinding rahim yang paling tepat adalah...",
+    ["Zigot → embrio/blastokista → implantasi", "Blastokista → zigot → ovulasi", "Zigot → menstruasi → implantasi", "Embrio → ovulasi → fertilisasi"], 0,
+    "Setelah fertilisasi terbentuk zigot. Zigot berkembang menjadi blastokista atau embrio, lalu menempel di dinding rahim (implantasi)."],
+
+  ["repro", "Penyakit menular seksual (PMS) yang disebabkan oleh bakteri Neisseria gonorrhoeae dan menimbulkan rasa nyeri saat buang air kecil serta keluarnya nanah dari saluran kemih/kelamin adalah...",
+    ["Gonore (kencing nanah)", "Candidiasis", "Tinea pedis", "Asma bronkiale"], 0,
+    "Gonore disebabkan bakteri Neisseria gonorrhoeae. Gejalanya nyeri saat kencing dan keluar nanah."],
+
+  ["repro", "Infeksi pada saluran reproduksi yang ditandai dengan munculnya luka (ulkus) pada alat kelamin akibat infeksi bakteri Treponema pallidum dikenal sebagai...",
+    ["Sifilis", "Herpes genitalis", "Keputihan", "Kanker serviks"], 0,
+    "Sifilis disebabkan bakteri Treponema pallidum dan ditandai luka (ulkus) pada alat kelamin."],
+
+  ["repro", "Virus Human Immunodeficiency Virus (HIV) menyerang sistem kekebalan tubuh manusia, khususnya sel...",
+    ["Sel darah merah (eritrosit)", "Limfosit T tertentu (sel T CD4)", "Trombosit (keping darah)", "Sel saraf motorik"], 1,
+    "HIV menyerang sel T CD4, yaitu sel kekebalan yang penting. Jika jumlahnya berkurang, tubuh sulit melawan infeksi."],
+
+  ["repro", "Upaya menjaga kesehatan organ reproduksi sehari-hari yang paling tepat dilakukan setelah buang air kecil adalah...",
+    ["Membasuh dari arah belakang (anus) ke depan (kelamin) agar bersih", "Membasuh dari arah depan ke belakang menggunakan air bersih lalu mengeringkannya dengan handuk bersih/tisu", "Memakai pakaian dalam yang sangat ketat dan berbahan sintetis tebal sepanjang hari", "Menahan buang air kecil terlalu lama agar tidak sering ke toilet"], 1,
+    "Membasuh dari depan ke belakang mencegah bakteri dari anus masuk ke area kelamin. Mengeringkan area itu juga membantu mencegah infeksi."],
+
+  ["repro", "Jika seorang wanita mengalami penyumbatan pada kedua tuba fallopi, dampak langsung yang paling mungkin terjadi adalah...",
+    ["Sel sperma tidak dapat mencapai sel telur untuk melakukan fertilisasi secara alami di tuba fallopi", "Ovarium tidak lagi dapat menghasilkan hormon estrogen sama sekali", "Dinding rahim tidak dapat meluruh saat menstruasi karena tidak ada serviks", "Sel sperma tidak dapat masuk ke dalam vagina"], 0,
+    "Fertilisasi terjadi di tuba fallopi. Jika tuba tersumbat, sperma tidak dapat bertemu sel telur secara alami."],
+
+
+  ["saraf", "Jika neuron sensorik pada kaki seseorang mengalami kerusakan, apa yang paling mungkin terjadi?",
+    ["Otot kaki tidak dapat berkontraksi meskipun otak mengirim perintah", "Rangsangan dari kulit kaki tidak dapat diteruskan menuju sistem saraf pusat", "Detak jantung langsung berhenti berdetak", "Otak tidak dapat lagi mengatur keseimbangan tubuh"], 1,
+    "Neuron sensorik membawa rangsangan dari kulit ke sistem saraf pusat. Jika rusak, rangsangan dari kaki tidak sampai ke otak."],
+
+  ["saraf", "Reseptor pada kulit yang peka terhadap rangsangan sentuhan, tekanan, nyeri, dan perubahan suhu berfungsi sebagai...",
+    ["Efektor yang menghasilkan gerakan", "Penerima rangsangan (stimulus) yang mengubahnya menjadi impuls saraf", "Penghubung antar-akson di dalam otak", "Pelindung tulang belakang"], 1,
+    "Reseptor adalah penerima rangsangan. Ia mengubah rangsangan dari luar menjadi impuls saraf."],
+
+  ["saraf", "Saat seseorang tiba-tiba dikejar anjing, tubuhnya bereaksi dengan mempercepat detak jantung dan melebarkan saluran napas. Respons tersebut terutama dipicu oleh aktivitas sistem saraf...",
+    ["Parasimpatik", "Simpatik", "Sadar", "Refleks"], 1,
+    "Simpatik aktif saat kita takut atau terburu-buru, misalnya fight or flight. Detak jantung naik dan saluran napas melebar."],
+
+
+  ["saraf", "Unit struktural dan fungsional terkecil dari sistem saraf disebut...",
+    ["Nefron", "Neuron", "Alveolus", "Akson", "Sinapsis"], 1,
+    "Neuron adalah sel saraf. Nefron adalah bagian ginjal, dan alveolus ada di paru-paru."],
+
+  ["saraf", "Bagian sel saraf yang berfungsi menerima rangsangan dari luar atau dari neuron lain adalah...",
+    ["Akson", "Badan sel", "Dendrit", "Selubung mielin", "Nodus Ranvier"], 2,
+    "Dendrit adalah bagian yang menerima rangsangan. Ingat: dendrit = datang."],
+
+  ["saraf", "Bagian sel saraf yang berfungsi meneruskan impuls menjauhi badan sel menuju neuron lain atau efektor adalah...",
+    ["Dendrit", "Akson (Neurit)", "Inti sel", "Sel Schwann", "Badan Nissl"], 1,
+    "Akson membawa impuls keluar dari badan sel. Ingat: akson = keluar."],
+
+  ["saraf", "Selubung lemak yang membungkus akson dan berfungsi melindungi serta mempercepat jalannya impuls saraf adalah...",
+    ["Selubung mielin", "Nodus Ranvier", "Neurotransmitter", "Sinapsis", "Akson"], 0,
+    "Selubung mielin adalah lapisan lemak. Ia melindungi akson dan membuat impuls berjalan lebih cepat."],
+
+  ["saraf", "Bagian akson yang tidak terbungkus selubung mielin dan berfungsi mempercepat transmisi impuls dengan cara melompat disebut...",
+    ["Celah sinapsis", "Nodus Ranvier", "Sel Schwann", "Dendrit", "Badan sel"], 1,
+    "Nodus Ranvier adalah celah kosong di antara selubung mielin. Impuls melompat dari satu celah ke celah berikutnya."],
+
+  ["saraf", "Jenis neuron yang berfungsi menghantarkan impuls dari reseptor (alat indra) menuju sistem saraf pusat adalah...",
+    ["Neuron motorik", "Neuron sensorik", "Neuron konektor", "Interneuron", "Neuron multipolar"], 1,
+    "Neuron sensorik membawa impuls masuk dari reseptor ke SSP. Ingat: sensorik = masuk."],
+
+  ["saraf", "Jenis neuron yang berfungsi menghantarkan perintah dari sistem saraf pusat menuju otot atau kelenjar (efektor) adalah...",
+    ["Neuron sensorik", "Neuron aferen", "Neuron motorik", "Neuron asosiasi", "Neuron unipolar"], 2,
+    "Neuron motorik membawa perintah keluar dari SSP ke efektor. Ingat: motorik = gerak."],
+
+  ["saraf", "Sistem saraf pusat manusia terdiri atas...",
+    ["Otak dan sumsum tulang belakang", "Otak dan saraf kranial", "Sumsum tulang belakang dan saraf spinal", "Saraf simpatik dan parasimpatik", "Reseptor dan efektor"], 0,
+    "SSP terdiri dari otak dan sumsum tulang belakang. Saraf kranial dan spinal termasuk sistem saraf tepi."],
+
+  ["saraf", "Bagian otak yang berukuran paling besar dan berfungsi sebagai pusat kecerdasan, ingatan, kesadaran, serta pengendali gerakan sadar adalah...",
+    ["Serebelum (otak kecil)", "Serebrum (otak besar)", "Medula oblongata", "Pons Varolii", "Hipotalamus"], 1,
+    "Serebrum adalah otak besar, bagian terbesar otak. Ia mengatur kecerdasan, ingatan, dan gerak sadar."],
+
+  ["saraf", "Bagian otak yang berfungsi mengatur keseimbangan tubuh dan koordinasi gerakan otot adalah...",
+    ["Serebrum", "Serebelum", "Lobus oksipital", "Medula spinalis", "Lobus frontal"], 1,
+    "Serebelum (otak kecil) mengatur keseimbangan dan koordinasi gerak, seperti saat berjalan atau menulis."],
+
+  ["saraf", "Bagian batang otak yang mengatur denyut jantung, pernapasan, dan tekanan darah adalah...",
+    ["Serebelum", "Hipotalamus", "Medula oblongata (sumsum lanjutan)", "Lobus oksipital", "Korpus luteum"], 2,
+    "Medula oblongata berada di batang otak dan bekerja otomatis. Ia mengatur napas, jantung, dan tekanan darah."],
+
+  ["saraf", "Lobus pada otak besar yang berfungsi sebagai pusat penglihatan adalah...",
+    ["Lobus frontal", "Lobus parietal", "Lobus temporal", "Lobus oksipital", "Lobus insular"], 3,
+    "Oksipital terletak di belakang kepala, dekat mata. Ingat: mata di belakang, jadi oksipital untuk penglihatan."],
+
+  ["saraf", "Lobus pada otak besar yang berfungsi sebagai pusat pendengaran dan penciuman adalah...",
+    ["Lobus frontal", "Lobus parietal", "Lobus temporal", "Lobus oksipital", "Serebelum"], 2,
+    "Temporal terletak di samping kepala, dekat telinga. Itu sebabnya ia mengatur pendengaran dan penciuman."],
+
+  ["saraf", "Lobus pada otak besar yang berperan dalam berpikir, perencanaan, pemecahan masalah, dan kontrol gerakan motorik adalah...",
+    ["Lobus frontal", "Lobus parietal", "Lobus temporal", "Lobus oksipital", "Medula oblongata"], 0,
+    "Frontal terletak di depan kepala. Ia berperan dalam berpikir, merencanakan, dan memecahkan masalah."],
+
+  ["saraf", "Lobus pada otak besar yang memproses sensasi sentuhan, tekanan, suhu, dan rasa sakit adalah...",
+    ["Lobus frontal", "Lobus parietal", "Lobus temporal", "Lobus oksipital", "Hipotalamus"], 1,
+    "Parietal berada di bagian atas kepala. Ia memproses rasa sentuhan, tekanan, suhu, dan nyeri."],
+
+  ["saraf", "Pertemuan atau celah sempit antara ujung akson suatu neuron dengan dendrit neuron berikutnya disebut...",
+    ["Nodus Ranvier", "Sinapsis", "Akson", "Efektor", "Ganglion"], 1,
+    "Sinapsis adalah celah kecil antara dua neuron. Impuls berpindah melewati celah ini."],
+
+  ["saraf", "Zat kimia yang dilepaskan di celah sinapsis untuk menghantarkan impuls dari satu neuron ke neuron lain disebut...",
+    ["Hormon", "Enzim", "Neurotransmitter", "Lisozim", "Hemoglobin"], 2,
+    "Neurotransmitter adalah zat kimia pembawa pesan di celah sinapsis."],
+
+  ["saraf", "Contoh neurotransmitter yang paling umum berperan dalam kontraksi otot rangka adalah...",
+    ["Adrenalin", "Asetilkolin", "Serotonin", "Dopamin", "Endorfin"], 1,
+    "Asetilkolin memicu otot berkontraksi. Ia dilepaskan di sambungan antara saraf dan otot."],
+
+  ["saraf", "Gerakan yang terjadi secara cepat dan tidak disadari untuk melindungi tubuh dari bahaya disebut...",
+    ["Gerak sadar", "Gerak refleks", "Gerak peristaltik", "Gerak otonom", "Gerak sinergis"], 1,
+    "Gerak refleks cepat dan tidak disadari. Contohnya menarik tangan saat menyentuh benda panas."],
+
+  ["saraf", "Pusat kendali gerak refleks tubuh (seperti menarik tangan saat menyentuh benda panas) terletak di...",
+    ["Otak besar", "Otak kecil", "Sumsum tulang belakang (medula spinalis)", "Hipotalamus", "Lobus temporal"], 2,
+    "Pusat refleks ada di sumsum tulang belakang, sehingga respons terjadi lebih cepat tanpa menunggu perintah dari otak."],
+
+  ["saraf", "Urutan jalannya impuls pada gerak biasa (sadar) yang benar adalah...",
+    ["Reseptor → Neuron motorik → Otak → Neuron sensorik → Efektor", "Reseptor → Neuron sensorik → Otak → Neuron motorik → Efektor", "Reseptor → Neuron sensorik → Sumsum tulang belakang → Neuron motorik → Efektor", "Efektor → Neuron sensorik → Otak → Neuron motorik → Reseptor", "Otak → Neuron sensorik → Reseptor → Neuron motorik → Efektor"], 1,
+    "Gerak sadar melewati otak. Urutannya: reseptor, neuron sensorik, otak, neuron motorik, lalu efektor."],
+
+  ["saraf", "Urutan jalannya impuls pada gerak refleks yang benar adalah...",
+    ["Reseptor → Neuron sensorik → Otak → Neuron motorik → Efektor", "Reseptor → Neuron motorik → Sumsum tulang belakang → Neuron sensorik → Efektor", "Reseptor → Neuron sensorik → Sumsum tulang belakang → Neuron motorik → Efektor", "Reseptor → Neuron konektor → Otak → Neuron motorik → Efektor", "Efektor → Neuron motorik → Sumsum tulang belakang → Neuron sensorik → Reseptor"], 2,
+    "Gerak refleks tidak melewati otak. Impuls diteruskan di sumsum tulang belakang, lalu langsung ke neuron motorik."],
+
+  ["saraf", "Sistem saraf otonom dibagi menjadi dua bagian yang bekerja secara berlawanan (antagonis), yaitu...",
+    ["Kranial dan spinal", "Sensorik dan motorik", "Simpatik dan parasimpatik", "Aferen dan eferen", "Serebrum dan serebelum"], 2,
+    "Saraf otonom terdiri dari simpatik (siaga) dan parasimpatik (istirahat). Keduanya bekerja berlawanan."],
+
+  ["saraf", "Aktivitas berikut yang dipicu oleh kerja saraf simpatik adalah...",
+    ["Memperlambat denyut jantung", "Mengecilkan pupil mata", "Mempercepat denyut jantung dan melebarkan bronkus", "Meningkatkan sekresi air liur", "Meningkatkan gerakan peristaltik usus"], 2,
+    "Simpatik adalah mode siaga. Jantung berdetak lebih cepat dan bronkus melebar agar lebih banyak oksigen masuk."],
+
+  ["saraf", "Aktivitas berikut yang dipicu oleh kerja saraf parasimpatik adalah...",
+    ["Meningkatkan tekanan darah", "Menghambat proses pencernaan", "Memperlebar pupil mata", "Memperlambat denyut jantung dan merangsang pencernaan", "Memicu pelepasan glukosa dari hati"], 3,
+    "Parasimpatik adalah mode santai. Jantung melambat dan pencernaan berjalan lebih baik."],
+
+  ["saraf", "Kondisi membran plasma neuron saat dalam keadaan istirahat (tidak menghantarkan impuls), di mana bagian luar bermuatan positif dan bagian dalam bermuatan negatif disebut...",
+    ["Depolarisasi", "Repolarisasi", "Polarisasi", "Hiperpolarisasi", "Potensial aksi"], 2,
+    "Saat istirahat, membran berada dalam keadaan terpolarisasi. Di luar positif dan di dalam negatif."],
+
+  ["saraf", "Peristiwa masuknya ion Na+ secara cepat ke dalam akson sehingga muatan di dalam membran menjadi lebih positif dibandingkan di luar membran disebut...",
+    ["Polarisasi", "Depolarisasi", "Repolarisasi", "Hiperpolarisasi", "Sinapsis"], 1,
+    "Depolarisasi terjadi saat ion Na+ masuk dan membalik muatan membran. Peristiwa ini memulai impuls."],
+
+  ["saraf", "Apabila seseorang mengalami benturan keras di bagian belakang kepala (lobus oksipital), gangguan fungsi yang paling mungkin terjadi adalah...",
+    ["Kehilangan kemampuan berbicara", "Gangguan penglihatan atau kebutaan kortikal", "Hilangnya keseimbangan saat berjalan", "Ketulian permanen", "Kelumpuhan pada kaki kanan"], 1,
+    "Lobus oksipital adalah pusat penglihatan. Benturan di belakang kepala dapat mengganggu penglihatan."],
+
+  ["saraf", "Gangguan sistem saraf yang terjadi akibat tersumbatnya atau pecahnya pembuluh darah di otak sehingga suplai oksigen ke jaringan otak terhenti disebut...",
+    ["Epilepsi", "Stroke", "Migrain", "Amnesia", "Vertigo"], 1,
+    "Stroke terjadi saat aliran darah ke otak terganggu. Jaringan otak kekurangan oksigen dan bisa rusak."],
+
+  ["saraf", "Neurotransmitter yang berperan dalam mengatur suasana hati (mood), nafsu makan, dan tidur, yang kadarnya sering menurun pada penderita depresi adalah...",
+    ["Asetilkolin", "Serotonin", "Glutamat", "Histamin", "Noradrenalin"], 1,
+    "Serotonin memengaruhi suasana hati, nafsu makan, dan tidur. Kadarnya sering rendah pada depresi."],
+
+  ["saraf", "Narkotika golongan depresan seperti alkohol dan obat penenang bekerja pada sistem saraf pusat dengan cara...",
+    ["Memacu pelepasan adrenalin secara berlebihan", "Meningkatkan efek neurotransmitter penghambat (GABA) sehingga memperlambat aktivitas otak", "Menghambat enzim asetilkolinesterase", "Merusak selubung mielin secara permanen", "Meningkatkan frekuensi potensial aksi pada neuron sensorik"], 1,
+    "Depresan memperlambat aktivitas otak. Ia meningkatkan efek GABA, yaitu neurotransmitter yang bersifat menghambat."],
+
+  ["saraf", "Zat psikoaktif golongan stimulan seperti kafein dan amfetamin memengaruhi sistem saraf dengan cara...",
+    ["Memblokir reseptor dopamin dan norepinefrin", "Meningkatkan aktivitas sistem saraf pusat sehingga menimbulkan rasa waspada dan mengurangi kantuk", "Menekan pusat pernapasan di medula oblongata", "Menghambat pelepasan glutamat di korteks serebri", "Memicu hiperpolarisasi pada seluruh neuron motorik"], 1,
+    "Stimulan membuat otak lebih aktif, sehingga kita terasa waspada dan tidak mengantuk."],
+
+  ["tumbuhan", "Jahe, kunyit, dan lengkuas berkembang biak secara vegetatif alami menggunakan bagian batang yang tumbuh menjalar di bawah tanah dan berbuku-buku yang disebut...",
+    ["Umbi lapis", "Rimpang (rhizoma)", "Geragih (stolon)", "Umbi akar"], 1,
+    "Rimpang adalah batang yang tumbuh mendatar di bawah tanah dan berbuku-buku. Jahe dan kunyit termasuk contohnya."],
+
+  ["tumbuhan", "Pada tumbuhan berbiji tertutup (Angiospermae), terjadi pembuahan ganda. Hasil dari peleburan satu inti sperma dengan sel telur adalah...",
+    ["Bakal biji", "Endosperma", "Serbuk sari haploid", "Kulit buah yang keras", "Zigot"], 4,
+    "Satu inti sperma melebur dengan sel telur dan membentuk zigot. Catatan: opsi asli soal tidak memuat jawaban ini, jadi pilihan 'Zigot' ditambahkan sebagai opsi E."],
+
+  ["tumbuhan", "Pada pembuahan ganda Angiospermae, inti sperma lainnya melebur dengan inti kandung lembaga sekunder (polar nucleus) untuk membentuk...",
+    ["Bakal biji", "Endosperma", "Tangkai putik", "Kelopak bunga"], 1,
+    "Peleburan kedua menghasilkan endosperma, yaitu cadangan makanan untuk biji yang sedang tumbuh."],
+
+  ["tumbuhan", "Perbedaan mendasar antara pembuahan pada Angiospermae dan Gymnospermae adalah...",
+    ["Angiospermae mengalami pembuahan ganda dan bakal bijinya terlindungi bakal buah, sedangkan Gymnospermae mengalami pembuahan tunggal dan bakal bijinya tidak terlindungi daun buah", "Gymnospermae mengalami pembuahan ganda, sedangkan Angiospermae tidak mengalami pembuahan", "Angiospermae tidak memiliki bakal biji", "Gymnospermae selalu berkembang biak dengan umbi lapis"], 0,
+    "Angiospermae punya bakal buah yang melindungi bakal biji dan mengalami pembuahan ganda. Gymnospermae tidak punya bakal buah dan pembuahannya tunggal."]
+];
+
+
+let currentFilter = "all";
+let score = 0, answered = 0;
+const answeredMap = {}; 
+const labels = ["A", "B", "C", "D", "E"];
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+const topicNames = { saraf: "Sistem Saraf", repro: "Sistem Reproduksi", tumbuhan: "Reproduksi Tumbuhan" };
+
+function visibleIndexes() {
+  return questions
+    .map((q, i) => ({ q, i }))
+    .filter(x => currentFilter === "all" || x.q[0] === currentFilter)
+    .map(x => x.i);
+}
+
+function renderQuiz() {
+  const list = document.getElementById("quiz-list");
+  const idxs = visibleIndexes();
+  list.innerHTML = "";
+  idxs.forEach(i => {
+    const [topic, stem, opts, ans, exp] = questions[i];
+    const card = document.createElement("div");
+    card.className = "card";
+    const chosen = answeredMap[i];
+    const done = chosen !== undefined;
+    let html = `<div class="question-num">Soal ${i + 1}<span class="topic-tag">${topicNames[topic]}</span></div>
+      <div class="question-text">${escapeHtml(stem)}</div>
+      <div class="options">`;
+    opts.forEach((o, j) => {
+      let cls = "opt";
+      if (done) {
+        if (j === ans) cls += " correct";
+        if (j === chosen && chosen !== ans) cls += " wrong";
+      }
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${done ? "disabled" : ""}>${labels[j]}. ${escapeHtml(o)}</button>`;
+    });
+    html += `</div>`;
+    if (done) {
+      const correct = chosen === ans;
+      html += `<div class="feedback ${correct ? "good" : "bad"}">${correct ? "Benar! 🎉" : `Belum tepat. Jawabannya adalah ${labels[ans]}.`}</div>`;
+      html += `<div class="explanation show"><strong>Pembahasan:</strong><br>${escapeHtml(exp)}</div>`;
+    }
+    card.innerHTML = html;
+    list.appendChild(card);
+  });
+  if (idxs.length === 0) list.innerHTML = `<div class="empty">Belum ada soal untuk topik ini.</div>`;
+}
+
+function updateScore() {
+  score = 0; answered = 0;
+  Object.keys(answeredMap).forEach(k => {
+    answered++;
+    if (answeredMap[k] === questions[k][3]) score++;
+  });
+  document.getElementById("score").textContent = score;
+  document.getElementById("answered").textContent = answered;
+}
+
+document.getElementById("quiz-list").addEventListener("click", e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  const qi = +btn.dataset.q, oi = +btn.dataset.o;
+  answeredMap[qi] = oi;
+  updateScore();
+  renderQuiz();
+});
+
+document.getElementById("filters").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  currentFilter = btn.dataset.filter;
+  renderQuiz();
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  Object.keys(answeredMap).forEach(k => delete answeredMap[k]);
+  updateScore();
+  renderQuiz();
+});
+
+
+function showTab(target) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.target === target));
+  document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === target));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => showTab(btn.dataset.target));
+});
+
+
+document.querySelectorAll("[data-goto]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentFilter = btn.dataset.goto;
+    document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.filter === currentFilter));
+    renderQuiz();
+    showTab("latihan");
+  });
+});
+
+renderQuiz();
+updateScore();
+</script>
+</body>
+</html>
