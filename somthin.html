@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Algebra &amp; Exponents Practice</title>
+<title>Latihan Aljabar &amp; Eksponen</title>
 <style>
   :root {
     --bg: #f4f6fb;
@@ -158,15 +158,15 @@
 <body>
 
 <header>
-  <h1>Algebra &amp; Exponents Practice</h1>
+  <h1>Latihan Aljabar &amp; Eksponen</h1>
   <p>GOOOOOON</p>
 </header>
 
 <nav class="tabs">
-  <button class="tab-btn active" data-target="start">Start Here</button>
-  <button class="tab-btn" data-target="mc">Multiple Choice</button>
-  <button class="tab-btn" data-target="essay">Essay Questions</button>
-  <button class="tab-btn" data-target="tips">Tips &amp; Tricks</button>
+  <button class="tab-btn active" data-target="start">Mulai di Sini</button>
+  <button class="tab-btn" data-target="mc">Pilihan Ganda</button>
+  <button class="tab-btn" data-target="essay">Soal Uraian</button>
+  <button class="tab-btn" data-target="tips">Kiat &amp; Trik</button>
 </nav>
 
 <main>
@@ -174,25 +174,25 @@
 
   <section id="start" class="section active">
     <div class="card">
-      <h2>Welcome!</h2>
-      <p>This site has 25 multiple-choice questions and 15 essay questions. Each one comes with a clear explanation written for beginners.</p>
-      <p><strong>How to use it:</strong></p>
+      <h2>Selamat Datang!</h2>
+      <p>Situs ini berisi 25 soal pilihan ganda dan 15 soal uraian. Setiap soal dilengkapi penjelasan yang mudah dipahami oleh pemula.</p>
+      <p><strong>Cara menggunakannya:</strong></p>
       <ol>
-        <li>Try the question on scratch paper first.</li>
-        <li>Pick an answer. You will see right away if it is correct.</li>
-        <li>Press <em>Show explanation</em> to see each step.</li>
-        <li>Use the <em>Tips &amp; Tricks</em> tab whenever you feel stuck.</li>
+        <li>Coba kerjakan soal terlebih dahulu di kertas coretan.</li>
+        <li>Pilih jawaban. Kamu akan langsung tahu apakah jawabanmu benar.</li>
+        <li>Tekan <em>Lihat penjelasan</em> untuk melihat langkah-langkahnya.</li>
+        <li>Buka tab <em>Kiat &amp; Trik</em> jika kamu mengalami kesulitan.</li>
       </ol>
     </div>
     <div class="card">
-      <h2>Key Formulas to Remember</h2>
+      <h2>Rumus Penting untuk Diingat</h2>
       <div class="formula-grid">
-        <div class="formula"><strong>Exponent rules</strong>aᵐ × aⁿ = aᵐ⁺ⁿ<br>aᵐ ÷ aⁿ = aᵐ⁻ⁿ<br>(aᵐ)ⁿ = aᵐⁿ<br>a⁰ = 1<br>a⁻ⁿ = 1/aⁿ</div>
-        <div class="formula"><strong>Square roots</strong>√a × √b = √(ab)<br>√48 = 4√3<br>a√b ± c√b = (a ± c)√b</div>
-        <div class="formula"><strong>Difference of squares</strong>(a + b)(a − b) = a² − b²</div>
-        <div class="formula"><strong>Speed formula</strong>distance = speed × time<br>time = distance ÷ speed</div>
-        <div class="formula"><strong>Rational denominator</strong>1/(√a + √b) = (√a − √b)/(a − b)</div>
-        <div class="formula"><strong>Factoring</strong>ax² + bx + c: find two numbers that multiply to a·c and add to b</div>
+        <div class="formula"><strong>Sifat-sifat eksponen</strong>aᵐ × aⁿ = aᵐ⁺ⁿ<br>aᵐ ÷ aⁿ = aᵐ⁻ⁿ<br>(aᵐ)ⁿ = aᵐⁿ<br>a⁰ = 1<br>a⁻ⁿ = 1/aⁿ</div>
+        <div class="formula"><strong>Akar kuadrat</strong>√a × √b = √(ab)<br>√48 = 4√3<br>a√b ± c√b = (a ± c)√b</div>
+        <div class="formula"><strong>Selisih dua kuadrat</strong>(a + b)(a − b) = a² − b²</div>
+        <div class="formula"><strong>Rumus kecepatan</strong>jarak = kecepatan × waktu<br>waktu = jarak ÷ kecepatan</div>
+        <div class="formula"><strong>Merasionalkan penyebut</strong>1/(√a + √b) = (√a − √b)/(a − b)</div>
+        <div class="formula"><strong>Faktorisasi</strong>ax² + bx + c: cari dua bilangan yang hasil kalinya a·c dan jumlahnya b</div>
       </div>
     </div>
   </section>
@@ -200,8 +200,8 @@
 
   <section id="mc" class="section">
     <div class="score-bar">
-      <span>Score: <strong id="score">0</strong> / <span id="answered">0</span> answered</span>
-      <button class="btn secondary" onclick="resetMC()">Reset</button>
+      <span>Skor: <strong id="score">0</strong> / <span id="answered">0</span> soal dijawab</span>
+      <button class="btn secondary" onclick="resetMC()">Ulangi</button>
     </div>
     <div id="mc-list"></div>
   </section>
@@ -214,48 +214,48 @@
 
   <section id="tips" class="section">
     <div class="card tip-card">
-      <h3>1. Read the question twice</h3>
-      <p>Underline the key words, such as "dari" (from), "paling sederhana" (simplest form), or "rasional" (rational). They tell you what to do.</p>
+      <h3>1. Baca soal dua kali</h3>
+      <p>Garisbawahi kata-kata penting, seperti "dari", "paling sederhana", atau "rasional". Kata-kata tersebut menunjukkan apa yang harus kamu lakukan.</p>
     </div>
     <div class="card tip-card">
-      <h3>2. "A dari B" means B − A</h3>
-      <p>"Kurangkan A dari B" means B minus A. The number after "dari" is the one you start with.</p>
+      <h3>2. "A dari B" berarti B − A</h3>
+      <p>"Kurangkan A dari B" berarti B dikurangi A. Bilangan setelah kata "dari" adalah bilangan yang ditulis terlebih dahulu.</p>
     </div>
     <div class="card tip-card">
-      <h3>3. Same base? Compare exponents.</h3>
-      <p>If both sides have the same base, such as 2, 3, or 5, you can drop the base and compare the powers. Example: 2^(3x−1) = 2⁷ means 3x − 1 = 7.</p>
+      <h3>3. Jika bilangan pokoknya sama, samakan eksponennya</h3>
+      <p>Jika kedua ruas memiliki bilangan pokok yang sama, seperti 2, 3, atau 5, bilangan pokoknya dapat dihilangkan lalu eksponennya disamakan. Contoh: 2^(3x−1) = 2⁷ berarti 3x − 1 = 7.</p>
     </div>
     <div class="card tip-card">
-      <h3>4. Turn big numbers into powers</h3>
-      <p>Write numbers as products of prime factors. For example, 49³ = (7²)³ = 7⁶ and 343 = 7³.</p>
+      <h3>4. Ubah bilangan besar menjadi bentuk pangkat</h3>
+      <p>Uraikan bilangan menjadi hasil kali faktor-faktor prima. Contoh: 49³ = (7²)³ = 7⁶ dan 343 = 7³.</p>
     </div>
     <div class="card tip-card">
-      <h3>5. Remove square roots from the bottom</h3>
-      <p>Multiply the top and bottom by the conjugate. Example: 1/(√7 + √3) × (√7 − √3)/(√7 − √3). The bottom becomes 7 − 3 = 4.</p>
+      <h3>5. Hilangkan akar dari penyebut</h3>
+      <p>Kalikan pembilang dan penyebut dengan bentuk sekawan. Contoh: 1/(√7 + √3) × (√7 − √3)/(√7 − √3). Penyebutnya menjadi 7 − 3 = 4.</p>
     </div>
     <div class="card tip-card">
-      <h3>6. Simplify radicals first</h3>
-      <p>Break a root into a perfect square times something else. √48 = √(16 · 3) = 4√3. Then you can add and subtract like terms.</p>
+      <h3>6. Sederhanakan bentuk akar terlebih dahulu</h3>
+      <p>Uraikan bilangan di dalam akar menjadi hasil kali bilangan kuadrat sempurna dan bilangan lainnya. √48 = √(16 · 3) = 4√3. Setelah itu, suku-suku sejenis dapat dijumlahkan atau dikurangkan.</p>
     </div>
     <div class="card tip-card">
-      <h3>7. Use a variable for unknown ages or amounts</h3>
-      <p>Write "ayah = x" and "anak = y" before writing equations. This makes word problems much easier to solve.</p>
+      <h3>7. Gunakan variabel untuk umur atau jumlah yang belum diketahui</h3>
+      <p>Tuliskan "ayah = x" dan "anak = y" sebelum menyusun persamaan. Cara ini memudahkan penyelesaian soal cerita.</p>
     </div>
     <div class="card tip-card">
-      <h3>8. Check with a simple number</h3>
-      <p>After you find an answer, substitute a number back into the original problem to see if both sides match.</p>
+      <h3>8. Periksa dengan mengganti variabel menggunakan bilangan sederhana</h3>
+      <p>Setelah mendapatkan jawaban, substitusikan suatu bilangan ke soal semula untuk memastikan kedua ruas bernilai sama.</p>
     </div>
     <div class="card tip-card">
-      <h3>9. Watch for the minus sign</h3>
-      <p>When subtracting a whole expression, change the sign of every term inside the brackets. −(4p − 7q + 5r) = −4p + 7q − 5r.</p>
+      <h3>9. Perhatikan tanda minus</h3>
+      <p>Saat mengurangkan seluruh bentuk aljabar, ubah tanda setiap suku di dalam kurung. −(4p − 7q + 5r) = −4p + 7q − 5r.</p>
     </div>
     <div class="card tip-card">
-      <h3>10. Work-rate and proportion problems</h3>
-      <p>Multiply workers × days to get the total work. If the job is done faster, the same total work is divided by fewer days.</p>
+      <h3>10. Soal perbandingan waktu kerja</h3>
+      <p>Kalikan jumlah pekerja × jumlah hari untuk mendapatkan total beban kerja. Jika pekerjaan harus selesai lebih cepat, total beban kerja yang sama dibagi dengan jumlah hari yang lebih sedikit.</p>
     </div>
     <div class="card tip-card">
-      <h3>11. If your answer is not an option</h3>
-      <p>Recheck your steps first. If you are confident, the answer key may contain a typo. Choose the closest option and note the difference.</p>
+      <h3>11. Jika jawabanmu tidak tersedia dalam pilihan</h3>
+      <p>Periksa kembali langkah-langkahmu terlebih dahulu. Jika kamu yakin, mungkin terdapat kesalahan pada kunci jawaban. Pilih opsi yang paling mendekati dan catat perbedaannya.</p>
     </div>
   </section>
 
@@ -266,128 +266,128 @@
 const mcQuestions = [
   { q: "1. Hasil pengurangan 4p − 7q + 5r dari 9p − 2q − 3r adalah ....",
     opts: ["5p + 5q − 8r", "5p − 9q + 2r", "−5p − 5q + 8r", "13p − 9q + 2r"], ans: 0,
-    steps: ["\"A dari B\" means B − A, so we compute (9p − 2q − 3r) − (4p − 7q + 5r).", "Remove the brackets by changing every sign inside: 9p − 2q − 3r − 4p + 7q − 5r.", "Combine like terms: 5p + 5q − 8r."] },
+    steps: ["\"A dari B\" berarti B − A, jadi kita hitung (9p − 2q − 3r) − (4p − 7q + 5r).", "Hilangkan tanda kurung dengan mengubah setiap tanda di dalamnya: 9p − 2q − 3r − 4p + 7q − 5r.", "Gabungkan suku-suku sejenis: 5p + 5q − 8r."] },
   { q: "2. Bentuk sederhana dari 3m(2m − 4n) − 2(m² − 5mn + 3n²) adalah ....",
     opts: ["4m² − 2mn − 6n²", "4m² − 22mn + 6n²", "8m² − 2mn − 6n²", "4m² − 7mn − 3n²"], ans: 0,
-    steps: ["Expand 3m(2m − 4n) = 6m² − 12mn.", "Expand −2(m² − 5mn + 3n²) = −2m² + 10mn − 6n².", "Add: 4m² − 2mn − 6n²."] },
+    steps: ["Jabarkan 3m(2m − 4n) = 6m² − 12mn.", "Jabarkan −2(m² − 5mn + 3n²) = −2m² + 10mn − 6n².", "Jumlahkan: 4m² − 2mn − 6n²."] },
   { q: "3. Papan kayu panjang 12/(√7 + √3) meter. Bentuk rasional panjangnya adalah ....",
     opts: ["3(√7 − √3) meter", "4(√7 − √3) meter", "3(√7 + √3) meter", "6(√7 − √3) meter"], ans: 0,
-    steps: ["Multiply the top and bottom by the conjugate (√7 − √3).", "Bottom: (√7 + √3)(√7 − √3) = 7 − 3 = 4.", "Top: 12(√7 − √3). Divide by 4: 3(√7 − √3)."] },
+    steps: ["Kalikan pembilang dan penyebut dengan bentuk sekawan (√7 − √3).", "Penyebut: (√7 + √3)(√7 − √3) = 7 − 3 = 4.", "Pembilang: 12(√7 − √3). Bagi dengan 4: 3(√7 − √3)."] },
   { q: "4. Bentuk sederhana dari (16³ × 27²) / (8² × 9⁴) adalah ....",
     opts: ["2⁶ × 3⁻²", "2¹⁸ × 3²", "2⁶ × 3²", "2¹⁰ × 3⁻²"], ans: 0,
-    steps: ["Write each number as a power of 2 or 3: 16³ = 2¹², 27² = 3⁶, 8² = 2⁶, 9⁴ = 3⁸.", "Top: 2¹² × 3⁶. Bottom: 2⁶ × 3⁸.", "Subtract the exponents: 2⁶ × 3⁻²."] },
+    steps: ["Nyatakan setiap bilangan sebagai pangkat 2 atau 3: 16³ = 2¹², 27² = 3⁶, 8² = 2⁶, 9⁴ = 3⁸.", "Pembilang: 2¹² × 3⁶. Penyebut: 2⁶ × 3⁸.", "Kurangkan eksponennya: 2⁶ × 3⁻²."] },
   { q: "5. Proyek renovasi selesai dalam 24 hari dengan 15 pekerja. Agar selesai dalam 18 hari, banyaknya pekerja tambahan adalah ....",
     opts: ["15 orang", "10 orang", "20 orang", "5 orang"], ans: 3,
-    steps: ["Total work = 15 × 24 = 360 worker-days.", "Workers needed for 18 days = 360 ÷ 18 = 20.", "Extra workers = 20 − 15 = 5."] },
+    steps: ["Total beban kerja = 15 × 24 = 360 hari-orang.", "Jumlah pekerja yang dibutuhkan untuk 18 hari = 360 ÷ 18 = 20.", "Pekerja tambahan = 20 − 15 = 5."] },
   { q: "6. Titik Q terletak di antara P dan R. PQ = (4x − 3) cm, QR = (2x + 7) cm, PR = 58 cm. Selisih PQ dan QR adalah ....",
     opts: ["5 cm", "8 cm", "12 cm", "14 cm"], ans: 1,
-    steps: ["Since Q is between P and R: PQ + QR = PR, so (4x − 3) + (2x + 7) = 58.", "6x + 4 = 58, so x = 9.", "PQ = 33 cm, QR = 25 cm. Difference = 8 cm."] },
+    steps: ["Karena Q berada di antara P dan R: PQ + QR = PR, sehingga (4x − 3) + (2x + 7) = 58.", "6x + 4 = 58, jadi x = 9.", "PQ = 33 cm, QR = 25 cm. Selisihnya = 8 cm."] },
   { q: "7. Diketahui 3^p × 3^q = 729 dan p = q + 2. Nilai p × q adalah ....",
     opts: ["6", "8", "12", "16"], ans: 1,
-    steps: ["729 = 3⁶, so 3^(p+q) = 3⁶ and p + q = 6.", "Substitute p = q + 2: (q + 2) + q = 6, so q = 2 and p = 4.", "p × q = 4 × 2 = 8."] },
+    steps: ["729 = 3⁶, sehingga 3^(p+q) = 3⁶ dan p + q = 6.", "Substitusikan p = q + 2: (q + 2) + q = 6, sehingga q = 2 dan p = 4.", "p × q = 4 × 2 = 8."] },
   { q: "8. Bentuk sederhana dari (3x² + 5x − 2) / (9x² − 1) adalah ....",
     opts: ["(x − 2)/(3x − 1)", "(x + 2)/(3x − 1)", "(3x − 1)/(x + 2)", "(x + 2)/(3x + 1)"], ans: 3,
-    steps: ["Factor the top: 3x² + 5x − 2 = (3x − 1)(x + 2).", "Factor the bottom (difference of squares): 9x² − 1 = (3x − 1)(3x + 1).", "Cancel (3x − 1): (x + 2)/(3x + 1)."] },
+    steps: ["Faktorkan pembilang: 3x² + 5x − 2 = (3x − 1)(x + 2).", "Faktorkan penyebut (selisih dua kuadrat): 9x² − 1 = (3x − 1)(3x + 1).", "Sederhanakan dengan mencoret (3x − 1): (x + 2)/(3x + 1)."] },
   { q: "9. Selisih umur ayah dan anak adalah 28 tahun. Jika umur ayah tiga kali umur anaknya, jumlah umur mereka 5 tahun lagi adalah ....",
     opts: ["56 tahun", "61 tahun", "66 tahun", "70 tahun"], ans: 2,
-    steps: ["Let ayah = x and anak = y.", "x − y = 28 and x = 3y, so 3y − y = 28, giving y = 14 and x = 42.", "In 5 years: (42 + 5) + (14 + 5) = 66."] },
+    steps: ["Misalkan umur ayah = x dan umur anak = y.", "x − y = 28 dan x = 3y, sehingga 3y − y = 28, maka y = 14 dan x = 42.", "Lima tahun lagi: (42 + 5) + (14 + 5) = 66."] },
   { q: "10. Bentuk rasional dari 18/√6 m² adalah ....",
     opts: ["3√6 m²", "6√3 m²", "2√6 m²", "3√3 m²"], ans: 0,
-    steps: ["Multiply by √6/√6: 18√6 / 6.", "18/6 = 3, so the result is 3√6."] },
+    steps: ["Kalikan dengan √6/√6: 18√6 / 6.", "18/6 = 3, jadi hasilnya 3√6."] },
   { q: "11. Sifat operasi bilangan berpangkat yang benar adalah ....",
     opts: ["(5³)⁴ = 5⁷", "4⁵ × 4⁻² = 4³", "6⁸ : 6² = 6⁴", "2³ + 2³ = 2⁶"], ans: 1,
-    steps: ["Check each option.", "(5³)⁴ = 5¹² (not 5⁷). 6⁸ : 6² = 6⁶ (not 6⁴). 2³ + 2³ = 16, but 2⁶ = 64.", "4⁵ × 4⁻² = 4³ is correct."] },
+    steps: ["Periksa setiap pilihan.", "(5³)⁴ = 5¹² (bukan 5⁷). 6⁸ : 6² = 6⁶ (bukan 6⁴). 2³ + 2³ = 16, sedangkan 2⁶ = 64.", "4⁵ × 4⁻² = 4³ adalah pernyataan yang benar."] },
   { q: "12. Hasil dari (2y + 3)/4 − (y − 5)/6 adalah ....",
     opts: ["(4y + 19)/12", "(4y − 1)/12", "(8y + 19)/12", "(4y + 1)/12"], ans: 0,
-    steps: ["Use 12 as the common denominator: 3(2y + 3) − 2(y − 5), all over 12.", "= (6y + 9 − 2y + 10)/12.", "= (4y + 19)/12."] },
+    steps: ["Gunakan 12 sebagai penyebut yang sama: 3(2y + 3) − 2(y − 5), seluruhnya dibagi 12.", "= (6y + 9 − 2y + 10)/12.", "= (4y + 19)/12."] },
   { q: "13. Bentuk pemfaktoran yang ekuivalen dengan 6x² + 11x − 10 adalah ....\n(1) (3x − 2)(2x + 5)\n(2) (6x − 4)(x + 5/2)\n(3) (3x + 5)(2x − 2)\n(4) 2(3x − 2)(x + 5/2)",
     opts: ["(1), (3), dan (4)", "(1) dan (3) saja", "(2) dan (3) saja", "(1), (2), dan (4)"], ans: 3,
-    steps: ["First factor: 6x² + 11x − 10 = (3x − 2)(2x + 5).", "(1) is the same, so it is correct.", "(2) = 2(3x − 2) · ½(2x + 5) = (3x − 2)(2x + 5), correct.", "(3) = 6x² + 4x − 10, which is wrong.", "(4) = 2 · ½ · (3x − 2)(2x + 5) = (3x − 2)(2x + 5), correct.", "So the correct statements are (1), (2), and (4)."] },
+    steps: ["Faktorkan terlebih dahulu: 6x² + 11x − 10 = (3x − 2)(2x + 5).", "(1) sama dengan hasil tersebut, jadi benar.", "(2) = 2(3x − 2) · ½(2x + 5) = (3x − 2)(2x + 5), jadi benar.", "(3) = 6x² + 4x − 10, jadi salah.", "(4) = 2 · ½ · (3x − 2)(2x + 5) = (3x − 2)(2x + 5), jadi benar.", "Jadi pernyataan yang benar adalah (1), (2), dan (4)."] },
   { q: "14. Hasil dari 49³ × 343⁴ dalam bentuk pangkat dengan basis 7 adalah ....",
     opts: ["7¹²", "7¹⁸", "7²⁴", "7³⁶"], ans: 1,
     steps: ["49³ = (7²)³ = 7⁶.", "343⁴ = (7³)⁴ = 7¹².", "7⁶ × 7¹² = 7¹⁸."] },
   { q: "15. Jika −4k + 9 dikurangkan dari 6k − 5, hasilnya adalah ....",
     opts: ["10k − 14", "−10k + 14", "2k + 4", "10k + 4"], ans: 0,
-    steps: ["Compute (6k − 5) − (−4k + 9).", "= 6k − 5 + 4k − 9.", "= 10k − 14."] },
+    steps: ["Hitung (6k − 5) − (−4k + 9).", "= 6k − 5 + 4k − 9.", "= 10k − 14."] },
   { q: "16. Bentuk sederhana dari 5(3p − 2q) − 3(4p − 5q) adalah ....",
     opts: ["3p − 25q", "27p + 5q", "3p + 5q", "3p − 5q"], ans: 2,
-    steps: ["Expand: 15p − 10q − 12p + 15q.", "Combine: 3p + 5q."] },
+    steps: ["Jabarkan: 15p − 10q − 12p + 15q.", "Gabungkan suku sejenis: 3p + 5q."] },
   { q: "17. Jika 64^(2n−4) = (−13)⁰, nilai n adalah ....",
     opts: ["0", "1", "2", "4"], ans: 2,
-    steps: ["Any nonzero number to the power 0 equals 1, so (−13)⁰ = 1.", "64 = 2⁶, so 64^(2n−4) = 2^(6(2n−4)).", "We need 6(2n − 4) = 0, so 2n − 4 = 0 and n = 2."] },
+    steps: ["Setiap bilangan bukan nol yang berpangkat 0 bernilai 1, sehingga (−13)⁰ = 1.", "64 = 2⁶, sehingga 64^(2n−4) = 2^(6(2n−4)).", "Maka 6(2n − 4) = 0, sehingga 2n − 4 = 0 dan n = 2."] },
   { q: "18. Perhatikan pernyataan berikut:\n(1) 8³ × 4⁵ = 2¹⁹\n(2) aᵖ : aᑫ = aᵖ⁻ᑫ (a ≠ 0)\n(3) 5⁻² × 5⁻³ = 1/5⁶\n(4) (x³y²)⁴ = x¹²y⁸\nPernyataan yang benar adalah ....",
     opts: ["(1), (2), dan (3)", "(1) dan (3) saja", "(1), (2), dan (4)", "(2), (3), dan (4)"], ans: 2,
-    steps: ["(1) 8³ × 4⁵ = 2⁹ × 2¹⁰ = 2¹⁹, correct.", "(2) Dividing powers with the same base subtracts exponents, correct.", "(3) 5⁻² × 5⁻³ = 5⁻⁵ = 1/5⁵, not 1/5⁶, so it is wrong.", "(4) (x³y²)⁴ = x¹²y⁸, correct.", "The correct statements are (1), (2), and (4)."] },
+    steps: ["(1) 8³ × 4⁵ = 2⁹ × 2¹⁰ = 2¹⁹, benar.", "(2) Pembagian bilangan berpangkat dengan bilangan pokok sama dilakukan dengan mengurangkan eksponennya, benar.", "(3) 5⁻² × 5⁻³ = 5⁻⁵ = 1/5⁵, bukan 1/5⁶, jadi salah.", "(4) (x³y²)⁴ = x¹²y⁸, benar.", "Pernyataan yang benar adalah (1), (2), dan (4)."] },
   { q: "19. Diketahui 2^(3x−1) = 128. Nilai dari 2x + 3 adalah ....",
     opts: ["6", "7", "8", "10"], ans: 2,
-    steps: ["128 = 2⁷, so 3x − 1 = 7, giving x = 8/3.", "2x + 3 = 16/3 + 3 = 25/3 ≈ 8.33.", "NOTE: 25/3 is not an option. The closest is 8 (C), but the answer key may have an error."], note: true },
+    steps: ["128 = 2⁷, sehingga 3x − 1 = 7 dan diperoleh x = 8/3.", "2x + 3 = 16/3 + 3 = 25/3 ≈ 8,33.", "CATATAN: 25/3 tidak tersedia dalam pilihan. Nilai yang paling mendekati adalah 8 (C), tetapi mungkin terdapat kesalahan pada kunci jawaban."], note: true },
   { q: "20. Bentuk paling sederhana dari (12a⁴b⁻²c⁵) / (18a³b³c²) adalah ....",
     opts: ["2a³c³ / (3b⁵)", "2c³ / (3a³b⁵)", "2b⁵c³ / (3a³)", "3c³ / (2a³b⁵)"], ans: 0,
-    steps: ["Simplify the number: 12/18 = 2/3.", "a: a⁴ ÷ a³ = a¹ = a.", "b: b⁻² ÷ b³ = b⁻⁵ = 1/b⁵.", "c: c⁵ ÷ c² = c³.", "Result: 2ac³ / (3b⁵).", "NOTE: No option matches exactly. Option A (2a³c³/3b⁵) is closest, but the correct power of a is 1, not 3. The answer key may have an error."], note: true },
+    steps: ["Sederhanakan bilangan: 12/18 = 2/3.", "a: a⁴ ÷ a³ = a¹ = a.", "b: b⁻² ÷ b³ = b⁻⁵ = 1/b⁵.", "c: c⁵ ÷ c² = c³.", "Hasil: 2ac³ / (3b⁵).", "CATATAN: Tidak ada pilihan yang tepat. Pilihan A (2a³c³/3b⁵) paling mendekati, tetapi pangkat a yang benar adalah 1, bukan 3. Mungkin terdapat kesalahan pada kunci jawaban."], note: true },
   { q: "21. Hasil dari 3√48 − 2√27 + √75 adalah ....",
     opts: ["9√3", "10√3", "11√3", "23√3"], ans: 2,
-    steps: ["Simplify each root: √48 = 4√3, √27 = 3√3, √75 = 5√3.", "3(4√3) − 2(3√3) + 5√3 = 12√3 − 6√3 + 5√3.", "= 11√3."] },
+    steps: ["Sederhanakan setiap bentuk akar: √48 = 4√3, √27 = 3√3, √75 = 5√3.", "3(4√3) − 2(3√3) + 5√3 = 12√3 − 6√3 + 5√3.", "= 11√3."] },
   { q: "22. Hasil perkalian (2√5 + 3)(2√5 − 3) adalah ....",
     opts: ["1", "11", "17", "29"], ans: 1,
-    steps: ["This is the difference of squares: (a + b)(a − b) = a² − b².", "(2√5)² − 3² = 20 − 9 = 11."] },
+    steps: ["Gunakan rumus selisih dua kuadrat: (a + b)(a − b) = a² − b².", "(2√5)² − 3² = 20 − 9 = 11."] },
   { q: "23. Jarak rata-rata planet ke bintang 1,5 × 10⁸ km. Kecepatan cahaya 3 × 10⁵ km/detik. Waktu cahaya dari bintang ke planet adalah ....",
     opts: ["50 detik", "500 detik", "2.000 detik", "5.000 detik"], ans: 1,
-    steps: ["Use time = distance ÷ speed.", "(1.5 × 10⁸) ÷ (3 × 10⁵) = 0.5 × 10³ = 500 seconds."] },
+    steps: ["Gunakan rumus waktu = jarak ÷ kecepatan.", "(1,5 × 10⁸) ÷ (3 × 10⁵) = 0,5 × 10³ = 500 detik."] },
   { q: "24. Mobil boks dengan kapasitas 1.200 kg. Berat mobil 140 kg. Setiap kotak 35 kg. Banyak kotak maksimal yang dapat diangkut adalah ....",
     opts: ["29 kotak", "30 kotak", "31 kotak", "34 kotak"], ans: 1,
-    steps: ["Remaining capacity = 1,200 − 140 = 1,060 kg.", "1,060 ÷ 35 ≈ 30.3.", "Only whole boxes count, so the answer is 30."] },
+    steps: ["Kapasitas yang tersisa = 1.200 − 140 = 1.060 kg.", "1.060 ÷ 35 ≈ 30,3.", "Kotak harus berupa bilangan bulat, jadi jawabannya 30."] },
   { q: "25. Sewa lapangan futsal: biaya tetap Rp50.000 + Rp85.000 per jam. Total yang dibayar Rp390.000 untuk h jam. Model matematika dan lama sewa adalah ....",
     opts: ["85.000h + 50.000 = 390.000; 4 jam", "50.000h + 85.000 = 390.000; 4 jam", "85.000h − 50.000 = 390.000; 5 jam", "135.000h = 390.000; 3 jam"], ans: 0,
-    steps: ["Total cost = fixed cost + hourly cost: 85.000h + 50.000 = 390.000.", "85.000h = 340.000, so h = 4 hours."] }
+    steps: ["Biaya total = biaya tetap + biaya per jam: 85.000h + 50.000 = 390.000.", "85.000h = 340.000, sehingga h = 4 jam."] }
 ];
 
 
 const essays = [
-  { q: "1. A pool is a rectangle with length (6 + √12) m and width (4 + √3) m.\na) Find the perimeter in simplest form.\nb) Find the area in simplest form.",
-    steps: ["Rewrite √12 = 2√3, so length = 6 + 2√3.", "a) Perimeter = 2(length + width) = 2(10 + 3√3) = 20 + 6√3 m.", "b) Area = (6 + 2√3)(4 + √3) = 24 + 6√3 + 8√3 + 6 = 30 + 14√3 m²."],
+  { q: "1. Sebuah kolam berbentuk persegi panjang memiliki panjang (6 + √12) m dan lebar (4 + √3) m.\na) Tentukan kelilingnya dalam bentuk paling sederhana.\nb) Tentukan luasnya dalam bentuk paling sederhana.",
+    steps: ["Ubah √12 = 2√3, sehingga panjang = 6 + 2√3.", "a) Keliling = 2(panjang + lebar) = 2(10 + 3√3) = 20 + 6√3 m.", "b) Luas = (6 + 2√3)(4 + √3) = 24 + 6√3 + 8√3 + 6 = 30 + 14√3 m²."],
     ans: "a) 20 + 6√3 m     b) 30 + 14√3 m²" },
-  { q: "2. A rectangular garden has area (3x² + 14x − 24) m². Its length is (3x − 4) m. Find the width.",
-    steps: ["Factor the area: 3x² + 14x − 24 = (3x − 4)(x + 6).", "Width = area ÷ length = (x + 6) m."],
+  { q: "2. Sebuah kebun berbentuk persegi panjang memiliki luas (3x² + 14x − 24) m² dan panjang (3x − 4) m. Tentukan lebarnya.",
+    steps: ["Faktorkan luasnya: 3x² + 14x − 24 = (3x − 4)(x + 6).", "Lebar = luas ÷ panjang = (x + 6) m."],
     ans: "(x + 6) m" },
-  { q: "3. Daniel cycles to the park at 12 km/h. He returns home at 18 km/h. The total cycling time is 50 minutes. Find the distance.",
-    steps: ["Let the distance be d km. Convert 50 minutes to 5/6 hour.", "d/12 + d/18 = 5/6. Multiply everything by 36: 3d + 2d = 30.", "5d = 30, so d = 6 km."],
+  { q: "3. Daniel bersepeda ke taman dengan kecepatan 12 km/jam. Ia pulang dengan kecepatan 18 km/jam. Total waktu bersepeda adalah 50 menit. Tentukan jaraknya.",
+    steps: ["Misalkan jaraknya d km. Ubah 50 menit menjadi 5/6 jam.", "d/12 + d/18 = 5/6. Kalikan semua ruas dengan 36: 3d + 2d = 30.", "5d = 30, sehingga d = 6 km."],
     ans: "6 km" },
-  { q: "4. Ibu Rina has batik cloth of area 24√3 dm². It is cut into (3 + √3) equal pieces. Find the area of each piece in simplest rational form.",
-    steps: ["Area of each piece = 24√3 / (3 + √3).", "Multiply by the conjugate (3 − √3)/(3 − √3). The bottom becomes 9 − 3 = 6.", "Top: 24√3(3 − √3) = 72√3 − 72. Divide by 6: 12√3 − 12."],
-    ans: "12√3 − 12 dm² (≈ 8.78 dm²)" },
-  { q: "5. An olympiad has 40 questions. A correct answer gives +4, a wrong answer gives −2, and an unanswered question gives −1.\na) Michelle: 28 correct, 7 wrong, 5 unanswered.\nb) Kevin: 31 correct, 4 unanswered, 5 wrong.",
-    steps: ["Model: score = 4(correct) + (−2)(wrong) + (−1)(unanswered).", "a) 4(28) − 2(7) − 1(5) = 112 − 14 − 5 = 93.", "b) 4(31) − 2(5) − 1(4) = 124 − 10 − 4 = 110."],
+  { q: "4. Ibu Rina memiliki kain batik seluas 24√3 dm². Kain itu dipotong menjadi (3 + √3) bagian yang sama. Tentukan luas setiap bagian dalam bentuk paling sederhana.",
+    steps: ["Luas setiap bagian = 24√3 / (3 + √3).", "Kalikan dengan bentuk sekawan (3 − √3)/(3 − √3). Penyebutnya menjadi 9 − 3 = 6.", "Pembilang: 24√3(3 − √3) = 72√3 − 72. Bagi dengan 6: 12√3 − 12."],
+    ans: "12√3 − 12 dm² (≈ 8,78 dm²)" },
+  { q: "5. Sebuah olimpiade memiliki 40 soal. Jawaban benar mendapat nilai +4, jawaban salah mendapat −2, dan soal yang tidak dijawab mendapat −1.\na) Michelle: 28 benar, 7 salah, 5 tidak dijawab.\nb) Kevin: 31 benar, 5 salah, 4 tidak dijawab.",
+    steps: ["Model: skor = 4(jawaban benar) + (−2)(jawaban salah) + (−1)(tidak dijawab).", "a) 4(28) − 2(7) − 1(5) = 112 − 14 − 5 = 93.", "b) 4(31) − 2(5) − 1(4) = 124 − 10 − 4 = 110."],
     ans: "a) 4(28) − 2(7) − 1(5) = 93     b) 4(31) − 2(5) − 1(4) = 110" },
-  { q: "6. Evaluate: 27^(2/3) + 16^(3/4) − (1/5)^(−2).",
+  { q: "6. Hitung nilai: 27^(2/3) + 16^(3/4) − (1/5)^(−2).",
     steps: ["27^(2/3) = (∛27)² = 3² = 9.", "16^(3/4) = (⁴√16)³ = 2³ = 8.", "(1/5)^(−2) = 5² = 25.", "9 + 8 − 25 = −8."],
     ans: "−8" },
-  { q: "7. Write in positive exponents and simplify: ( 4x⁻³y⁵z² / (12x²y⁻¹z⁴) )²",
-    steps: ["Simplify inside: 4/12 = 1/3. x: x⁻³⁻² = x⁻⁵. y: y⁵⁺¹ = y⁶. z: z²⁻⁴ = z⁻².", "Inside = (1/3)x⁻⁵y⁶z⁻².", "Square: (1/9)x⁻¹⁰y¹²z⁻⁴ = y¹² / (9x¹⁰z⁴)."],
+  { q: "7. Nyatakan dengan eksponen positif dan sederhanakan: ( 4x⁻³y⁵z² / (12x²y⁻¹z⁴) )²",
+    steps: ["Sederhanakan bagian dalam: 4/12 = 1/3. x: x⁻³⁻² = x⁻⁵. y: y⁵⁺¹ = y⁶. z: z²⁻⁴ = z⁻².", "Bagian dalam = (1/3)x⁻⁵y⁶z⁻².", "Kuadratkan: (1/9)x⁻¹⁰y¹²z⁻⁴ = y¹² / (9x¹⁰z⁴)."],
     ans: "y¹² / (9x¹⁰z⁴)" },
-  { q: "8. Find x: 25^(x + 2) = 125^(2x − 4).",
-    steps: ["Write both sides with base 5: 25 = 5², 125 = 5³.", "5^(2(x+2)) = 5^(3(2x−4)).", "2x + 4 = 6x − 12, so 16 = 4x, giving x = 4."],
+  { q: "8. Tentukan x: 25^(x + 2) = 125^(2x − 4).",
+    steps: ["Nyatakan kedua ruas dengan bilangan pokok 5: 25 = 5², 125 = 5³.", "5^(2(x+2)) = 5^(3(2x−4)).", "2x + 4 = 6x − 12, sehingga 16 = 4x dan diperoleh x = 4."],
     ans: "x = 4" },
-  { q: "9. Simplify: 10/(√8 − √3) − 2√18 + √12.",
-    steps: ["Rationalize: 10/(√8 − √3) = 10(√8 + √3)/5 = 2√8 + 2√3 = 4√2 + 2√3.", "2√18 = 2 · 3√2 = 6√2.", "√12 = 2√3.", "Total: 4√2 + 2√3 − 6√2 + 2√3 = 4√3 − 2√2."],
+  { q: "9. Sederhanakan: 10/(√8 − √3) − 2√18 + √12.",
+    steps: ["Rasionalkan penyebut: 10/(√8 − √3) = 10(√8 + √3)/5 = 2√8 + 2√3 = 4√2 + 2√3.", "2√18 = 2 · 3√2 = 6√2.", "√12 = 2√3.", "Hasilnya: 4√2 + 2√3 − 6√2 + 2√3 = 4√3 − 2√2."],
     ans: "4√3 − 2√2" },
-  { q: "10. A right triangle has legs (3√2 + 1) cm and (3√2 − 1) cm. Find the hypotenuse in simplest form.",
-    steps: ["Use Pythagoras: c² = a² + b².", "(3√2 + 1)² = 18 + 6√2 + 1 = 19 + 6√2.", "(3√2 − 1)² = 19 − 6√2.", "Sum = 38, so c = √38 cm."],
+  { q: "10. Sebuah segitiga siku-siku memiliki panjang sisi-sisi tegak (3√2 + 1) cm dan (3√2 − 1) cm. Tentukan panjang sisi miringnya dalam bentuk paling sederhana.",
+    steps: ["Gunakan teorema Pythagoras: c² = a² + b².", "(3√2 + 1)² = 18 + 6√2 + 1 = 19 + 6√2.", "(3√2 − 1)² = 19 − 6√2.", "Jumlahnya = 38, sehingga c = √38 cm."],
     ans: "√38 cm" },
-  { q: "11. In a school shop, 3 notebooks and 2 pens cost Rp23,000. A notebook costs Rp1,000 more than a pen. Find the price of each.",
-    steps: ["Let a pen = p. Then a notebook = p + 1,000.", "3(p + 1,000) + 2p = 23,000.", "5p + 3,000 = 23,000, so p = 4,000.", "Notebook = 5,000."],
-    ans: "Notebook: Rp5,000    Pen: Rp4,000" },
-  { q: "12. Simplify: (x² − 16)/(2x² + 7x − 4) : (x + 4)/(2x − 1).",
-    steps: ["Division becomes multiplication by the reciprocal.", "Factor: x² − 16 = (x − 4)(x + 4). 2x² + 7x − 4 = (2x − 1)(x + 4).", "Cancel (x + 4) and (2x − 1): (x − 4)/(x + 4)."],
+  { q: "11. Di koperasi sekolah, harga 3 buku tulis dan 2 pulpen adalah Rp23.000. Harga sebuah buku tulis Rp1.000 lebih mahal daripada sebuah pulpen. Tentukan harga masing-masing.",
+    steps: ["Misalkan harga pulpen = p. Maka harga buku tulis = p + 1.000.", "3(p + 1.000) + 2p = 23.000.", "5p + 3.000 = 23.000, sehingga p = 4.000.", "Harga buku tulis = 5.000."],
+    ans: "Buku tulis: Rp5.000    Pulpen: Rp4.000" },
+  { q: "12. Sederhanakan: (x² − 16)/(2x² + 7x − 4) : (x + 4)/(2x − 1).",
+    steps: ["Pembagian diubah menjadi perkalian dengan kebalikan pecahan.", "Faktorkan: x² − 16 = (x − 4)(x + 4). 2x² + 7x − 4 = (2x − 1)(x + 4).", "Sederhanakan dengan mencoret (x + 4) dan (2x − 1): (x − 4)/(x + 4)."],
     ans: "(x − 4)/(x + 4)" },
-  { q: "13. A dormitory has food for 36 residents for 20 days. After 5 days, 6 residents leave for good. How many more days will the food last?",
-    steps: ["Total food = 36 × 20 = 720 person-days.", "Used in 5 days = 36 × 5 = 180, so 540 remains.", "30 residents remain: 540 ÷ 30 = 18 days."],
-    ans: "18 more days" },
-  { q: "14. A photo is a rectangle with length (3x + 5) cm and width (2x − 1) cm. Its perimeter is at most 58 cm, and x > ½. Find the range of x and the maximum size.",
-    steps: ["Perimeter = 2[(3x + 5) + (2x − 1)] = 10x + 8 ≤ 58.", "10x ≤ 50, so x ≤ 5.", "Combined with x > ½: ½ < x ≤ 5.", "At x = 5: length = 20 cm and width = 9 cm."],
-    ans: "½ < x ≤ 5; maximum size 20 cm × 9 cm" },
-  { q: "15. A bacteria doubles every 20 minutes. At 08.00 there are 50 bacteria. How many are there at 10.20 the same day?",
-    steps: ["From 08.00 to 10.20 is 140 minutes.", "140 ÷ 20 = 7 doublings.", "50 × 2⁷ = 50 × 128 = 6,400."],
-    ans: "6,400 bacteria" }
+  { q: "13. Persediaan makanan di asrama cukup untuk 36 penghuni selama 20 hari. Setelah 5 hari, 6 penghuni pindah dan tidak kembali. Berapa hari lagi persediaan makanan itu akan bertahan?",
+    steps: ["Total persediaan makanan = 36 × 20 = 720 orang-hari.", "Makanan yang digunakan selama 5 hari = 36 × 5 = 180 orang-hari, sehingga tersisa 540.", "Penghuni yang tersisa berjumlah 30 orang: 540 ÷ 30 = 18 hari."],
+    ans: "18 hari lagi" },
+  { q: "14. Sebuah foto berbentuk persegi panjang dengan panjang (3x + 5) cm dan lebar (2x − 1) cm. Kelilingnya paling besar 58 cm dan x > ½. Tentukan rentang nilai x dan ukuran maksimumnya.",
+    steps: ["Keliling = 2[(3x + 5) + (2x − 1)] = 10x + 8 ≤ 58.", "10x ≤ 50, sehingga x ≤ 5.", "Gabungkan dengan x > ½: ½ < x ≤ 5.", "Saat x = 5: panjang = 20 cm dan lebar = 9 cm."],
+    ans: "½ < x ≤ 5; ukuran maksimum 20 cm × 9 cm" },
+  { q: "15. Jumlah bakteri menjadi dua kali lipat setiap 20 menit. Pada pukul 08.00 terdapat 50 bakteri. Berapa jumlah bakteri pada pukul 10.20 di hari yang sama?",
+    steps: ["Dari pukul 08.00 hingga 10.20 ada 140 menit.", "140 ÷ 20 = 7 kali pelipatan.", "50 × 2⁷ = 50 × 128 = 6.400."],
+    ans: "6.400 bakteri" }
 ];
 
 let score = 0, answered = 0;
@@ -399,7 +399,7 @@ function renderMC() {
     const card = document.createElement("div");
     card.className = "card";
     const labels = ["A", "B", "C", "D"];
-    let html = `<div class="question-num">Question ${i + 1}</div>
+    let html = `<div class="question-num">Soal ${i + 1}</div>
       <div class="question-text">${escapeHtml(item.q.replace(/^\d+\.\s*/, ""))}</div>
       <div class="options">`;
     item.opts.forEach((o, j) => {
@@ -407,9 +407,9 @@ function renderMC() {
     });
     html += `</div>
       <div class="feedback" id="fb-${i}"></div>
-      <button class="btn secondary" onclick="toggleExp(${i})">Show explanation</button>
+      <button class="btn secondary" onclick="toggleExp(${i})">Lihat penjelasan</button>
       <div class="explanation" id="exp-${i}">
-        <strong>Step-by-step:</strong>
+        <strong>Langkah-langkah:</strong>
         <ol>${item.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
       </div>`;
     card.innerHTML = html;
@@ -430,12 +430,12 @@ mcList.addEventListener("click", e => {
   if (oi === item.ans) {
     btn.classList.add("correct");
     score++;
-    fb.textContent = "Correct! 🎉";
+    fb.textContent = "Benar! 🎉";
     fb.className = "feedback good";
   } else {
     btn.classList.add("wrong");
     all[item.ans].classList.add("correct");
-    fb.textContent = `Not quite. The answer is ${["A","B","C","D"][item.ans]}.`;
+    fb.textContent = `Belum tepat. Jawabannya adalah ${["A","B","C","D"][item.ans]}.`;
     fb.className = "feedback bad";
   }
   document.getElementById("score").textContent = score;
@@ -459,13 +459,13 @@ essays.forEach((item, i) => {
   const card = document.createElement("div");
   card.className = "card essay";
   card.innerHTML = `
-    <div class="question-num">Essay ${i + 1}</div>
+    <div class="question-num">Soal uraian ${i + 1}</div>
     <div class="question-text">${escapeHtml(item.q.replace(/^\d+\.\s*/, ""))}</div>
-    <button class="btn secondary" onclick="document.getElementById('ea-${i}').classList.toggle('show')">Show solution</button>
+    <button class="btn secondary" onclick="document.getElementById('ea-${i}').classList.toggle('show')">Lihat pembahasan</button>
     <div class="explanation" id="ea-${i}">
-      <strong>Step-by-step:</strong>
+      <strong>Langkah-langkah:</strong>
       <ol>${item.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
-      <p><strong>Final answer:</strong> ${escapeHtml(item.ans)}</p>
+      <p><strong>Jawaban akhir:</strong> ${escapeHtml(item.ans)}</p>
     </div>`;
   essayList.appendChild(card);
 });
