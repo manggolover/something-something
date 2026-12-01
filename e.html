@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bio Thingamabob</title>
+<title>Bio Thingamabab</title>
 <style>
   :root {
     --bg: #f0fdf4;
@@ -71,6 +71,8 @@
   .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
   .card ul { margin: 6px 0 0 20px; padding: 0; }
   .card li { margin-bottom: 6px; }
+  .card ol { margin: 6px 0 0 20px; padding: 0; }
+  .card ol li { margin-bottom: 6px; }
   .topic-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -86,6 +88,14 @@
     gap: 8px;
   }
   .topic-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .topic-thumb {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+  }
   .btn {
     margin-top: auto;
     padding: 9px 16px;
@@ -96,10 +106,14 @@
     cursor: pointer;
     font-weight: 600;
     align-self: flex-start;
+    font-family: inherit;
+    font-size: 0.93rem;
   }
   .btn:hover { background: var(--primary-dark); }
   .btn.secondary { background: #6b7280; }
   .btn.secondary:hover { background: #4b5563; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .btn-row .btn { margin-top: 0; }
   .filter-row, .score-bar {
     display: flex;
     justify-content: space-between;
@@ -166,22 +180,168 @@
     margin-top: 10px;
     font-size: 0.95rem;
   }
+  figure.edu-fig { margin: 16px 0 6px; }
+  figure.edu-fig img {
+    width: 100%;
+    max-height: 430px;
+    object-fit: contain;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  figure.edu-fig figcaption {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 6px;
+  }
+  .img-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  table.cmp { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+  table.cmp th { background: #d1fae5; color: var(--primary-dark); text-align: left; }
+  table.cmp th, table.cmp td { border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; }
+  table.cmp tr:nth-child(even) td { background: #f8fafc; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0; }
+  .flow .step {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: var(--primary-dark);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .flow .arr { color: var(--accent); font-weight: 700; }
+  .why-box {
+    background: #eff6ff;
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-size: 0.95rem;
+  }
+  details.terms {
+    margin-top: 14px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: #f9fafb;
+  }
+  details.terms summary { cursor: pointer; font-weight: 700; color: var(--primary-dark); }
+  details.terms ul { margin: 10px 0 2px 18px; }
+  details.terms li { margin-bottom: 4px; font-size: 0.93rem; }
+  .video-group-title {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin: 22px 0 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .video-group-title h2 { margin: 0; font-size: 1.1rem; }
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+  }
+  .video-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .video-thumb {
+    position: relative;
+    cursor: pointer;
+    background: #0f172a;
+    aspect-ratio: 16 / 9;
+    border: none;
+    padding: 0;
+    width: 100%;
+    display: block;
+  }
+  .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .play-tri {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 0;
+    height: 0;
+    border-left: 22px solid rgba(255,255,255,0.95);
+    border-top: 13px solid transparent;
+    border-bottom: 13px solid transparent;
+    filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4));
+  }
+  .video-thumb:hover .play-tri { border-left-color: #38bdf8; }
+  .video-frame { width: 100%; height: 100%; border: 0; display: block; }
+  .video-info { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .video-info h3 { margin: 0; font-size: 0.98rem; line-height: 1.4; }
+  .video-info p { margin: 0; color: var(--muted); font-size: 0.88rem; flex: 1; }
+  .video-channel { font-size: 0.78rem; color: var(--primary); font-weight: 600; }
+  .lang-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    background: #fef3c7;
+    color: #92400e;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-weight: 700;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .tf-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tf-opt {
+    text-align: center;
+    padding: 14px;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: var(--text);
+    transition: 0.15s;
+  }
+  .tf-opt.benar:hover:not(:disabled) { border-color: var(--good); background: #ecfdf5; }
+  .tf-opt.salah:hover:not(:disabled) { border-color: var(--bad); background: #fef2f2; }
+  .tf-opt.correct { border-color: var(--good); background: #ecfdf5; }
+  .tf-opt.wrong { border-color: var(--bad); background: #fef2f2; }
+  .tf-opt:disabled { cursor: default; }
+  .video-note {
+    background: #eff6ff;
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 8px;
+  }
   @media (max-width: 600px) {
     header h1 { font-size: 1.5rem; }
+    .tf-options { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Bio Thingamabob</h1>
-  <p>Sistem Saraf &bull; Sistem Reproduksi &bull; Reproduksi Tumbuhan</p>
+  <h1>Bio Thingamabab</h1>
+  <p>Sistem Saraf &bull; Sistem Reproduksi &bull; Reproduksi Tumbuhan &mdash; Materi bergambar, video, dan latihan soal</p>
 </header>
 
 <nav class="tabs">
   <button class="tab-btn active" data-target="start">Mulai</button>
   <button class="tab-btn" data-target="materi">Materi</button>
-  <button class="tab-btn" data-target="latihan">Latihan</button>
+  <button class="tab-btn" data-target="video">Video</button>
+  <button class="tab-btn" data-target="latihan">Latihan PG</button>
+  <button class="tab-btn" data-target="benarsalah">Benar / Salah</button>
   <button class="tab-btn" data-target="tips">Kiat &amp; Trik</button>
 </nav>
 
@@ -190,11 +350,13 @@
   <section id="start" class="section active">
     <div class="card">
       <h2>Selamat datang!</h2>
-      <p>Situs ini membantu kamu memahami materi Biologi kelas 9 dengan cara yang sederhana. Ada ringkasan materi, 62 soal pilihan ganda, dan kiat untuk mengingat hal-hal yang sering membingungkan.</p>
+      <p>Situs ini membantu kamu memahami materi Biologi/IPA kelas 9 dengan cara yang sederhana. Ada ringkasan materi <strong>lengkap dengan gambar</strong>, <strong><span id="count-video"></span> video pembelajaran</strong>, <strong><span id="count-pg"></span> soal pilihan ganda</strong>, dan <strong><span id="count-tf"></span> pernyataan benar/salah</strong> beserta kiat untuk mengingat hal-hal yang sering membingungkan.</p>
       <p><strong>Cara belajar yang disarankan:</strong></p>
       <ol>
-        <li>Baca ringkasan materi di tab <em>Materi</em>.</li>
-        <li>Coba jawab soal di tab <em>Latihan</em> sebelum melihat pembahasan.</li>
+        <li>Baca ringkasan materi bergambar di tab <em>Materi</em> &mdash; mulai dari bagian yang paling sulit untukmu.</li>
+        <li>Masih bingung? Tonton <em>Video</em> pembelajaran yang relevan di tab <em>Video</em>.</li>
+        <li>Coba jawab soal di tab <em>Latihan PG</em> sebelum melihat pembahasan.</li>
+        <li>Uji pemahamanmu lewat pernyataan <em>Benar / Salah</em> &mdash; di sini kamu harus benar-benar yakin dengan konsep, bukan menebak antar pilihan.</li>
         <li>Setelah menjawab, pembahasan langsung muncul. Baca dengan teliti walaupun jawabanmu benar.</li>
         <li>Jika sering salah di satu topik, buka tab <em>Kiat &amp; Trik</em>.</li>
       </ol>
@@ -202,19 +364,31 @@
 
     <div class="topic-grid">
       <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg" alt="Struktur neuron sel saraf">
         <h3>Sistem Saraf</h3>
-        <p>Neuron, jenis saraf, otak, refleks, saraf otonom, dan impuls saraf.</p>
-        <button class="btn" data-goto="saraf">Latihan Sistem Saraf</button>
+        <p>Neuron, jenis saraf, otak, refleks, saraf otonom, impuls saraf, plus bonus sistol &amp; diastol.</p>
+        <div class="btn-row">
+          <button class="btn" data-goto="saraf">Latihan PG</button>
+          <button class="btn secondary" data-tf-goto="saraf">Benar/Salah</button>
+        </div>
       </div>
       <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg" alt="Diagram sistem reproduksi wanita">
         <h3>Sistem Reproduksi</h3>
         <p>Organ reproduksi pria dan wanita, hormon, menstruasi, kehamilan, dan PMS.</p>
-        <button class="btn" data-goto="repro">Latihan Sistem Reproduksi</button>
+        <div class="btn-row">
+          <button class="btn" data-goto="repro">Latihan PG</button>
+          <button class="btn secondary" data-tf-goto="repro">Benar/Salah</button>
+        </div>
       </div>
       <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0ccc02cf96f4.jpg" alt="Rimpang jahe">
         <h3>Reproduksi Tumbuhan</h3>
         <p>Perkembangbiakan vegetatif alami dan pembuahan ganda pada Angiospermae.</p>
-        <button class="btn" data-goto="tumbuhan">Latihan Reproduksi Tumbuhan</button>
+        <div class="btn-row">
+          <button class="btn" data-goto="tumbuhan">Latihan PG</button>
+          <button class="btn secondary" data-tf-goto="tumbuhan">Benar/Salah</button>
+        </div>
       </div>
     </div>
   </section>
@@ -223,38 +397,299 @@
   <section id="materi" class="section">
     <div class="card">
       <h2>1. Sistem Saraf</h2>
+      <p>Bayangkan tubuhmu seperti sebuah kota besar. Ada <strong>kantor pusat</strong> (otak) yang mengambil keputusan, <strong>ribuan jalan</strong> (saraf) yang menghubungkan kantor pusat dengan seluruh bagian kota, dan <strong>pos penjaga</strong> (reseptor di alat indra) yang melaporkan apa yang terjadi di sekitar. Sistem saraflah yang bekerja seperti itu: menerima pesan, mengolah, lalu memerintahkan tubuh bereaksi &mdash; semuanya dalam hitungan sepersekian detik.</p>
+
+      <h3>1.1 Neuron: unit terkecil sistem saraf</h3>
+      <figure class="edu-fig">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg" alt="Struktur neuron: dendrit, badan sel, akson, selubung mielin, nodus Ranvier, ujung akson">
+        <figcaption>Struktur neuron. Dendrit menerima rangsangan, badan sel mengolah, akson menghantarkan impuls keluar, dan selubung mielin membuat impuls berjalan jauh lebih cepat.</figcaption>
+      </figure>
       <ul>
-        <li><strong>Neuron</strong> (sel saraf) adalah unit terkecil sistem saraf. Bagian-bagiannya: dendrit (penerima rangsangan), badan sel (pusat sel), akson (penghantar impuls), dan selubung mielin (pelindung dan pempercepat impuls).</li>
-        <li><strong>Jenis neuron:</strong> neuron sensorik membawa impuls dari reseptor ke otak atau sumsum tulang belakang. Neuron motorik membawa perintah dari otak atau sumsum ke otot atau kelenjar (efektor). Neuron konektor menghubungkan keduanya di dalam SSP.</li>
-        <li><strong>Sistem saraf pusat (SSP)</strong> terdiri dari otak dan sumsum tulang belakang. Otak besar (serebrum) mengatur kecerdasan dan gerak sadar. Otak kecil (serebelum) mengatur keseimbangan dan koordinasi. Medula oblongata mengatur jantung, napas, dan tekanan darah.</li>
-        <li><strong>Lobus otak besar:</strong> lobus oksipital untuk penglihatan, lobus temporal untuk pendengaran dan penciuman, lobus parietal untuk sentuhan dan suhu, lobus frontal untuk berpikir dan merencanakan.</li>
-        <li><strong>Gerak sadar</strong> melewati otak. <strong>Gerak refleks</strong> cepat dan tidak disadari, dengan pusat kendali di sumsum tulang belakang.</li>
-        <li><strong>Sinapsis</strong> adalah celah antara dua neuron. Impuls berpindah melalui <strong>neurotransmitter</strong>, misalnya asetilkolin untuk kontraksi otot.</li>
-        <li><strong>Saraf otonom</strong> terdiri dari simpatik (siaga, mempercepat jantung) dan parasimpatik (istirahat, memperlambat jantung dan merangsang pencernaan).</li>
-        <li><strong>Gangguan:</strong> stroke terjadi saat aliran darah ke otak terhenti, sedangkan kekurangan serotonin sering dikaitkan dengan depresi.</li>
+        <li><strong>Neuron</strong> (sel saraf) adalah unit terkecil sistem saraf. Anggap saja neuron seperti kabel listrik tubuhmu.</li>
+        <li><strong>Dendrit</strong> menerima rangsangan dan membawanya <em>datang</em> ke badan sel. <strong>Badan sel</strong> adalah pusat sel tempat impuls diolah. <strong>Akson</strong> membawa impuls <em>keluar</em> dari badan sel menuju neuron lain atau otot.</li>
+        <li><strong>Selubung mielin</strong> seperti plastik pelapis kabel: melindungi akson dan mempercepat jalannya impuls. Di antara segmen mielin ada <strong>nodus Ranvier</strong> &mdash; impuls "melompat" dari satu nodus ke nodus berikutnya supaya lebih cepat.</li>
+        <li>Ujung akson bercabang menjadi <strong>ujung akson (terminal)</strong> yang menyentuh neuron berikutnya melalui celah yang disebut <strong>sinapsis</strong>.</li>
       </ul>
+
+      <h3>1.2 Tiga jenis neuron: si masuk, si keluar, si penghubung</h3>
+      <table class="cmp">
+        <tr><th>Jenis neuron</th><th>Tugas</th><th>Arah impuls</th></tr>
+        <tr><td><strong>Sensorik</strong> (aferen)</td><td>Membawa pesan dari reseptor (alat indra) ke pusat</td><td>Menuju SSP (otak &amp; sumsum tulang belakang)</td></tr>
+        <tr><td><strong>Motorik</strong> (eferen)</td><td>Membawa perintah ke otot atau kelenjar (efektor)</td><td>Dari SSP menuju efektor</td></tr>
+        <tr><td><strong>Konektor</strong> (asosiasi / interneuron)</td><td>Menghubungkan neuron sensorik dengan motorik</td><td>Di dalam SSP</td></tr>
+      </table>
+      <p>Trik mengingat: <strong>sensorik = masuk</strong> (dari kata <em>sensor</em>, merasakan lalu dilaporkan masuk), <strong>motorik = keluar</strong> (dari kata <em>motor</em>, menggerakkan tubuh).</p>
+
+      <h3>1.3 Sistem saraf pusat (SSP): otak dan sumsum tulang belakang</h3>
+      <figure class="edu-fig">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3000839cc742.png" alt="Otak besar dilihat dari atas dengan empat lobus: frontal, parietal, temporal, oksipital">
+        <figcaption>Otak besar dilihat dari atas. Empat lobus punya letak yang berbeda &mdash; dan letaknya menunjukkan fungsinya.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Otak besar (serebrum)</strong> &mdash; bagian terbesar otak, pusat kecerdasan, ingatan, kesadaran, dan gerak sadar.</li>
+        <li><strong>Otak kecil (serebelum)</strong> &mdash; mengatur keseimbangan dan koordinasi gerak, misalnya saat berjalan, menari, atau menulis.</li>
+        <li><strong>Medula oblongata</strong> (di batang otak) &mdash; bekerja otomatis mengatur denyut jantung, pernapasan, dan tekanan darah.</li>
+        <li><strong>Sumsum tulang belakang (medula spinalis)</strong> &mdash; saluran impuls dari dan ke otak, sekaligus pusat kendali gerak refleks.</li>
+      </ul>
+      <table class="cmp">
+        <tr><th>Lobus otak besar</th><th>Letak</th><th>Fungsi utama</th></tr>
+        <tr><td><strong>Frontal</strong></td><td>Bagian depan</td><td>Berpikir, merencanakan, memecahkan masalah, gerak sadar</td></tr>
+        <tr><td><strong>Parietal</strong></td><td>Bagian atas</td><td>Sentuhan, tekanan, suhu, rasa sakit</td></tr>
+        <tr><td><strong>Temporal</strong></td><td>Bagian samping (dekat telinga)</td><td>Pendengaran dan penciuman</td></tr>
+        <tr><td><strong>Oksipital</strong></td><td>Bagian belakang</td><td>Penglihatan</td></tr>
+      </table>
+
+      <h3>1.4 Gerak sadar vs gerak refleks</h3>
+      <figure class="edu-fig">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/752f3db97818.jpg" alt="Skema lengkung refleks melalui sumsum tulang belakang">
+        <figcaption>Lengkung refleks: rangsangan dari reseptor dibawa neuron sensorik ke sumsum tulang belakang, lalu neuron motorik langsung memerintahkan otot bergerak &mdash; tanpa menunggu otak.</figcaption>
+      </figure>
+      <table class="cmp">
+        <tr><th></th><th>Gerak sadar</th><th>Gerak refleks</th></tr>
+        <tr><td><strong>Lewat otak?</strong></td><td>Ya</td><td>Tidak &mdash; pusatnya di sumsum tulang belakang</td></tr>
+        <tr><td><strong>Disadari?</strong></td><td>Ya, sengaja</td><td>Tidak, cepat dan otomatis</td></tr>
+        <tr><td><strong>Kecepatan</strong></td><td>Lebih lambat (dipikir dulu)</td><td>Sangat cepat (melindungi tubuh)</td></tr>
+        <tr><td><strong>Contoh</strong></td><td>Menulis, berjalan, makan</td><td>Menarik tangan dari benda panas, kedipan mata</td></tr>
+      </table>
+      <p>Jalur impulsnya:</p>
+      <div class="flow">
+        <span class="step">Gerak sadar</span>
+        <span class="step">Reseptor</span><span class="arr">&rarr;</span>
+        <span class="step">Neuron sensorik</span><span class="arr">&rarr;</span>
+        <span class="step">Otak</span><span class="arr">&rarr;</span>
+        <span class="step">Neuron motorik</span><span class="arr">&rarr;</span>
+        <span class="step">Efektor</span>
+      </div>
+      <div class="flow">
+        <span class="step">Gerak refleks</span>
+        <span class="step">Reseptor</span><span class="arr">&rarr;</span>
+        <span class="step">Neuron sensorik</span><span class="arr">&rarr;</span>
+        <span class="step">Sumsum tulang belakang</span><span class="arr">&rarr;</span>
+        <span class="step">Neuron motorik</span><span class="arr">&rarr;</span>
+        <span class="step">Efektor</span>
+      </div>
+
+      <h3>1.5 Sinapsis dan neurotransmitter</h3>
+      <ul>
+        <li><strong>Sinapsis</strong> adalah celah sempit antara ujung akson satu neuron dengan dendrit neuron berikutnya. Impuls tidak bisa "melompati" celah ini sendirian.</li>
+        <li>Di sinilah <strong>neurotransmitter</strong> (pembawa pesan kimia) berperan: saat impuls sampai di ujung akson, zat kimia dilepaskan ke celah sinapsis dan meneruskan pesan ke neuron berikutnya.</li>
+        <li>Contoh: <strong>asetilkolin</strong> memicu kontraksi otot rangka; <strong>serotonin</strong> mengatur suasana hati, nafsu makan, dan tidur (kadarnya sering rendah pada penderita depresi).</li>
+      </ul>
+
+      <h3>1.6 Saraf otonom: simpatik (siaga) vs parasimpatik (santai)</h3>
+      <p>Saraf otonom mengatur kerja organ <em>tanpa</em> kita sadari (detak jantung, napas, pencernaan). Ia terbagi dua yang bekerja berlawanan, seperti pedal gas dan pedal rem:</p>
+      <table class="cmp">
+        <tr><th>Organ</th><th>Simpatik (mode siaga / gas)</th><th>Parasimpatik (mode santai / rem)</th></tr>
+        <tr><td>Jantung</td><td>Mempercepat detak</td><td>Memperlambat detak</td></tr>
+        <tr><td>Saluran napas (bronkus)</td><td>Melebar agar oksigen banyak masuk</td><td>Menyempit</td></tr>
+        <tr><td>Pencernaan</td><td>Dihambat</td><td>Dirangsang (bekerja lebih rajin)</td></tr>
+        <tr><td>Pupil mata</td><td>Melebar</td><td>Menyempit</td></tr>
+      </table>
+      <p>Contoh: saat tiba-tiba dikejar anjing, simpatik aktif (mode siaga) sehingga jantung berdebar dan napas jadi cepat. Saat tidur atau kenyang, parasimpatik yang dominan.</p>
+
+      <h3>1.7 Bonus: Sistol dan diastol &mdash; bagaimana saraf mengatur detak jantung</h3>
+      <div class="why-box">Kenapa ini dibahas di bagian sistem saraf? Karena jantung berdenyut <em>tanpa</em> kamu sadari, dan "saklar" yang mengatur lajunya adalah <strong>saraf otonom</strong> yang baru saja kamu baca di atas.</div>
+      <figure class="edu-fig">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg" alt="Fase siklus jantung: diastole dan systole beserta kurva tekanan darah">
+        <figcaption>Siklus jantung. Pada fase <strong>diastol</strong> jantung berelaksasi dan terisi darah; pada fase <strong>sistol</strong> otot jantung berkontraksi dan memompa darah keluar.</figcaption>
+      </figure>
+      <ul>
+        <li>Setiap satu detak jantung terdiri dari dua fase: <strong>sistol</strong> (otot jantung <em>berkontraksi</em> dan menyemburkan darah keluar) dan <strong>diastol</strong> (otot jantung <em>berelaksasi</em>, jantung terisi kembali darah).</li>
+        <li>Karena itu tekanan darah selalu ditulis dengan dua angka, misalnya <strong>120/80 mmHg</strong>: angka pertama adalah <strong>tekanan sistolik</strong> (saat jantung memompa), angka kedua adalah <strong>tekanan diastolik</strong> (saat jantung berelaksasi). Nilai sekitar 120/80 dianggap normal untuk orang dewasa.</li>
+        <li>Hubungannya dengan saraf otonom: saat <strong>simpatik</strong> aktif (misalnya kamu berlari atau takut), jantung berdetak <em>lebih cepat dan lebih kuat</em> sehingga tekanan darah naik. Saat <strong>parasimpatik</strong> dominan (misalnya saat istirahat), detak jantung <em>melambat</em>.</li>
+        <li>Jadi walau kata sistol dan diastol berasal dari pembahasan jantung (sistem peredaran darah), pengujiannya sering dikaitkan dengan sistem saraf otonom &mdash; jadi hafalkan keduanya bersama.</li>
+      </ul>
+
+      <h3>1.8 Gangguan sistem saraf</h3>
+      <ul>
+        <li><strong>Stroke</strong> &mdash; terjadi saat pembuluh darah di otak tersumbat atau pecah sehingga aliran darah (dan oksigen) ke otak terhenti; jaringan otak bisa rusak.</li>
+        <li><strong>Depresi</strong> &mdash; sering dikaitkan dengan kadar <strong>serotonin</strong> yang rendah.</li>
+        <li><strong>Zat psikoaktif:</strong> depresan seperti alkohol dan obat penenang memperlambat kerja otak (memperkuat efek neurotransmitter penghambat, GABA), sedangkan stimulan seperti kafein dan amfetamin justru mempercepat kerja otak sehingga susah tidur.</li>
+        <li>Benturan di bagian kepala bisa mengganggu fungsi lobus di bawahnya: benturan di belakang kepala (oksipital) dapat mengganggu penglihatan.</li>
+      </ul>
+
+      <details class="terms">
+        <summary>Kamus mini sistem saraf (klik untuk membuka)</summary>
+        <ul>
+          <li><strong>SSP</strong> &mdash; sistem saraf pusat: otak + sumsum tulang belakang.</li>
+          <li><strong>Impuls</strong> &mdash; sinyal listrik yang berjalan di sepanjang neuron.</li>
+          <li><strong>Reseptor</strong> &mdash; penerima rangsangan (misalnya di kulit, mata, telinga).</li>
+          <li><strong>Efektor</strong> &mdash; pelaksana perintah: otot atau kelenjar.</li>
+          <li><strong>Sinapsis</strong> &mdash; celah antara dua neuron.</li>
+          <li><strong>Neurotransmitter</strong> &mdash; zat kimia pembawa pesan di sinapsis.</li>
+          <li><strong>Mielin</strong> &mdash; lapisan lemak pelapis akson yang mempercepat impuls.</li>
+          <li><strong>Sistol</strong> &mdash; fase kontraksi jantung yang memompa darah keluar.</li>
+          <li><strong>Diastol</strong> &mdash; fase relaksasi jantung saat darah masuk mengisi ruang jantung.</li>
+        </ul>
+      </details>
     </div>
 
     <div class="card">
       <h2>2. Sistem Reproduksi Manusia</h2>
+      <p>Sistem reproduksi adalah kumpulan organ yang membuat tubuh siap memiliki keturunan. Saat memasuki masa <strong>pubertas</strong>, hormon membuat organ-organ ini mulai bekerja dan tubuh menunjukkan ciri kelamin sekunder &mdash; misalnya suara laki-laki membesar dan tumbuh jakun, dipicu hormon <strong>testosteron</strong>.</p>
+
+      <h3>2.1 Organ reproduksi pria</h3>
+      <figure class="edu-fig">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2b7f104d9193.jpg" alt="Ilustrasi testis, epididimis, vas deferens beserta bagiannya">
+        <figcaption>Testis memproduksi sperma, sperma matang di epididimis, lalu disalurkan lewat vas deferens menuju uretra.</figcaption>
+      </figure>
       <ul>
-        <li><strong>Pria:</strong> testis (menghasilkan sperma dan testosteron), epididimis (tempat sperma matang dan disimpan), vas deferens (menyalurkan sperma), dan uretra. Skrotum menjaga testis tetap sedikit lebih dingin dari suhu tubuh agar sperma sehat.</li>
-        <li><strong>Wanita:</strong> ovarium (menghasilkan ovum, estrogen, dan progesteron), tuba fallopi (tempat fertilisasi), uterus atau rahim (tempat janin berkembang), serviks (leher rahim), dan vagina.</li>
-        <li><strong>Siklus menstruasi:</strong> FSH merangsang folikel tumbuh di awal siklus. LH mengalami lonjakan dan memicu ovulasi. Progesteron membuat dinding rahim (endometrium) menebal. Jika tidak terjadi kehamilan, progesteron turun dan endometrium luruh sebagai menstruasi.</li>
-        <li><strong>Fertilisasi</strong> terjadi di tuba fallopi. Zigot kemudian berkembang menjadi embrio dan menempel di endometrium (implantasi).</li>
-        <li><strong>Kehamilan:</strong> plasenta menyalurkan makanan dan oksigen dari ibu ke janin, serta membuang zat sisa. Cairan ketuban (amnion) melindungi janin dari guncangan.</li>
-        <li><strong>PMS:</strong> gonore disebabkan bakteri <em>Neisseria gonorrhoeae</em>, sifilis disebabkan bakteri <em>Treponema pallidum</em>, dan HIV menyerang limfosit T CD4 sehingga daya tahan tubuh melemah.</li>
+        <li><strong>Testis</strong> &mdash; pabrik utama: menghasilkan sperma dan hormon testosteron.</li>
+        <li><strong>Epididimis</strong> &mdash; tempat sperma matang dan disimpan sementara (seperti "asrama" sperma).</li>
+        <li><strong>Vas deferens</strong> &mdash; saluran yang mengangkut sperma dari epididimis menuju uretra.</li>
+        <li><strong>Uretra</strong> &mdash; saluran akhir tempat sperma keluar (juga dilalui urin).</li>
+        <li><strong>Skrotum</strong> &mdash; kantong pembungkus testis yang menjaga suhunya sedikit lebih dingin dari suhu tubuh agar sperma tetap sehat.</li>
       </ul>
+      <p>Jalur sperma yang sering ditanya (ingat singkatan <strong>TEVU</strong>):</p>
+      <div class="flow">
+        <span class="step">Testis</span><span class="arr">&rarr;</span>
+        <span class="step">Epididimis</span><span class="arr">&rarr;</span>
+        <span class="step">Vas deferens</span><span class="arr">&rarr;</span>
+        <span class="step">Uretra</span>
+      </div>
+
+      <h3>2.2 Organ reproduksi wanita</h3>
+      <figure class="edu-fig">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg" alt="Diagram organ reproduksi wanita: ovarium, tuba fallopi, uterus, serviks, vagina">
+        <figcaption>Organ reproduksi wanita. Fertilisasi terjadi di tuba fallopi, sedangkan janin berkembang di uterus (rahim).</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Ovarium</strong> &mdash; menghasilkan ovum (sel telur) serta hormon <strong>estrogen</strong> dan <strong>progesteron</strong>.</li>
+        <li><strong>Tuba fallopi (oviduk)</strong> &mdash; saluran tempat <strong>fertilisasi</strong> (pertemuan sperma dan ovum) terjadi. Ujungnya berbentuk jari-jari disebut <strong>fimbriae</strong> yang menangkap sel telur saat ovulasi.</li>
+        <li><strong>Uterus (rahim)</strong> &mdash; tempat janin tumbuh dan berkembang sampai lahir. Dinding dalamnya disebut <strong>endometrium</strong>.</li>
+        <li><strong>Serviks</strong> &mdash; leher rahim, penghubung rahim dengan vagina.</li>
+        <li><strong>Vagina</strong> &mdash; saluran keluar menuju luar tubuh.</li>
+      </ul>
+
+      <h3>2.3 Siklus menstruasi: kamar yang disiapkan setiap bulan</h3>
+      <figure class="edu-fig">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c8b510b54391.jpg" alt="Grafik hormon siklus menstruasi: FSH, LH, estrogen, progesterone dan fase folikular serta luteal">
+        <figcaption>Perubahan hormon selama satu siklus (±28 hari). Perhatikan lonjakan LH di sekitar hari ke-14 yang memicu ovulasi.</figcaption>
+      </figure>
+      <p>Anggap saja rahim seperti <strong>kamar tamu yang disiapkan setiap bulan</strong>: kalau tamunya (embrio) datang, kamar tetap terjaga; kalau tidak, kamar dirapikan lagi dari awal. Urutannya:</p>
+      <ol>
+        <li><strong>Fase folikular</strong> (± hari 1&ndash;13): <strong>FSH</strong> merangsang folikel di ovarium tumbuh; <strong>estrogen</strong> naik dan membuat dinding rahim (endometrium) menebal sebagai persiapan.</li>
+        <li><strong>Ovulasi</strong> (± hari ke-14): <strong>LH melonjak</strong> dan memicu pelepasan sel telur matang (oosit sekunder) dari ovarium menuju tuba fallopi. Inilah waktu paling subur.</li>
+        <li><strong>Fase luteal</strong> (± hari 15&ndash;28): sisa folikel menjadi korpus luteum yang memproduksi <strong>progesteron</strong> untuk menjaga endometrium tetap tebal.</li>
+        <li><strong>Jika tidak hamil:</strong> progesteron turun, endometrium luruh dan keluar bersama darah sebagai <strong>menstruasi</strong> &mdash; lalu siklus dimulai lagi dari hari 1.</li>
+        <li><strong>Jika hamil:</strong> progesteron tetap tinggi agar endometrium tidak luruh dan janin tetap punya tempat berkembang.</li>
+      </ol>
+
+      <h3>2.4 Dari fertilisasi sampai kehamilan</h3>
+      <div class="flow">
+        <span class="step">Ovulasi</span><span class="arr">&rarr;</span>
+        <span class="step">Fertilisasi di tuba fallopi</span><span class="arr">&rarr;</span>
+        <span class="step">Zigot</span><span class="arr">&rarr;</span>
+        <span class="step">Embrio</span><span class="arr">&rarr;</span>
+        <span class="step">Implantasi (menempel di endometrium)</span><span class="arr">&rarr;</span>
+        <span class="step">Kehamilan</span>
+      </div>
+      <ul>
+        <li><strong>Plasenta</strong> &mdash; jembatan antara ibu dan janin: menyalurkan makanan dan oksigen ke janin serta membuang zat sisa. Darah ibu dan janin <em>tidak</em> bercampur, hanya zat-zat yang ditukar.</li>
+        <li><strong>Ketuban (amnion)</strong> &mdash; kantong berisi cairan sebagai bantalan pelindung janin dari guncangan.</li>
+        <li>Kehamilan berlangsung sekitar <strong>9 bulan</strong> sebelum bayi lahir.</li>
+      </ul>
+
+      <h3>2.5 Penyakit menular seksual (PMS) dan menjaga kesehatan</h3>
+      <table class="cmp">
+        <tr><th>Penyakit</th><th>Penyebab</th><th>Ciri khas</th></tr>
+        <tr><td><strong>Gonore</strong> (kencing nanah)</td><td>Bakteri <em>Neisseria gonorrhoeae</em></td><td>Nyeri saat buang air kecil, keluar nanah</td></tr>
+        <tr><td><strong>Sifilis</strong></td><td>Bakteri <em>Treponema pallidum</em></td><td>Luka (ulkus) pada alat kelamin</td></tr>
+        <tr><td><strong>HIV / AIDS</strong></td><td>Virus HIV</td><td>Menyerang limfosit T CD4 sehingga daya tahan tubuh melemah</td></tr>
+      </table>
+      <ul>
+        <li>Cara menjaga kesehatan organ reproduksi: mandi dan membasuh area kelamin dari <strong>depan ke belakang</strong> (menjauh dari anus), mengeringkan dengan handuk bersih, memakai pakaian dalam tidak terlalu ketat, dan tidak menahan buang air kecil terlalu lama.</li>
+      </ul>
+
+      <details class="terms">
+        <summary>Kamus mini sistem reproduksi (klik untuk membuka)</summary>
+        <ul>
+          <li><strong>Fertilisasi</strong> &mdash; pertemuan sperma dan ovum (di tuba fallopi).</li>
+          <li><strong>Zigot</strong> &mdash; sel hasil fertilisasi yang akan berkembang jadi embrio.</li>
+          <li><strong>Implantasi</strong> &mdash; proses embrio menempel di endometrium.</li>
+          <li><strong>Ovulasi</strong> &mdash; pelepasan sel telur matang dari ovarium.</li>
+          <li><strong>Menstruasi</strong> &mdash; luruhnya endometrium karena progesteron turun.</li>
+          <li><strong>Endometrium</strong> &mdash; lapisan dalam dinding rahim yang menebal tiap siklus.</li>
+          <li><strong>Plasenta</strong> &mdash; organ penukar zat antara ibu dan janin.</li>
+          <li><strong>Amnion</strong> &mdash; kantong ketuban pelindung janin.</li>
+          <li><strong>Pubertas</strong> &mdash; masa ketika organ reproduksi mulai matang bekerja.</li>
+        </ul>
+      </details>
     </div>
 
     <div class="card">
       <h2>3. Reproduksi Tumbuhan</h2>
-      <ul>
-        <li><strong>Reproduksi vegetatif alami:</strong> tumbuhan berkembang biak tanpa biji, misalnya lewat rimpang (jahe, kunyit, lengkuas), umbi lapis, geragih (stolon), dan umbi akar.</li>
-        <li><strong>Angiospermae (berbiji tertutup)</strong> mengalami pembuahan ganda. Satu inti sperma melebur dengan sel telur menjadi zigot. Inti sperma lainnya melebur dengan kandung lembaga sekunder menjadi endosperma, yaitu cadangan makanan untuk biji.</li>
-        <li><strong>Gymnospermae (berbiji terbuka)</strong> mengalami pembuahan tunggal. Bakal bijinya tidak terlindungi oleh bakal buah.</li>
-      </ul>
+      <p>Tumbuhan bisa berkembang biak dengan <strong>seksual/generatif</strong> (lewat bunga, biji, dan penyerbukan) maupun <strong>aseksual/vegetatif</strong> (tanpa biji). Di bab ini fokus kita dua hal: perkembangbiakan vegetatif alami dan pembuahan ganda pada tumbuhan berbiji tertutup.</p>
+
+      <h3>3.1 Reproduksi vegetatif alami: berkembang biak tanpa biji</h3>
+      <table class="cmp">
+        <tr><th>Cara</th><th>Penjelasan singkat</th><th>Contoh</th></tr>
+        <tr><td><strong>Rimpang</strong></td><td>Batang yang tumbuh mendatar di bawah tanah dan berbuku-buku; tunas baru muncul dari buku</td><td>Jahe, kunyit, lengkuas</td></tr>
+        <tr><td><strong>Umbi lapis</strong></td><td>Daun bersisik lebar yang menyimpan cadangan makanan dan membungkus tunas</td><td>Bawang merah, bawang putih, lili</td></tr>
+        <tr><td><strong>Umbi batang / umbi akar</strong></td><td>Jaringan pengimpan cadangan makanan yang besar; umbi batang punya "mata" tunas</td><td>Kentang (umbi batang), ubi jalar dan singkong (umbi akar)</td></tr>
+        <tr><td><strong>Geragih (stolon)</strong></td><td>Batang yang menjalar di permukaan tanah; di bukunya tumbuh tanaman baru</td><td>Stroberi (arben), beberapa jenis rumput</td></tr>
+        <tr><td><strong>Tunas / anak cabang</strong></td><td>Tunas muncul dari batang atau akar tanaman induk</td><td>Pisang, bambu, tebu</td></tr>
+      </table>
+      <div class="img-grid">
+        <figure class="edu-fig">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0ccc02cf96f4.jpg" alt="Rimpang jahe segar bersama daunnya">
+          <figcaption><strong>Rimpang</strong> jahe: batang di bawah tanah, berbuku-buku, tunas baru tumbuh dari buku.</figcaption>
+        </figure>
+        <figure class="edu-fig">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b6f2c5acd839.jpg" alt="Ilustrasi umbi lapis bawang bertanam berlapis dalam pot">
+          <figcaption><strong>Umbi lapis</strong> bawang: daun bersisik yang menyimpan cadangan makanan.</figcaption>
+        </figure>
+        <figure class="edu-fig">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ba1eefb3461c.jpg" alt="Tanaman stroberi dengan geragih yang menjalar di tanah">
+          <figcaption><strong>Geragih (stolon)</strong> stroberi: batang menjalar yang menghasilkan tanaman baru.</figcaption>
+        </figure>
+      </div>
+
+      <h3>3.2 Pembuahan ganda pada Angiospermae (dua kali peleburan)</h3>
+      <figure class="edu-fig">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ac84b3031a.png" alt="Diagram pembuahan ganda: tabung sari membawa dua sperma menuju kandung lembaga berisi sel telur dan inti polar">
+        <figcaption>Pembuahan ganda: tabung sari membawa dua inti sperma ke kandung lembaga. Sperma pertama melebur dengan sel telur (jadi zigot), sperma kedua melebur dengan kandung lembaga sekunder (jadi endosperma).</figcaption>
+      </figure>
+      <ol>
+        <li>Serbuk sari mendarat di kepala putik (stigma) dan menumbuhkan <strong>tabung sari</strong> ke arah kandung lembaga di dalam bakal biji.</li>
+        <li>Tabung sari membawa <strong>dua inti sperma</strong> sampai ke kandung lembaga (kandung embrio).</li>
+        <li><strong>Peleburan pertama:</strong> inti sperma pertama + sel telur (oosfer) &rarr; menjadi <strong>zigot</strong>, yang kelak jadi embrio biji.</li>
+        <li><strong>Peleburan kedua:</strong> inti sperma kedua + kandung lembaga sekunder (inti polar) &rarr; menjadi <strong>endosperma</strong>, yaitu cadangan makanan bagi biji.</li>
+        <li>Karena ada dua peleburan, peristiwanya disebut <strong>pembuahan ganda</strong> &mdash; ciri khas Angiospermae (tumbuhan berbiji tertutup).</li>
+      </ol>
+
+      <h3>3.3 Angiospermae vs Gymnospermae</h3>
+      <table class="cmp">
+        <tr><th></th><th>Angiospermae</th><th>Gymnospermae</th></tr>
+        <tr><td><strong>Bakal biji</strong></td><td>Terlindung di dalam bakal buah (berbiji tertutup)</td><td>Tidak terlindung daun buah (berbiji terbuka)</td></tr>
+        <tr><td><strong>Pembuahan</strong></td><td>Ganda (dua kali peleburan)</td><td>Tunggal</td></tr>
+        <tr><td><strong>Contoh</strong></td><td>Mangga, padi, jeruk</td><td>Pinus, cemara, ginkgo</td></tr>
+      </table>
+
+      <details class="terms">
+        <summary>Kamus mini reproduksi tumbuhan (klik untuk membuka)</summary>
+        <ul>
+          <li><strong>Vegetatif</strong> &mdash; berkembang biak tanpa perkawinan/biji (misalnya lewat rimpang).</li>
+          <li><strong>Generatif</strong> &mdash; berkembang biak lewat perkawinan gamet (bunga, penyerbukan, biji).</li>
+          <li><strong>Rimpang (rhizoma)</strong> &mdash; batang bawah tanah berbuku-buku.</li>
+          <li><strong>Geragih (stolon)</strong> &mdash; batang menjalar di permukaan tanah.</li>
+          <li><strong>Umbi lapis</strong> &mdash; daun lapisan penyimpan cadangan makanan.</li>
+          <li><strong>Kandung lembaga</strong> &mdash; bagian dalam bakal biji tempat pembuahan terjadi.</li>
+          <li><strong>Endosperma</strong> &mdash; cadangan makanan biji hasil peleburan kedua.</li>
+          <li><strong>Penyerbukan (polinasi)</strong> &mdash; jatuhnya serbuk sari ke kepala putik.</li>
+        </ul>
+      </details>
     </div>
+  </section>
+
+
+  <section id="video" class="section">
+    <div class="card">
+      <h2>Video pembelajaran</h2>
+      <p>Kumpulan video pilihan yang cocok untuk materi di situs ini, dikelompokkan per topik. Klik gambar video untuk memutar &mdash; video diambil langsung dari YouTube, jadi butuh koneksi internet.</p>
+      <div class="video-note">Video bertanda <span class="lang-tag">EN</span> berbahasa Inggris. Animasinya sangat bagus dan mudah diikuti walau tanpa suara Indonesia &mdash; cocok untuk memahami proses seperti pembuahan ganda.</div>
+    </div>
+    <div id="video-list"></div>
   </section>
 
 
@@ -273,6 +708,25 @@
   </section>
 
 
+  <section id="benarsalah" class="section">
+    <div class="card">
+      <h2>Latihan Benar / Salah</h2>
+      <p>Baca setiap pernyataan dengan teliti, lalu tentukan <strong>Benar</strong> atau <strong>Salah</strong>. Hati-hati: satu kata saja (misalnya "selalu", "hanya", atau "di otak") bisa membuat pernyataan yang terlihat benar ternyata salah. Pembahasan muncul setelah kamu menjawab.</p>
+    </div>
+    <div class="filter-row" id="tf-filters">
+      <button class="chip active" data-tffilter="all">Semua</button>
+      <button class="chip" data-tffilter="saraf">Sistem Saraf</button>
+      <button class="chip" data-tffilter="repro">Sistem Reproduksi</button>
+      <button class="chip" data-tffilter="tumbuhan">Reproduksi Tumbuhan</button>
+    </div>
+    <div class="score-bar">
+      <span>Skor: <strong id="tf-score">0</strong> benar dari <span id="tf-answered">0</span> pernyataan dijawab</span>
+      <button class="btn secondary" id="tf-resetBtn">Ulangi dari awal</button>
+    </div>
+    <div id="tf-list"></div>
+  </section>
+
+
   <section id="tips" class="section">
     <div class="card tip-card">
       <h3>1. Dendrit = datang, akson = keluar</h3>
@@ -284,7 +738,7 @@
     </div>
     <div class="card tip-card">
       <h3>3. Hafalkan urutan gerak dengan singkatan R-S-O-M-E</h3>
-      <p>Gerak sadar: Reseptor → Sensorik → Otak → Motorik → Efektor. Gerak refleks melewati otak: Reseptor → Sensorik → Sumsum tulang belakang → Motorik → Efektor.</p>
+      <p>Gerak sadar: Reseptor → Sensorik → Otak → Motorik → Efektor. Gerak refleks: Reseptor → Sensorik → Sumsum tulang belakang → Motorik → Efektor.</p>
     </div>
     <div class="card tip-card">
       <h3>4. Simpatik = siaga, parasimpatik = santai</h3>
@@ -322,6 +776,14 @@
       <h3>12. Cara belajar yang efektif</h3>
       <p>Tebak jawabanmu dulu, baru lihat pembahasan. Jika salah, tulis ulang alasannya dengan kata-katamu sendiri. Cara ini membantu kamu mengingat lebih lama daripada sekadar membaca ulang.</p>
     </div>
+    <div class="card tip-card">
+      <h3>13. Sistol = sembur, diastol = datang</h3>
+      <p>Sistol: jantung berkontraksi dan menyemburkan darah keluar. Diastol: jantung berelaksasi dan darah datang mengisi ruang jantung. Karena itu tekanan darah punya dua angka: sistolik di atas (misal 120), diastolik di bawah (misal 80).</p>
+    </div>
+    <div class="card tip-card">
+      <h3>14. Hati-hati dengan kata "selalu" dan "semua" di soal Benar/Salah</h3>
+      <p>Pernyataan yang memakai kata seperti "selalu", "semua", atau "tidak pernah" biasanya salah, karena dalam biologi hampir selalu ada pengecualian. Baca ulang pernyataannya per kata sebelum menjawab.</p>
+    </div>
   </section>
 
 </main>
@@ -345,8 +807,7 @@ document.addEventListener("keydown", event => {
 }, true);
 
 const questions = [
-
-  ["repro", "Tempat terjadinya fertilisasi (pembuahan sel telur oleh sel sperma) pada sistem reproduksi wanita normal adalah...",
+["repro", "Tempat terjadinya fertilisasi (pembuahan sel telur oleh sel sperma) pada sistem reproduksi wanita normal adalah...",
     ["Ovarium", "Uterus (rahim)", "Tuba fallopi (oviduk)", "Vagina"], 2,
     "Fertilisasi terjadi di tuba fallopi. Sperma bertemu sel telur di saluran ini, lalu zigot bergerak menuju rahim."],
 
@@ -580,13 +1041,21 @@ const questions = [
     ["Memblokir reseptor dopamin dan norepinefrin", "Meningkatkan aktivitas sistem saraf pusat sehingga menimbulkan rasa waspada dan mengurangi kantuk", "Menekan pusat pernapasan di medula oblongata", "Menghambat pelepasan glutamat di korteks serebri", "Memicu hiperpolarisasi pada seluruh neuron motorik"], 1,
     "Stimulan membuat otak lebih aktif, sehingga kita terasa waspada dan tidak mengantuk."],
 
+  ["saraf", "Fase detak jantung ketika otot jantung berkontraksi dan memompa darah keluar dari jantung disebut...",
+    ["Diastol", "Sistol", "Implantasi", "Ovulasi"], 1,
+    "Sistol adalah fase kontraksi jantung saat darah dipompa keluar. Diastol adalah fase relaksasi saat jantung terisi kembali darah."],
+
+  ["saraf", "Tekanan darah seseorang tercatat 120/80 mmHg. Angka 80 (angka kedua) menunjukkan tekanan darah pada saat jantung berelaksasi dan terisi darah, yang disebut tekanan...",
+    ["Sistolik", "Diastolik", "Ranvier", "Asetilkolin"], 1,
+    "Angka pertama (120) adalah tekanan sistolik saat jantung memompa. Angka kedua (80) adalah tekanan diastolik saat jantung berelaksasi."],
+
   ["tumbuhan", "Jahe, kunyit, dan lengkuas berkembang biak secara vegetatif alami menggunakan bagian batang yang tumbuh menjalar di bawah tanah dan berbuku-buku yang disebut...",
     ["Umbi lapis", "Rimpang (rhizoma)", "Geragih (stolon)", "Umbi akar"], 1,
     "Rimpang adalah batang yang tumbuh mendatar di bawah tanah dan berbuku-buku. Jahe dan kunyit termasuk contohnya."],
 
   ["tumbuhan", "Pada tumbuhan berbiji tertutup (Angiospermae), terjadi pembuahan ganda. Hasil dari peleburan satu inti sperma dengan sel telur adalah...",
     ["Bakal biji", "Endosperma", "Serbuk sari haploid", "Kulit buah yang keras", "Zigot"], 4,
-    "Satu inti sperma melebur dengan sel telur dan membentuk zigot. Catatan: opsi asli soal tidak memuat jawaban ini, jadi pilihan 'Zigot' ditambahkan sebagai opsi E."],
+    "Satu inti sperma melebur dengan sel telur dan membentuk zigot. Sel telur terletak di kandung lembaga (kandung embrio) di dalam bakal biji."],
 
   ["tumbuhan", "Pada pembuahan ganda Angiospermae, inti sperma lainnya melebur dengan inti kandung lembaga sekunder (polar nucleus) untuk membentuk...",
     ["Bakal biji", "Endosperma", "Tangkai putik", "Kelopak bunga"], 1,
@@ -597,10 +1066,121 @@ const questions = [
     "Angiospermae punya bakal buah yang melindungi bakal biji dan mengalami pembuahan ganda. Gymnospermae tidak punya bakal buah dan pembuahannya tunggal."]
 ];
 
+const tfQuestions = [
+  ["saraf", "Dendrit berfungsi menerima rangsangan dan mengantarkannya menuju badan sel.", true,
+    "Dendrit adalah penerima rangsangan. Ingat: dendrit = datang ke badan sel."],
+
+  ["saraf", "Akson menghantarkan impuls menjauhi badan sel menuju neuron lain atau efektor.", true,
+    "Akson membawa impuls keluar dari badan sel. Ingat: akson = keluar."],
+
+  ["saraf", "Pusat kendali gerak refleks berada di otak besar (serebrum).", false,
+    "Pusat gerak refleks ada di sumsum tulang belakang, bukan di otak besar. Inilah sebabnya refleks terjadi cepat tanpa dipikir dulu."],
+
+  ["saraf", "Otak kecil (serebelum) mengatur keseimbangan tubuh dan koordinasi gerakan otot.", true,
+    "Serebelum memang pusat keseimbangan dan koordinasi gerak, misalnya saat berjalan atau menulis."],
+
+  ["saraf", "Saat seseorang panik atau berlari, saraf simpatik mempercepat detak jantung dan melebarkan saluran napas.", true,
+    "Itulah mode siaga (fight or flight) dari saraf simpatik: jantung berdebar dan napas jadi cepat."],
+
+  ["saraf", "Sistol adalah fase ketika otot jantung berelaksasi dan darah masuk mengisi jantung.", false,
+    "Sebaliknya: sistol adalah fase KONTRAKSI yang menyemburkan darah keluar. Fase relaksasi yang diisi darah disebut diastol."],
+
+  ["saraf", "Pada catatan tekanan darah 120/80 mmHg, angka 120 menunjukkan tekanan diastolik.", false,
+    "Angka pertama (120) adalah tekanan sistolik, saat jantung memompa darah. Angka kedua (80) adalah tekanan diastolik, saat jantung berelaksasi."],
+
+  ["saraf", "Impuls melewati celah sinapsis antar neuron dengan bantuan zat kimia yang disebut neurotransmitter.", true,
+    "Neurotransmitter (misalnya asetilkolin) meneruskan pesan dari satu neuron ke neuron berikutnya di celah sinapsis."],
+
+  ["repro", "Fertilisasi (pertemuan sperma dan sel telur) secara normal terjadi di dalam uterus (rahim).", false,
+    "Fertilisasi terjadi di tuba fallopi (oviduk). Baru setelah itu zigot bergerak menuju rahim untuk menempel (implantasi)."],
+
+  ["repro", "Ovarium menghasilkan ovum serta hormon estrogen dan progesteron.", true,
+    "Dua fungsi utama ovarium: memproduksi sel telur dan hormon reproduksi wanita."],
+
+  ["repro", "Skrotum menjaga testis tetap sedikit lebih dingin dari suhu tubuh agar sperma sehat.", true,
+    "Sperma perlu suhu yang sedikit lebih rendah dari suhu tubuh. Kantong skrotum yang menjaganya."],
+
+  ["repro", "Hormon progesteron berperan menjaga dinding rahim (endometrium) tetap tebal.", true,
+    "Progesteron adalah penjaga endometrium. Kalau kadarnya turun, endometrium luruh sebagai menstruasi."],
+
+  ["repro", "Menstruasi terjadi karena lonjakan hormon LH.", false,
+    "Lonjakan LH memicu ovulasi, bukan menstruasi. Menstruasi terjadi karena progesteron turun sehingga endometrium luruh."],
+
+  ["repro", "Selama kehamilan, darah ibu dan darah janin bercampur langsung di plasenta.", false,
+    "Plasenta hanya menyalurkan zat (makanan, oksigen, sisa metabolisme). Darah ibu dan darah janin tetap terpisah."],
+
+  ["repro", "HIV menyerang limfosit T CD4 sehingga daya tahan tubuh melemah.", true,
+    "Itulah sebabnya penderita HIV sangat rentan terhadap infeksi penyakit lain."],
+
+  ["repro", "Sperma yang sudah matang disimpan sementara di vas deferens.", false,
+    "Pematangan dan penyimpanan sperma terjadi di epididimis. Vas deferens hanya menyalurkan sperma menuju uretra."],
+
+  ["tumbuhan", "Rimpang adalah batang yang tumbuh mendatar di bawah tanah dan berbuku-buku, seperti pada jahe dan kunyit.", true,
+    "Ciri khas rimpang: berada di bawah tanah, tumbuh mendatar, berbuku-buku, dan tunas baru muncul dari bukunya."],
+
+  ["tumbuhan", "Bawang merah berkembang biak secara vegetatif alami dengan umbi lapis.", true,
+    "Lapisan bawang adalah daun yang menyimpan cadangan makanan, dan tunas baru tumbuh dari sisinya."],
+
+  ["tumbuhan", "Geragih (stolon) adalah batang yang menjalar di permukaan tanah dan dapat menghasilkan tanaman baru, contohnya pada stroberi.", true,
+    "Di buku geragih tumbuh tanaman baru, seperti yang terlihat pada tanaman stroberi."],
+
+  ["tumbuhan", "Pada pembuahan ganda, peleburan inti sperma pertama dengan sel telur menghasilkan endosperma.", false,
+    "Peleburan pertama menghasilkan ZIGOT. Endosperma dihasilkan dari peleburan kedua, yaitu inti sperma kedua dengan kandung lembaga sekunder."],
+
+  ["tumbuhan", "Endosperma berfungsi sebagai cadangan makanan bagi biji.", true,
+    "Hasil peleburan kedua ini menyimpan makanan untuk embrio yang sedang tumbuh menjadi biji."],
+
+  ["tumbuhan", "Gymnospermae mengalami pembuahan ganda seperti Angiospermae.", false,
+    "Gymnospermae mengalami pembuahan tunggal, dan bakal bijinya tidak terlindung oleh bakal buah."],
+
+  ["tumbuhan", "Pada Angiospermae, bakal biji terlindung di dalam bakal buah.", true,
+    "Angio berarti berbiji tertutup: bakal biji aman di dalam bakal buah. Itulah bedanya dengan Gymnospermae."],
+
+  ["tumbuhan", "Reproduksi vegetatif alami adalah perkembangbiakan tumbuhan melalui biji hasil penyerbukan.", false,
+    "Vegetatif alami justru berkembang biak TANPA biji (lewat rimpang, umbi, geragih, tunas). Yang melalui biji hasil penyerbukan disebut generatif (seksual)."]
+];
+
+const videoData = [
+  { group: "Sistem Saraf", videos: [
+    { id: "mADuTi6zQ9o", title: "Kelas 9: Ringkasan Sistem Koordinasi & Homeostasis (Kurikulum Merdeka)", ch: "Bu And' Channel",
+      desc: "Ringkasan materi IPA kelas 9 sesuai buku Kurikulum Merdeka - paling nyambung dengan latihan soal di situs ini." },
+    { id: "bNTjxOvIvNU", title: "Sistem Saraf pada Manusia", ch: "Edu Sains Indonesia",
+      desc: "Penjelasan umum sistem saraf: neuron, sistem saraf pusat, dan saraf tepi." },
+    { id: "WDUIoYj4Vj4", title: "Proses Terjadinya Gerak Refleks", ch: "wirahadiecom",
+      desc: "Animasi jalur refleks dari reseptor sampai efektor - cocok untuk memahami soal urutan impuls." },
+    { id: "Yx02kQkCDPU", title: "Sistem Saraf Pusat dan Saraf Tepi", ch: "Zelvi Sapitri",
+      desc: "Perbedaan sistem saraf pusat dan saraf tepi yang dijelaskan dengan sederhana." }
+  ]},
+  { group: "Sistem Reproduksi", videos: [
+    { id: "xdQarav62i0", title: "Sistem Reproduksi Manusia, Fertilisasi dan Kehamilan", ch: "ICCHA JESSICA",
+      desc: "Materi kelas 9 yang lengkap: organ reproduksi, fertilisasi, sampai kehamilan." },
+    { id: "5amu9zl2sok", title: "Organ Reproduksi Pria - Materi IPA Kelas 9", ch: "Lexy Belantara",
+      desc: "Fokus pada organ reproduksi pria beserta fungsinya, sesuai materi kelas 9 semester 1." },
+    { id: "QRmG2h3Rui0", title: "Siklus Menstruasi - Animasi Edukasi", ch: "Dolewak",
+      desc: "Animasi populer yang ditonton jutaan kali, menjelaskan fase-fase siklus menstruasi." },
+    { id: "Ic9tizeW06A", title: "Ovulasi dan Siklus Menstruasi - Animasi 3D", ch: "suciresvi MD",
+      desc: "Animasi 3D perjalanan sel telur dan waktu subur dalam satu siklus." },
+    { id: "9LfGvnRXFBg", title: "Latihan Soal Kelas 9 Sistem Reproduksi - Game Froggy Jump", ch: "ayah tanto",
+      desc: "Belajar sambil main: kuis soal sistem reproduksi kelas 9 dalam bentuk game." }
+  ]},
+  { group: "Reproduksi Tumbuhan", videos: [
+    { id: "pgWBGzdL4Jo", title: "IPA Kelas 9 BAB 2 - Perkembangbiakan Vegetatif Angiospermae", ch: "DEVLAS KEREN",
+      desc: "Materi bab 2 IPA kelas 9 tentang perkembangbiakan vegetatif pada tumbuhan." },
+    { id: "B4bKLeHQ5bY", title: "Perkembangbiakan Vegetatif Alami Pada Tumbuhan", ch: "Achmad Juanda",
+      desc: "Contoh-contoh vegetatif alami: rimpang, umbi, geragih, dan tunas." },
+    { id: "6QRxGdBNMAw", title: "Pembuahan Ganda (Double Fertilization) | Plant Biology", ch: "sci-ology", en: true,
+      desc: "Animasi dua inti sperma dalam pembuahan ganda - sangat jelas untuk memahami prosesnya." },
+    { id: "QMBGMUgAqCs", title: "Reproduksi Angiospermae (Amoeba Sisters)", ch: "Amoeba Sisters", en: true,
+      desc: "Kanal populer sedunia: bagian bunga, penyerbukan, dan pembuahan ganda dijelaskan dengan gaya ringan dan lucu." }
+  ]}
+];
 
 let currentFilter = "all";
+let tfFilter = "all";
 let score = 0, answered = 0;
-const answeredMap = {}; 
+let tfScore = 0, tfAnswered = 0;
+const answeredMap = {};
+const tfAnsweredMap = {};
 const labels = ["A", "B", "C", "D", "E"];
 
 function escapeHtml(s) {
@@ -620,13 +1200,13 @@ function renderQuiz() {
   const list = document.getElementById("quiz-list");
   const idxs = visibleIndexes();
   list.innerHTML = "";
-  idxs.forEach(i => {
+  idxs.forEach((i, pos) => {
     const [topic, stem, opts, ans, exp] = questions[i];
     const card = document.createElement("div");
     card.className = "card";
     const chosen = answeredMap[i];
     const done = chosen !== undefined;
-    let html = `<div class="question-num">Soal ${i + 1}<span class="topic-tag">${topicNames[topic]}</span></div>
+    let html = `<div class="question-num">Soal ${pos + 1}<span class="topic-tag">${topicNames[topic]}</span></div>
       <div class="question-text">${escapeHtml(stem)}</div>
       <div class="options">`;
     opts.forEach((o, j) => {
@@ -640,7 +1220,7 @@ function renderQuiz() {
     html += `</div>`;
     if (done) {
       const correct = chosen === ans;
-      html += `<div class="feedback ${correct ? "good" : "bad"}">${correct ? "Benar! 🎉" : `Belum tepat. Jawabannya adalah ${labels[ans]}.`}</div>`;
+      html += `<div class="feedback ${correct ? "good" : "bad"}">${correct ? "Benar!" : `Belum tepat. Jawabannya adalah ${labels[ans]}.`}</div>`;
       html += `<div class="explanation show"><strong>Pembahasan:</strong><br>${escapeHtml(exp)}</div>`;
     }
     card.innerHTML = html;
@@ -659,6 +1239,88 @@ function updateScore() {
   document.getElementById("answered").textContent = answered;
 }
 
+function visibleTfIndexes() {
+  return tfQuestions
+    .map((q, i) => ({ q, i }))
+    .filter(x => tfFilter === "all" || x.q[0] === tfFilter)
+    .map(x => x.i);
+}
+
+function renderTF() {
+  const list = document.getElementById("tf-list");
+  const idxs = visibleTfIndexes();
+  list.innerHTML = "";
+  idxs.forEach((i, pos) => {
+    const [topic, stem, isTrue, exp] = tfQuestions[i];
+    const card = document.createElement("div");
+    card.className = "card";
+    const chosen = tfAnsweredMap[i];
+    const done = chosen !== undefined;
+    let html = `<div class="question-num">Pernyataan ${pos + 1}<span class="topic-tag">${topicNames[topic]}</span></div>
+      <div class="question-text">${escapeHtml(stem)}</div>
+      <div class="tf-options">`;
+    const kinds = [["benar", "Benar"], ["salah", "Salah"]];
+    kinds.forEach(([kind, label]) => {
+      let cls = "tf-opt " + kind;
+      if (done) {
+        const correctKind = isTrue ? "benar" : "salah";
+        if (kind === correctKind) cls += " correct";
+        if (kind === chosen && chosen !== correctKind) cls += " wrong";
+      }
+      html += `<button class="${cls}" data-tf="${i}" data-kind="${kind}" ${done ? "disabled" : ""}>${label}</button>`;
+    });
+    html += `</div>`;
+    if (done) {
+      const correctKind = isTrue ? "benar" : "salah";
+      const correct = chosen === correctKind;
+      const verdict = isTrue ? "pernyataan ini BENAR." : "pernyataan ini ternyata SALAH.";
+      html += `<div class="feedback ${correct ? "good" : "bad"}">${correct ? "Tepat! " + verdict : `Belum tepat. Sebenarnya ${verdict}`}</div>`;
+      html += `<div class="explanation show"><strong>Pembahasan:</strong><br>${escapeHtml(exp)}</div>`;
+    }
+    card.innerHTML = html;
+    list.appendChild(card);
+  });
+  if (idxs.length === 0) list.innerHTML = `<div class="empty">Belum ada pernyataan untuk topik ini.</div>`;
+}
+
+function updateTfScore() {
+  tfScore = 0; tfAnswered = 0;
+  Object.keys(tfAnsweredMap).forEach(k => {
+    tfAnswered++;
+    const isTrue = tfQuestions[k][2];
+    const correctKind = isTrue ? "benar" : "salah";
+    if (tfAnsweredMap[k] === correctKind) tfScore++;
+  });
+  document.getElementById("tf-score").textContent = tfScore;
+  document.getElementById("tf-answered").textContent = tfAnswered;
+}
+
+function renderVideos() {
+  const wrap = document.getElementById("video-list");
+  let total = 0;
+  wrap.innerHTML = videoData.map(group => {
+    total += group.videos.length;
+    return `<div class="video-group-title"><h2>${group.group}</h2><span class="topic-tag">${group.videos.length} video</span></div>
+      <div class="video-grid">` +
+      group.videos.map(v => `
+        <div class="video-card">
+          <div class="video-media" data-yt="${v.id}">
+            <button class="video-thumb" aria-label="Putar video: ${escapeHtml(v.title)}">
+              <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="Thumbnail video: ${escapeHtml(v.title)}" loading="lazy">
+              <span class="play-tri"></span>
+            </button>
+          </div>
+          <div class="video-info">
+            <h3>${escapeHtml(v.title)}${v.en ? '<span class="lang-tag">EN</span>' : ""}</h3>
+            <p>${escapeHtml(v.desc)}</p>
+            <span class="video-channel">${escapeHtml(v.ch)}</span>
+          </div>
+        </div>`).join("") +
+      `</div>`;
+  }).join("");
+  document.getElementById("count-video").textContent = total;
+}
+
 document.getElementById("quiz-list").addEventListener("click", e => {
   const btn = e.target.closest(".opt");
   if (!btn || btn.disabled) return;
@@ -671,7 +1333,7 @@ document.getElementById("quiz-list").addEventListener("click", e => {
 document.getElementById("filters").addEventListener("click", e => {
   const btn = e.target.closest(".chip");
   if (!btn) return;
-  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  document.querySelectorAll("#filters .chip").forEach(c => c.classList.remove("active"));
   btn.classList.add("active");
   currentFilter = btn.dataset.filter;
   renderQuiz();
@@ -683,6 +1345,37 @@ document.getElementById("resetBtn").addEventListener("click", () => {
   renderQuiz();
 });
 
+document.getElementById("tf-list").addEventListener("click", e => {
+  const btn = e.target.closest(".tf-opt");
+  if (!btn || btn.disabled) return;
+  const qi = +btn.dataset.tf, kind = btn.dataset.kind;
+  tfAnsweredMap[qi] = kind;
+  updateTfScore();
+  renderTF();
+});
+
+document.getElementById("tf-filters").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll("#tf-filters .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  tfFilter = btn.dataset.tffilter;
+  renderTF();
+});
+
+document.getElementById("tf-resetBtn").addEventListener("click", () => {
+  Object.keys(tfAnsweredMap).forEach(k => delete tfAnsweredMap[k]);
+  updateTfScore();
+  renderTF();
+});
+
+document.getElementById("video-list").addEventListener("click", e => {
+  const thumb = e.target.closest(".video-thumb");
+  if (!thumb) return;
+  const media = thumb.closest(".video-media");
+  const yt = media.dataset.yt;
+  media.innerHTML = `<iframe class="video-frame" src="https://www.youtube.com/embed/${yt}?autoplay=1&rel=0" title="Video pembelajaran" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+});
 
 function showTab(target) {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.target === target));
@@ -694,18 +1387,31 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => showTab(btn.dataset.target));
 });
 
-
 document.querySelectorAll("[data-goto]").forEach(btn => {
   btn.addEventListener("click", () => {
     currentFilter = btn.dataset.goto;
-    document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.filter === currentFilter));
+    document.querySelectorAll("#filters .chip").forEach(c => c.classList.toggle("active", c.dataset.filter === currentFilter));
     renderQuiz();
     showTab("latihan");
   });
 });
 
+document.querySelectorAll("[data-tf-goto]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    tfFilter = btn.dataset.tfGoto;
+    document.querySelectorAll("#tf-filters .chip").forEach(c => c.classList.toggle("active", c.dataset.tffilter === tfFilter));
+    renderTF();
+    showTab("benarsalah");
+  });
+});
+
 renderQuiz();
 updateScore();
+renderTF();
+updateTfScore();
+renderVideos();
+document.getElementById("count-pg").textContent = questions.length;
+document.getElementById("count-tf").textContent = tfQuestions.length;
 </script>
 </body>
 </html>
