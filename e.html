@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -34,6 +35,13 @@
   }
   header h1 { margin: 0 0 6px; font-size: 1.9rem; }
   header p { margin: 0; opacity: 0.92; }
+  .lang-switch {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    opacity: 0.95;
+  }
+  .lang-switch a { color: #ffffff; font-weight: 700; text-decoration: underline; }
+  .lang-switch .current { font-weight: 700; }
   nav.tabs {
     display: flex;
     justify-content: center;
@@ -139,6 +147,23 @@
     font-weight: 600;
   }
   .question-text { white-space: pre-line; margin: 8px 0 14px; }
+  .q-fig {
+    margin: 0 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f8fafc;
+    overflow: hidden;
+    max-width: 560px;
+  }
+  .q-fig a { display: block; cursor: zoom-in; }
+  .q-fig img { display: block; width: 100%; height: auto; }
+  .q-fig a:hover img { opacity: 0.9; }
+  .q-fig figcaption {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
   .options { display: grid; gap: 8px; }
   .opt {
     text-align: left;
@@ -334,6 +359,7 @@
 <header>
   <h1>Bio Thingamabab</h1>
   <p>Sistem Saraf &bull; Sistem Reproduksi &bull; Reproduksi Tumbuhan &mdash; Materi bergambar, video, dan latihan soal</p>
+  <div class="lang-switch"><span class="current">Bahasa Indonesia</span> &bull; <a href="bio-thingamabab-en.html">English</a></div>
 </header>
 
 <nav class="tabs">
@@ -807,49 +833,50 @@ document.addEventListener("keydown", event => {
 }, true);
 
 const questions = [
-["repro", "Tempat terjadinya fertilisasi (pembuahan sel telur oleh sel sperma) pada sistem reproduksi wanita normal adalah...",
+
+  ["repro", "Tempat terjadinya fertilisasi (pembuahan sel telur oleh sel sperma) pada sistem reproduksi wanita normal adalah...",
     ["Ovarium", "Uterus (rahim)", "Tuba fallopi (oviduk)", "Vagina"], 2,
-    "Fertilisasi terjadi di tuba fallopi. Sperma bertemu sel telur di saluran ini, lalu zigot bergerak menuju rahim."],
+    "Fertilisasi terjadi di tuba fallopi. Sperma bertemu sel telur di saluran ini, lalu zigot bergerak menuju rahim.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Organ reproduksi wanita (diagram)"]],
 
   ["repro", "Hormon yang memicu terjadinya ovulasi (pelepasan sel telur matang dari folikel ovarium) pada siklus menstruasi adalah...",
     ["Progesteron dan oksitosin", "Estrogen dan prolaktin", "Luteinizing Hormone (LH)", "Follicle-Stimulating Hormone (FSH) saja tanpa lonjakan hormon lain"], 2,
-    "LH mengalami lonjakan di tengah siklus dan memicu ovulasi. FSH bekerja lebih awal untuk menumbuhkan folikel."],
+    "LH mengalami lonjakan di tengah siklus dan memicu ovulasi. FSH bekerja lebih awal untuk menumbuhkan folikel.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c8b510b54391.jpg", "Kadar hormon selama satu siklus menstruasi"]],
 
   ["repro", "Perhatikan pasangan organ reproduksi pria dan fungsinya berikut:\n(1) Testis: menghasilkan sel sperma dan hormon testosteron\n(2) Epididimis: tempat pematangan dan penyimpanan sementara sperma\n(3) Vas deferens: saluran yang menyalurkan sperma dari epididimis ke uretra\n(4) Skrotum: tempat perkembangan embrio sebelum dilahirkan\nPasangan yang tepat ditunjukkan oleh nomor...",
     ["1, 2, dan 3", "1, 2, dan 4", "1, 3, dan 4", "2, 3, dan 4"], 0,
-    "Pernyataan (4) salah. Skrotum hanya membungkus testis dan menjaga suhunya. Embrio tidak berkembang di skrotum, melainkan di rahim."],
+    "Pernyataan (4) salah. Skrotum hanya membungkus testis dan menjaga suhunya. Embrio tidak berkembang di skrotum, melainkan di rahim.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2b7f104d9193.jpg", "Ilustrasi testis, epididimis, dan vas deferens"]],
 
   ["repro", "Jika kadar hormon progesteron menurun drastis menjelang akhir siklus menstruasi dan tidak terjadi pembuahan, peristiwa yang akan terjadi pada dinding rahim (endometrium) adalah...",
     ["Endometrium menebal semakin kuat untuk mempersiapkan implantasi", "Endometrium meluruh bersama darah yang keluar sebagai menstruasi", "Ovarium berhenti memproduksi sel telur selamanya", "Terjadi pembuahan sel telur di dalam rahim"], 1,
-    "Progesteron menjaga dinding rahim tetap tebal. Jika progesteron turun, dinding itu luruh dan keluar sebagai menstruasi."],
+    "Progesteron menjaga dinding rahim tetap tebal. Jika progesteron turun, dinding itu luruh dan keluar sebagai menstruasi.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c8b510b54391.jpg", "Kadar hormon selama satu siklus menstruasi"]],
 
   ["saraf", "Seseorang mengalami gangguan pada sistem saraf sehingga koordinasi gerak tangan dan kakinya menjadi tidak teratur, meskipun kesadarannya tetap baik. Bagian sistem saraf yang paling mungkin mengalami gangguan adalah...",
     ["Otak kecil", "Lobus oksipital", "Saraf simpatik", "Reseptor pada kulit"], 0,
-    "Otak kecil (serebelum) mengatur koordinasi dan keseimbangan gerak. Kesadaran yang tetap baik menunjukkan bahwa otak besar tidak bermasalah."],
+    "Otak kecil (serebelum) mengatur koordinasi dan keseimbangan gerak. Kesadaran yang tetap baik menunjukkan bahwa otak besar tidak bermasalah.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c373bf979f2f.png", "Tampak samping (sagital) otak manusia"]],
 
   ["repro", "Urutan perjalanan sel sperma mulai dari tempat diproduksi hingga keluar dari tubuh pria yang paling tepat adalah...",
     ["Testis → vas deferens → epididimis → uretra", "Testis → epididimis → vas deferens → uretra", "Epididimis → testis → vas deferens → uretra", "Vas deferens → testis → epididimis → uretra"], 1,
-    "Sperma dibuat di testis, lalu matang di epididimis, lalu dialirkan lewat vas deferens, dan keluar lewat uretra. Ingat singkatan TEVU."],
+    "Sperma dibuat di testis, lalu matang di epididimis, lalu dialirkan lewat vas deferens, dan keluar lewat uretra. Ingat singkatan TEVU.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2b7f104d9193.jpg", "Ilustrasi testis, epididimis, dan vas deferens"]],
 
   ["repro", "Perhatikan ciri-ciri berikut:\n(1) Menghasilkan sel ovum (sel telur)\n(2) Menghasilkan hormon estrogen dan progesteron\n(3) Tempat pertumbuhan dan perkembangan janin hingga lahir\nFungsi yang dimiliki oleh ovarium ditunjukkan oleh nomor...",
     ["1 dan 2", "1 dan 3", "2 dan 3", "1, 2, dan 3"], 0,
-    "Ovarium menghasilkan ovum dan hormon. Pernyataan (3) adalah fungsi rahim, bukan ovarium."],
+    "Ovarium menghasilkan ovum dan hormon. Pernyataan (3) adalah fungsi rahim, bukan ovarium.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Organ reproduksi wanita (diagram)"]],
 
   ["repro", "Bagian dinding rahim yang menebal secara berkala untuk mempersiapkan penempelan embrio (implantasi) disebut...",
     ["Serviks", "Endometrium", "Oviduk", "Himen"], 1,
-    "Endometrium adalah lapisan dalam dinding rahim. Lapisan ini menebal setiap siklus untuk menerima embrio."],
+    "Endometrium adalah lapisan dalam dinding rahim. Lapisan ini menebal setiap siklus untuk menerima embrio.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Organ reproduksi wanita (diagram)"]],
 
   ["repro", "Peristiwa pelepasan oosit sekunder (sel telur) dari ovarium menuju tuba fallopi disebut...",
     ["Menstruasi", "Ovulasi", "Implantasi", "Ovarium"], 1,
-    "Ovulasi adalah pelepasan sel telur. Menstruasi berbeda karena itu adalah luruhnya dinding rahim."],
+    "Ovulasi adalah pelepasan sel telur. Menstruasi berbeda karena itu adalah luruhnya dinding rahim.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c8b510b54391.jpg", "Kadar hormon selama satu siklus menstruasi"]],
 
   ["repro", "Hormon yang berperan merangsang pertumbuhan dan pematangan folikel di dalam ovarium pada awal siklus menstruasi adalah...",
     ["Follicle-Stimulating Hormone (FSH)", "Oksitosin", "Prolaktin", "Adrenalin"], 0,
-    "FSH berarti hormon perangsang folikel. Ia bekerja di awal siklus, saat folikel mulai tumbuh."],
+    "FSH berarti hormon perangsang folikel. Ia bekerja di awal siklus, saat folikel mulai tumbuh.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c8b510b54391.jpg", "Kadar hormon selama satu siklus menstruasi"]],
 
   ["repro", "Jika pembuahan (fertilisasi) terjadi dan zigot berhasil menempel pada dinding rahim, kondisi hormonal yang umumnya terjadi adalah...",
     ["Kadar progesteron turun drastis agar terjadi menstruasi", "Kadar progesteron tetap tinggi untuk mempertahankan ketebalan dinding rahim", "Ovarium langsung berhenti menghasilkan semua hormon reproduksi", "Terjadi peluruhan endometrium secara menyeluruh"], 1,
-    "Saat hamil, progesteron tetap tinggi agar dinding rahim tidak luruh. Dengan begitu, janin mendapat tempat untuk berkembang."],
+    "Saat hamil, progesteron tetap tinggi agar dinding rahim tidak luruh. Dengan begitu, janin mendapat tempat untuk berkembang.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c8b510b54391.jpg", "Kadar hormon selama satu siklus menstruasi"]],
 
   ["repro", "Perbedaan utama antara oogenesis dan spermatogenesis pada manusia adalah...",
     ["Spermatogenesis menghasilkan empat sel sperma fungsional, sedangkan oogenesis umumnya menghasilkan satu ovum fungsional dan badan polar", "Oogenesis berlangsung seumur hidup sejak lahir, sedangkan spermatogenesis hanya terjadi sebelum lahir", "Spermatogenesis menghasilkan sel diploid, sedangkan oogenesis menghasilkan sel haploid", "Oogenesis terjadi di dalam testis, sedangkan spermatogenesis terjadi di dalam ovarium"], 0,
@@ -857,11 +884,11 @@ const questions = [
 
   ["repro", "Bagian saluran reproduksi wanita yang menghubungkan rongga rahim (uterus) dengan saluran vagina adalah...",
     ["Tuba fallopi", "Serviks (leher rahim)", "Fimbriae", "Endometrium"], 1,
-    "Serviks adalah leher rahim. Ia menjadi penghubung antara rahim dan vagina."],
+    "Serviks adalah leher rahim. Ia menjadi penghubung antara rahim dan vagina.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Organ reproduksi wanita (diagram)"]],
 
   ["repro", "Struktur berbentuk seperti jari-jari di ujung tuba fallopi yang membantu menangkap sel telur saat ovulasi disebut...",
     ["Serviks", "Fimbriae", "Plasenta", "Amnion"], 1,
-    "Fimbriae seperti jari-jari di ujung tuba. Mereka menyapu sel telur dari ovarium masuk ke dalam tuba."],
+    "Fimbriae seperti jari-jari di ujung tuba. Mereka menyapu sel telur dari ovarium masuk ke dalam tuba.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Organ reproduksi wanita (diagram)"]],
 
   ["repro", "Seorang siswa mengamati bahwa pada masa pubertas, remaja laki-laki mengalami perubahan suara menjadi lebih berat dan tumbuhnya jakun. Perubahan tersebut dipicu oleh hormon...",
     ["Estrogen", "Progesteron", "Testosteron", "Oksitosin"], 2,
@@ -869,15 +896,15 @@ const questions = [
 
   ["repro", "Selama kehamilan, struktur yang berfungsi menyalurkan zat makanan dan oksigen dari darah ibu ke darah janin serta membuang zat sisa metabolisme janin adalah...",
     ["Plasenta", "Epididimis", "Skrotum", "Vas deferens"], 0,
-    "Plasenta adalah jembatan pertukaran zat antara ibu dan janin. Ia tidak mencampur darah keduanya, tetapi tetap saling memberi zat."],
+    "Plasenta adalah jembatan pertukaran zat antara ibu dan janin. Ia tidak mencampur darah keduanya, tetapi tetap saling memberi zat.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ccd6c441951.jpg", "Janin berkembang di dalam uterus (rahim)"]],
 
   ["repro", "Kantung berisi cairan yang berfungsi melindungi janin dari guncangan mekanis selama berada di dalam rahim adalah...",
     ["Ketuban (amnion)", "Uretra", "Vesikula seminalis", "Kelenjar prostat"], 0,
-    "Ketuban adalah kantung cairan yang berfungsi sebagai bantalan. Ia melindungi janin dari benturan."],
+    "Ketuban adalah kantung cairan yang berfungsi sebagai bantalan. Ia melindungi janin dari benturan.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ccd6c441951.jpg", "Janin di dalam uterus, dikelilingi selaput pelindung"]],
 
   ["repro", "Urutan perkembangan setelah fertilisasi hingga menempel pada dinding rahim yang paling tepat adalah...",
     ["Zigot → embrio/blastokista → implantasi", "Blastokista → zigot → ovulasi", "Zigot → menstruasi → implantasi", "Embrio → ovulasi → fertilisasi"], 0,
-    "Setelah fertilisasi terbentuk zigot. Zigot berkembang menjadi blastokista atau embrio, lalu menempel di dinding rahim (implantasi)."],
+    "Setelah fertilisasi terbentuk zigot. Zigot berkembang menjadi blastokista atau embrio, lalu menempel di dinding rahim (implantasi).", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Organ reproduksi wanita (diagram)"]],
 
   ["repro", "Penyakit menular seksual (PMS) yang disebabkan oleh bakteri Neisseria gonorrhoeae dan menimbulkan rasa nyeri saat buang air kecil serta keluarnya nanah dari saluran kemih/kelamin adalah...",
     ["Gonore (kencing nanah)", "Candidiasis", "Tinea pedis", "Asma bronkiale"], 0,
@@ -897,12 +924,11 @@ const questions = [
 
   ["repro", "Jika seorang wanita mengalami penyumbatan pada kedua tuba fallopi, dampak langsung yang paling mungkin terjadi adalah...",
     ["Sel sperma tidak dapat mencapai sel telur untuk melakukan fertilisasi secara alami di tuba fallopi", "Ovarium tidak lagi dapat menghasilkan hormon estrogen sama sekali", "Dinding rahim tidak dapat meluruh saat menstruasi karena tidak ada serviks", "Sel sperma tidak dapat masuk ke dalam vagina"], 0,
-    "Fertilisasi terjadi di tuba fallopi. Jika tuba tersumbat, sperma tidak dapat bertemu sel telur secara alami."],
-
+    "Fertilisasi terjadi di tuba fallopi. Jika tuba tersumbat, sperma tidak dapat bertemu sel telur secara alami.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Organ reproduksi wanita (diagram)"]],
 
   ["saraf", "Jika neuron sensorik pada kaki seseorang mengalami kerusakan, apa yang paling mungkin terjadi?",
     ["Otot kaki tidak dapat berkontraksi meskipun otak mengirim perintah", "Rangsangan dari kulit kaki tidak dapat diteruskan menuju sistem saraf pusat", "Detak jantung langsung berhenti berdetak", "Otak tidak dapat lagi mengatur keseimbangan tubuh"], 1,
-    "Neuron sensorik membawa rangsangan dari kulit ke sistem saraf pusat. Jika rusak, rangsangan dari kaki tidak sampai ke otak."],
+    "Neuron sensorik membawa rangsangan dari kulit ke sistem saraf pusat. Jika rusak, rangsangan dari kaki tidak sampai ke otak.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Struktur neuron (diagram berlabel)"]],
 
   ["saraf", "Reseptor pada kulit yang peka terhadap rangsangan sentuhan, tekanan, nyeri, dan perubahan suhu berfungsi sebagai...",
     ["Efektor yang menghasilkan gerakan", "Penerima rangsangan (stimulus) yang mengubahnya menjadi impuls saraf", "Penghubung antar-akson di dalam otak", "Pelindung tulang belakang"], 1,
@@ -910,36 +936,35 @@ const questions = [
 
   ["saraf", "Saat seseorang tiba-tiba dikejar anjing, tubuhnya bereaksi dengan mempercepat detak jantung dan melebarkan saluran napas. Respons tersebut terutama dipicu oleh aktivitas sistem saraf...",
     ["Parasimpatik", "Simpatik", "Sadar", "Refleks"], 1,
-    "Simpatik aktif saat kita takut atau terburu-buru, misalnya fight or flight. Detak jantung naik dan saluran napas melebar."],
-
+    "Simpatik aktif saat kita takut atau terburu-buru, misalnya fight or flight. Detak jantung naik dan saluran napas melebar.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg", "Fase-fase siklus jantung beserta kurva tekanan darah"]],
 
   ["saraf", "Unit struktural dan fungsional terkecil dari sistem saraf disebut...",
     ["Nefron", "Neuron", "Alveolus", "Akson", "Sinapsis"], 1,
-    "Neuron adalah sel saraf. Nefron adalah bagian ginjal, dan alveolus ada di paru-paru."],
+    "Neuron adalah sel saraf. Nefron adalah bagian ginjal, dan alveolus ada di paru-paru.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Struktur neuron (diagram berlabel)"]],
 
   ["saraf", "Bagian sel saraf yang berfungsi menerima rangsangan dari luar atau dari neuron lain adalah...",
     ["Akson", "Badan sel", "Dendrit", "Selubung mielin", "Nodus Ranvier"], 2,
-    "Dendrit adalah bagian yang menerima rangsangan. Ingat: dendrit = datang."],
+    "Dendrit adalah bagian yang menerima rangsangan. Ingat: dendrit = datang.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Struktur neuron (diagram berlabel)"]],
 
   ["saraf", "Bagian sel saraf yang berfungsi meneruskan impuls menjauhi badan sel menuju neuron lain atau efektor adalah...",
     ["Dendrit", "Akson (Neurit)", "Inti sel", "Sel Schwann", "Badan Nissl"], 1,
-    "Akson membawa impuls keluar dari badan sel. Ingat: akson = keluar."],
+    "Akson membawa impuls keluar dari badan sel. Ingat: akson = keluar.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Struktur neuron (diagram berlabel)"]],
 
   ["saraf", "Selubung lemak yang membungkus akson dan berfungsi melindungi serta mempercepat jalannya impuls saraf adalah...",
     ["Selubung mielin", "Nodus Ranvier", "Neurotransmitter", "Sinapsis", "Akson"], 0,
-    "Selubung mielin adalah lapisan lemak. Ia melindungi akson dan membuat impuls berjalan lebih cepat."],
+    "Selubung mielin adalah lapisan lemak. Ia melindungi akson dan membuat impuls berjalan lebih cepat.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Struktur neuron (diagram berlabel)"]],
 
   ["saraf", "Bagian akson yang tidak terbungkus selubung mielin dan berfungsi mempercepat transmisi impuls dengan cara melompat disebut...",
     ["Celah sinapsis", "Nodus Ranvier", "Sel Schwann", "Dendrit", "Badan sel"], 1,
-    "Nodus Ranvier adalah celah kosong di antara selubung mielin. Impuls melompat dari satu celah ke celah berikutnya."],
+    "Nodus Ranvier adalah celah kosong di antara selubung mielin. Impuls melompat dari satu celah ke celah berikutnya.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Struktur neuron (diagram berlabel)"]],
 
   ["saraf", "Jenis neuron yang berfungsi menghantarkan impuls dari reseptor (alat indra) menuju sistem saraf pusat adalah...",
     ["Neuron motorik", "Neuron sensorik", "Neuron konektor", "Interneuron", "Neuron multipolar"], 1,
-    "Neuron sensorik membawa impuls masuk dari reseptor ke SSP. Ingat: sensorik = masuk."],
+    "Neuron sensorik membawa impuls masuk dari reseptor ke SSP. Ingat: sensorik = masuk.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/752f3db97818.jpg", "Skema lengkung jalur impuls pada gerak cepat"]],
 
   ["saraf", "Jenis neuron yang berfungsi menghantarkan perintah dari sistem saraf pusat menuju otot atau kelenjar (efektor) adalah...",
     ["Neuron sensorik", "Neuron aferen", "Neuron motorik", "Neuron asosiasi", "Neuron unipolar"], 2,
-    "Neuron motorik membawa perintah keluar dari SSP ke efektor. Ingat: motorik = gerak."],
+    "Neuron motorik membawa perintah keluar dari SSP ke efektor. Ingat: motorik = gerak.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/752f3db97818.jpg", "Skema lengkung jalur impuls pada gerak cepat"]],
 
   ["saraf", "Sistem saraf pusat manusia terdiri atas...",
     ["Otak dan sumsum tulang belakang", "Otak dan saraf kranial", "Sumsum tulang belakang dan saraf spinal", "Saraf simpatik dan parasimpatik", "Reseptor dan efektor"], 0,
@@ -947,59 +972,59 @@ const questions = [
 
   ["saraf", "Bagian otak yang berukuran paling besar dan berfungsi sebagai pusat kecerdasan, ingatan, kesadaran, serta pengendali gerakan sadar adalah...",
     ["Serebelum (otak kecil)", "Serebrum (otak besar)", "Medula oblongata", "Pons Varolii", "Hipotalamus"], 1,
-    "Serebrum adalah otak besar, bagian terbesar otak. Ia mengatur kecerdasan, ingatan, dan gerak sadar."],
+    "Serebrum adalah otak besar, bagian terbesar otak. Ia mengatur kecerdasan, ingatan, dan gerak sadar.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3000839cc742.png", "Otak besar dilihat dari atas dengan empat lobusnya"]],
 
   ["saraf", "Bagian otak yang berfungsi mengatur keseimbangan tubuh dan koordinasi gerakan otot adalah...",
     ["Serebrum", "Serebelum", "Lobus oksipital", "Medula spinalis", "Lobus frontal"], 1,
-    "Serebelum (otak kecil) mengatur keseimbangan dan koordinasi gerak, seperti saat berjalan atau menulis."],
+    "Serebelum (otak kecil) mengatur keseimbangan dan koordinasi gerak, seperti saat berjalan atau menulis.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c373bf979f2f.png", "Tampak samping (sagital) otak manusia"]],
 
   ["saraf", "Bagian batang otak yang mengatur denyut jantung, pernapasan, dan tekanan darah adalah...",
     ["Serebelum", "Hipotalamus", "Medula oblongata (sumsum lanjutan)", "Lobus oksipital", "Korpus luteum"], 2,
-    "Medula oblongata berada di batang otak dan bekerja otomatis. Ia mengatur napas, jantung, dan tekanan darah."],
+    "Medula oblongata berada di batang otak dan bekerja otomatis. Ia mengatur napas, jantung, dan tekanan darah.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c373bf979f2f.png", "Tampak samping (sagital) otak manusia"]],
 
   ["saraf", "Lobus pada otak besar yang berfungsi sebagai pusat penglihatan adalah...",
     ["Lobus frontal", "Lobus parietal", "Lobus temporal", "Lobus oksipital", "Lobus insular"], 3,
-    "Oksipital terletak di belakang kepala, dekat mata. Ingat: mata di belakang, jadi oksipital untuk penglihatan."],
+    "Oksipital terletak di belakang kepala, dekat mata. Ingat: mata di belakang, jadi oksipital untuk penglihatan.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3000839cc742.png", "Otak besar dilihat dari atas dengan empat lobusnya"]],
 
   ["saraf", "Lobus pada otak besar yang berfungsi sebagai pusat pendengaran dan penciuman adalah...",
     ["Lobus frontal", "Lobus parietal", "Lobus temporal", "Lobus oksipital", "Serebelum"], 2,
-    "Temporal terletak di samping kepala, dekat telinga. Itu sebabnya ia mengatur pendengaran dan penciuman."],
+    "Temporal terletak di samping kepala, dekat telinga. Itu sebabnya ia mengatur pendengaran dan penciuman.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3000839cc742.png", "Otak besar dilihat dari atas dengan empat lobusnya"]],
 
   ["saraf", "Lobus pada otak besar yang berperan dalam berpikir, perencanaan, pemecahan masalah, dan kontrol gerakan motorik adalah...",
     ["Lobus frontal", "Lobus parietal", "Lobus temporal", "Lobus oksipital", "Medula oblongata"], 0,
-    "Frontal terletak di depan kepala. Ia berperan dalam berpikir, merencanakan, dan memecahkan masalah."],
+    "Frontal terletak di depan kepala. Ia berperan dalam berpikir, merencanakan, dan memecahkan masalah.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3000839cc742.png", "Otak besar dilihat dari atas dengan empat lobusnya"]],
 
   ["saraf", "Lobus pada otak besar yang memproses sensasi sentuhan, tekanan, suhu, dan rasa sakit adalah...",
     ["Lobus frontal", "Lobus parietal", "Lobus temporal", "Lobus oksipital", "Hipotalamus"], 1,
-    "Parietal berada di bagian atas kepala. Ia memproses rasa sentuhan, tekanan, suhu, dan nyeri."],
+    "Parietal berada di bagian atas kepala. Ia memproses rasa sentuhan, tekanan, suhu, dan nyeri.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3000839cc742.png", "Otak besar dilihat dari atas dengan empat lobusnya"]],
 
   ["saraf", "Pertemuan atau celah sempit antara ujung akson suatu neuron dengan dendrit neuron berikutnya disebut...",
     ["Nodus Ranvier", "Sinapsis", "Akson", "Efektor", "Ganglion"], 1,
-    "Sinapsis adalah celah kecil antara dua neuron. Impuls berpindah melewati celah ini."],
+    "Sinapsis adalah celah kecil antara dua neuron. Impuls berpindah melewati celah ini.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Struktur neuron (diagram berlabel)"]],
 
   ["saraf", "Zat kimia yang dilepaskan di celah sinapsis untuk menghantarkan impuls dari satu neuron ke neuron lain disebut...",
     ["Hormon", "Enzim", "Neurotransmitter", "Lisozim", "Hemoglobin"], 2,
-    "Neurotransmitter adalah zat kimia pembawa pesan di celah sinapsis."],
+    "Neurotransmitter adalah zat kimia pembawa pesan di celah sinapsis.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Struktur neuron (diagram berlabel)"]],
 
   ["saraf", "Contoh neurotransmitter yang paling umum berperan dalam kontraksi otot rangka adalah...",
     ["Adrenalin", "Asetilkolin", "Serotonin", "Dopamin", "Endorfin"], 1,
-    "Asetilkolin memicu otot berkontraksi. Ia dilepaskan di sambungan antara saraf dan otot."],
+    "Asetilkolin memicu otot berkontraksi. Ia dilepaskan di sambungan antara saraf dan otot.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Struktur neuron (diagram berlabel)"]],
 
   ["saraf", "Gerakan yang terjadi secara cepat dan tidak disadari untuk melindungi tubuh dari bahaya disebut...",
     ["Gerak sadar", "Gerak refleks", "Gerak peristaltik", "Gerak otonom", "Gerak sinergis"], 1,
-    "Gerak refleks cepat dan tidak disadari. Contohnya menarik tangan saat menyentuh benda panas."],
+    "Gerak refleks cepat dan tidak disadari. Contohnya menarik tangan saat menyentuh benda panas.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/752f3db97818.jpg", "Skema lengkung jalur impuls pada gerak cepat"]],
 
   ["saraf", "Pusat kendali gerak refleks tubuh (seperti menarik tangan saat menyentuh benda panas) terletak di...",
     ["Otak besar", "Otak kecil", "Sumsum tulang belakang (medula spinalis)", "Hipotalamus", "Lobus temporal"], 2,
-    "Pusat refleks ada di sumsum tulang belakang, sehingga respons terjadi lebih cepat tanpa menunggu perintah dari otak."],
+    "Pusat refleks ada di sumsum tulang belakang, sehingga respons terjadi lebih cepat tanpa menunggu perintah dari otak.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/752f3db97818.jpg", "Skema lengkung jalur impuls pada gerak cepat"]],
 
   ["saraf", "Urutan jalannya impuls pada gerak biasa (sadar) yang benar adalah...",
     ["Reseptor → Neuron motorik → Otak → Neuron sensorik → Efektor", "Reseptor → Neuron sensorik → Otak → Neuron motorik → Efektor", "Reseptor → Neuron sensorik → Sumsum tulang belakang → Neuron motorik → Efektor", "Efektor → Neuron sensorik → Otak → Neuron motorik → Reseptor", "Otak → Neuron sensorik → Reseptor → Neuron motorik → Efektor"], 1,
-    "Gerak sadar melewati otak. Urutannya: reseptor, neuron sensorik, otak, neuron motorik, lalu efektor."],
+    "Gerak sadar melewati otak. Urutannya: reseptor, neuron sensorik, otak, neuron motorik, lalu efektor.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/752f3db97818.jpg", "Skema lengkung jalur impuls pada gerak cepat"]],
 
   ["saraf", "Urutan jalannya impuls pada gerak refleks yang benar adalah...",
     ["Reseptor → Neuron sensorik → Otak → Neuron motorik → Efektor", "Reseptor → Neuron motorik → Sumsum tulang belakang → Neuron sensorik → Efektor", "Reseptor → Neuron sensorik → Sumsum tulang belakang → Neuron motorik → Efektor", "Reseptor → Neuron konektor → Otak → Neuron motorik → Efektor", "Efektor → Neuron motorik → Sumsum tulang belakang → Neuron sensorik → Reseptor"], 2,
-    "Gerak refleks tidak melewati otak. Impuls diteruskan di sumsum tulang belakang, lalu langsung ke neuron motorik."],
+    "Gerak refleks tidak melewati otak. Impuls diteruskan di sumsum tulang belakang, lalu langsung ke neuron motorik.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/752f3db97818.jpg", "Skema lengkung jalur impuls pada gerak cepat"]],
 
   ["saraf", "Sistem saraf otonom dibagi menjadi dua bagian yang bekerja secara berlawanan (antagonis), yaitu...",
     ["Kranial dan spinal", "Sensorik dan motorik", "Simpatik dan parasimpatik", "Aferen dan eferen", "Serebrum dan serebelum"], 2,
@@ -1007,27 +1032,27 @@ const questions = [
 
   ["saraf", "Aktivitas berikut yang dipicu oleh kerja saraf simpatik adalah...",
     ["Memperlambat denyut jantung", "Mengecilkan pupil mata", "Mempercepat denyut jantung dan melebarkan bronkus", "Meningkatkan sekresi air liur", "Meningkatkan gerakan peristaltik usus"], 2,
-    "Simpatik adalah mode siaga. Jantung berdetak lebih cepat dan bronkus melebar agar lebih banyak oksigen masuk."],
+    "Simpatik adalah mode siaga. Jantung berdetak lebih cepat dan bronkus melebar agar lebih banyak oksigen masuk.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg", "Fase-fase siklus jantung beserta kurva tekanan darah"]],
 
   ["saraf", "Aktivitas berikut yang dipicu oleh kerja saraf parasimpatik adalah...",
     ["Meningkatkan tekanan darah", "Menghambat proses pencernaan", "Memperlebar pupil mata", "Memperlambat denyut jantung dan merangsang pencernaan", "Memicu pelepasan glukosa dari hati"], 3,
-    "Parasimpatik adalah mode santai. Jantung melambat dan pencernaan berjalan lebih baik."],
+    "Parasimpatik adalah mode santai. Jantung melambat dan pencernaan berjalan lebih baik.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg", "Fase-fase siklus jantung beserta kurva tekanan darah"]],
 
   ["saraf", "Kondisi membran plasma neuron saat dalam keadaan istirahat (tidak menghantarkan impuls), di mana bagian luar bermuatan positif dan bagian dalam bermuatan negatif disebut...",
     ["Depolarisasi", "Repolarisasi", "Polarisasi", "Hiperpolarisasi", "Potensial aksi"], 2,
-    "Saat istirahat, membran berada dalam keadaan terpolarisasi. Di luar positif dan di dalam negatif."],
+    "Saat istirahat, membran berada dalam keadaan terpolarisasi. Di luar positif dan di dalam negatif.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/46773210c10b.jpg", "Perubahan potensial membran (mV) selama satu impuls saraf"]],
 
   ["saraf", "Peristiwa masuknya ion Na+ secara cepat ke dalam akson sehingga muatan di dalam membran menjadi lebih positif dibandingkan di luar membran disebut...",
     ["Polarisasi", "Depolarisasi", "Repolarisasi", "Hiperpolarisasi", "Sinapsis"], 1,
-    "Depolarisasi terjadi saat ion Na+ masuk dan membalik muatan membran. Peristiwa ini memulai impuls."],
+    "Depolarisasi terjadi saat ion Na+ masuk dan membalik muatan membran. Peristiwa ini memulai impuls.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/46773210c10b.jpg", "Perubahan potensial membran (mV) selama satu impuls saraf"]],
 
   ["saraf", "Apabila seseorang mengalami benturan keras di bagian belakang kepala (lobus oksipital), gangguan fungsi yang paling mungkin terjadi adalah...",
     ["Kehilangan kemampuan berbicara", "Gangguan penglihatan atau kebutaan kortikal", "Hilangnya keseimbangan saat berjalan", "Ketulian permanen", "Kelumpuhan pada kaki kanan"], 1,
-    "Lobus oksipital adalah pusat penglihatan. Benturan di belakang kepala dapat mengganggu penglihatan."],
+    "Lobus oksipital adalah pusat penglihatan. Benturan di belakang kepala dapat mengganggu penglihatan.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3000839cc742.png", "Otak besar dilihat dari atas dengan empat lobusnya"]],
 
   ["saraf", "Gangguan sistem saraf yang terjadi akibat tersumbatnya atau pecahnya pembuluh darah di otak sehingga suplai oksigen ke jaringan otak terhenti disebut...",
     ["Epilepsi", "Stroke", "Migrain", "Amnesia", "Vertigo"], 1,
-    "Stroke terjadi saat aliran darah ke otak terganggu. Jaringan otak kekurangan oksigen dan bisa rusak."],
+    "Stroke terjadi saat aliran darah ke otak terganggu. Jaringan otak kekurangan oksigen dan bisa rusak.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3000839cc742.png", "Otak besar dilihat dari atas dengan empat lobusnya"]],
 
   ["saraf", "Neurotransmitter yang berperan dalam mengatur suasana hati (mood), nafsu makan, dan tidur, yang kadarnya sering menurun pada penderita depresi adalah...",
     ["Asetilkolin", "Serotonin", "Glutamat", "Histamin", "Noradrenalin"], 1,
@@ -1043,98 +1068,99 @@ const questions = [
 
   ["saraf", "Fase detak jantung ketika otot jantung berkontraksi dan memompa darah keluar dari jantung disebut...",
     ["Diastol", "Sistol", "Implantasi", "Ovulasi"], 1,
-    "Sistol adalah fase kontraksi jantung saat darah dipompa keluar. Diastol adalah fase relaksasi saat jantung terisi kembali darah."],
+    "Sistol adalah fase kontraksi jantung saat darah dipompa keluar. Diastol adalah fase relaksasi saat jantung terisi kembali darah.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg", "Fase-fase siklus jantung beserta kurva tekanan darah"]],
 
   ["saraf", "Tekanan darah seseorang tercatat 120/80 mmHg. Angka 80 (angka kedua) menunjukkan tekanan darah pada saat jantung berelaksasi dan terisi darah, yang disebut tekanan...",
     ["Sistolik", "Diastolik", "Ranvier", "Asetilkolin"], 1,
-    "Angka pertama (120) adalah tekanan sistolik saat jantung memompa. Angka kedua (80) adalah tekanan diastolik saat jantung berelaksasi."],
+    "Angka pertama (120) adalah tekanan sistolik saat jantung memompa. Angka kedua (80) adalah tekanan diastolik saat jantung berelaksasi.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg", "Fase-fase siklus jantung beserta kurva tekanan darah"]],
 
   ["tumbuhan", "Jahe, kunyit, dan lengkuas berkembang biak secara vegetatif alami menggunakan bagian batang yang tumbuh menjalar di bawah tanah dan berbuku-buku yang disebut...",
     ["Umbi lapis", "Rimpang (rhizoma)", "Geragih (stolon)", "Umbi akar"], 1,
-    "Rimpang adalah batang yang tumbuh mendatar di bawah tanah dan berbuku-buku. Jahe dan kunyit termasuk contohnya."],
+    "Rimpang adalah batang yang tumbuh mendatar di bawah tanah dan berbuku-buku. Jahe dan kunyit termasuk contohnya.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0ccc02cf96f4.jpg", "Tanaman jahe: batang tumbuh mendatar di bawah tanah"]],
 
   ["tumbuhan", "Pada tumbuhan berbiji tertutup (Angiospermae), terjadi pembuahan ganda. Hasil dari peleburan satu inti sperma dengan sel telur adalah...",
     ["Bakal biji", "Endosperma", "Serbuk sari haploid", "Kulit buah yang keras", "Zigot"], 4,
-    "Satu inti sperma melebur dengan sel telur dan membentuk zigot. Sel telur terletak di kandung lembaga (kandung embrio) di dalam bakal biji."],
+    "Satu inti sperma melebur dengan sel telur dan membentuk zigot. Sel telur terletak di kandung lembaga (kandung embrio) di dalam bakal biji.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ac84b3031a.png", "Pembuahan ganda pada tumbuhan berbiji tertutup (diagram)"]],
 
   ["tumbuhan", "Pada pembuahan ganda Angiospermae, inti sperma lainnya melebur dengan inti kandung lembaga sekunder (polar nucleus) untuk membentuk...",
     ["Bakal biji", "Endosperma", "Tangkai putik", "Kelopak bunga"], 1,
-    "Peleburan kedua menghasilkan endosperma, yaitu cadangan makanan untuk biji yang sedang tumbuh."],
+    "Peleburan kedua menghasilkan endosperma, yaitu cadangan makanan untuk biji yang sedang tumbuh.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ac84b3031a.png", "Pembuahan ganda pada tumbuhan berbiji tertutup (diagram)"]],
 
   ["tumbuhan", "Perbedaan mendasar antara pembuahan pada Angiospermae dan Gymnospermae adalah...",
     ["Angiospermae mengalami pembuahan ganda dan bakal bijinya terlindungi bakal buah, sedangkan Gymnospermae mengalami pembuahan tunggal dan bakal bijinya tidak terlindungi daun buah", "Gymnospermae mengalami pembuahan ganda, sedangkan Angiospermae tidak mengalami pembuahan", "Angiospermae tidak memiliki bakal biji", "Gymnospermae selalu berkembang biak dengan umbi lapis"], 0,
-    "Angiospermae punya bakal buah yang melindungi bakal biji dan mengalami pembuahan ganda. Gymnospermae tidak punya bakal buah dan pembuahannya tunggal."]
+    "Angiospermae punya bakal buah yang melindungi bakal biji dan mengalami pembuahan ganda. Gymnospermae tidak punya bakal buah dan pembuahannya tunggal.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ac84b3031a.png", "Pembuahan ganda pada tumbuhan berbiji tertutup (diagram)"]]
 ];
 
 const tfQuestions = [
+
   ["saraf", "Dendrit berfungsi menerima rangsangan dan mengantarkannya menuju badan sel.", true,
-    "Dendrit adalah penerima rangsangan. Ingat: dendrit = datang ke badan sel."],
+    "Dendrit adalah penerima rangsangan. Ingat: dendrit = datang ke badan sel.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Struktur neuron (diagram berlabel)"]],
 
   ["saraf", "Akson menghantarkan impuls menjauhi badan sel menuju neuron lain atau efektor.", true,
-    "Akson membawa impuls keluar dari badan sel. Ingat: akson = keluar."],
+    "Akson membawa impuls keluar dari badan sel. Ingat: akson = keluar.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Struktur neuron (diagram berlabel)"]],
 
   ["saraf", "Pusat kendali gerak refleks berada di otak besar (serebrum).", false,
-    "Pusat gerak refleks ada di sumsum tulang belakang, bukan di otak besar. Inilah sebabnya refleks terjadi cepat tanpa dipikir dulu."],
+    "Pusat gerak refleks ada di sumsum tulang belakang, bukan di otak besar. Inilah sebabnya refleks terjadi cepat tanpa dipikir dulu.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/752f3db97818.jpg", "Skema lengkung jalur impuls pada gerak cepat"]],
 
   ["saraf", "Otak kecil (serebelum) mengatur keseimbangan tubuh dan koordinasi gerakan otot.", true,
-    "Serebelum memang pusat keseimbangan dan koordinasi gerak, misalnya saat berjalan atau menulis."],
+    "Serebelum memang pusat keseimbangan dan koordinasi gerak, misalnya saat berjalan atau menulis.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c373bf979f2f.png", "Tampak samping (sagital) otak manusia"]],
 
   ["saraf", "Saat seseorang panik atau berlari, saraf simpatik mempercepat detak jantung dan melebarkan saluran napas.", true,
-    "Itulah mode siaga (fight or flight) dari saraf simpatik: jantung berdebar dan napas jadi cepat."],
+    "Itulah mode siaga (fight or flight) dari saraf simpatik: jantung berdebar dan napas jadi cepat.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg", "Fase-fase siklus jantung beserta kurva tekanan darah"]],
 
   ["saraf", "Sistol adalah fase ketika otot jantung berelaksasi dan darah masuk mengisi jantung.", false,
-    "Sebaliknya: sistol adalah fase KONTRAKSI yang menyemburkan darah keluar. Fase relaksasi yang diisi darah disebut diastol."],
+    "Sebaliknya: sistol adalah fase KONTRAKSI yang menyemburkan darah keluar. Fase relaksasi yang diisi darah disebut diastol.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg", "Fase-fase siklus jantung beserta kurva tekanan darah"]],
 
   ["saraf", "Pada catatan tekanan darah 120/80 mmHg, angka 120 menunjukkan tekanan diastolik.", false,
-    "Angka pertama (120) adalah tekanan sistolik, saat jantung memompa darah. Angka kedua (80) adalah tekanan diastolik, saat jantung berelaksasi."],
+    "Angka pertama (120) adalah tekanan sistolik, saat jantung memompa darah. Angka kedua (80) adalah tekanan diastolik, saat jantung berelaksasi.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e677951d1735.jpg", "Fase-fase siklus jantung beserta kurva tekanan darah"]],
 
   ["saraf", "Impuls melewati celah sinapsis antar neuron dengan bantuan zat kimia yang disebut neurotransmitter.", true,
-    "Neurotransmitter (misalnya asetilkolin) meneruskan pesan dari satu neuron ke neuron berikutnya di celah sinapsis."],
+    "Neurotransmitter (misalnya asetilkolin) meneruskan pesan dari satu neuron ke neuron berikutnya di celah sinapsis.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ef97f052b00.jpg", "Struktur neuron (diagram berlabel)"]],
 
   ["repro", "Fertilisasi (pertemuan sperma dan sel telur) secara normal terjadi di dalam uterus (rahim).", false,
-    "Fertilisasi terjadi di tuba fallopi (oviduk). Baru setelah itu zigot bergerak menuju rahim untuk menempel (implantasi)."],
+    "Fertilisasi terjadi di tuba fallopi (oviduk). Baru setelah itu zigot bergerak menuju rahim untuk menempel (implantasi).", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Organ reproduksi wanita (diagram)"]],
 
   ["repro", "Ovarium menghasilkan ovum serta hormon estrogen dan progesteron.", true,
-    "Dua fungsi utama ovarium: memproduksi sel telur dan hormon reproduksi wanita."],
+    "Dua fungsi utama ovarium: memproduksi sel telur dan hormon reproduksi wanita.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b77dfdc7e16e.jpg", "Organ reproduksi wanita (diagram)"]],
 
   ["repro", "Skrotum menjaga testis tetap sedikit lebih dingin dari suhu tubuh agar sperma sehat.", true,
-    "Sperma perlu suhu yang sedikit lebih rendah dari suhu tubuh. Kantong skrotum yang menjaganya."],
+    "Sperma perlu suhu yang sedikit lebih rendah dari suhu tubuh. Kantong skrotum yang menjaganya.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2b7f104d9193.jpg", "Ilustrasi testis, epididimis, dan vas deferens"]],
 
   ["repro", "Hormon progesteron berperan menjaga dinding rahim (endometrium) tetap tebal.", true,
-    "Progesteron adalah penjaga endometrium. Kalau kadarnya turun, endometrium luruh sebagai menstruasi."],
+    "Progesteron adalah penjaga endometrium. Kalau kadarnya turun, endometrium luruh sebagai menstruasi.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c8b510b54391.jpg", "Kadar hormon selama satu siklus menstruasi"]],
 
   ["repro", "Menstruasi terjadi karena lonjakan hormon LH.", false,
-    "Lonjakan LH memicu ovulasi, bukan menstruasi. Menstruasi terjadi karena progesteron turun sehingga endometrium luruh."],
+    "Lonjakan LH memicu ovulasi, bukan menstruasi. Menstruasi terjadi karena progesteron turun sehingga endometrium luruh.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c8b510b54391.jpg", "Kadar hormon selama satu siklus menstruasi"]],
 
   ["repro", "Selama kehamilan, darah ibu dan darah janin bercampur langsung di plasenta.", false,
-    "Plasenta hanya menyalurkan zat (makanan, oksigen, sisa metabolisme). Darah ibu dan darah janin tetap terpisah."],
+    "Plasenta hanya menyalurkan zat (makanan, oksigen, sisa metabolisme). Darah ibu dan darah janin tetap terpisah.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ccd6c441951.jpg", "Janin berkembang di dalam uterus (rahim)"]],
 
   ["repro", "HIV menyerang limfosit T CD4 sehingga daya tahan tubuh melemah.", true,
     "Itulah sebabnya penderita HIV sangat rentan terhadap infeksi penyakit lain."],
 
   ["repro", "Sperma yang sudah matang disimpan sementara di vas deferens.", false,
-    "Pematangan dan penyimpanan sperma terjadi di epididimis. Vas deferens hanya menyalurkan sperma menuju uretra."],
+    "Pematangan dan penyimpanan sperma terjadi di epididimis. Vas deferens hanya menyalurkan sperma menuju uretra.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2b7f104d9193.jpg", "Ilustrasi testis, epididimis, dan vas deferens"]],
 
   ["tumbuhan", "Rimpang adalah batang yang tumbuh mendatar di bawah tanah dan berbuku-buku, seperti pada jahe dan kunyit.", true,
-    "Ciri khas rimpang: berada di bawah tanah, tumbuh mendatar, berbuku-buku, dan tunas baru muncul dari bukunya."],
+    "Ciri khas rimpang: berada di bawah tanah, tumbuh mendatar, berbuku-buku, dan tunas baru muncul dari bukunya.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0ccc02cf96f4.jpg", "Tanaman jahe: batang tumbuh mendatar di bawah tanah"]],
 
   ["tumbuhan", "Bawang merah berkembang biak secara vegetatif alami dengan umbi lapis.", true,
-    "Lapisan bawang adalah daun yang menyimpan cadangan makanan, dan tunas baru tumbuh dari sisinya."],
+    "Lapisan bawang adalah daun yang menyimpan cadangan makanan, dan tunas baru tumbuh dari sisinya.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b6f2c5acd839.jpg", "Umbi lapis bawang: lapisan daun bersisik"]],
 
   ["tumbuhan", "Geragih (stolon) adalah batang yang menjalar di permukaan tanah dan dapat menghasilkan tanaman baru, contohnya pada stroberi.", true,
-    "Di buku geragih tumbuh tanaman baru, seperti yang terlihat pada tanaman stroberi."],
+    "Di buku geragih tumbuh tanaman baru, seperti yang terlihat pada tanaman stroberi.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ba1eefb3461c.jpg", "Tanaman stroberi dengan batang menjalar di permukaan tanah"]],
 
   ["tumbuhan", "Pada pembuahan ganda, peleburan inti sperma pertama dengan sel telur menghasilkan endosperma.", false,
-    "Peleburan pertama menghasilkan ZIGOT. Endosperma dihasilkan dari peleburan kedua, yaitu inti sperma kedua dengan kandung lembaga sekunder."],
+    "Peleburan pertama menghasilkan ZIGOT. Endosperma dihasilkan dari peleburan kedua, yaitu inti sperma kedua dengan kandung lembaga sekunder.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ac84b3031a.png", "Pembuahan ganda pada tumbuhan berbiji tertutup (diagram)"]],
 
   ["tumbuhan", "Endosperma berfungsi sebagai cadangan makanan bagi biji.", true,
-    "Hasil peleburan kedua ini menyimpan makanan untuk embrio yang sedang tumbuh menjadi biji."],
+    "Hasil peleburan kedua ini menyimpan makanan untuk embrio yang sedang tumbuh menjadi biji.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ac84b3031a.png", "Pembuahan ganda pada tumbuhan berbiji tertutup (diagram)"]],
 
   ["tumbuhan", "Gymnospermae mengalami pembuahan ganda seperti Angiospermae.", false,
-    "Gymnospermae mengalami pembuahan tunggal, dan bakal bijinya tidak terlindung oleh bakal buah."],
+    "Gymnospermae mengalami pembuahan tunggal, dan bakal bijinya tidak terlindung oleh bakal buah.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ac84b3031a.png", "Pembuahan ganda pada tumbuhan berbiji tertutup (diagram)"]],
 
   ["tumbuhan", "Pada Angiospermae, bakal biji terlindung di dalam bakal buah.", true,
-    "Angio berarti berbiji tertutup: bakal biji aman di dalam bakal buah. Itulah bedanya dengan Gymnospermae."],
+    "Angio berarti berbiji tertutup: bakal biji aman di dalam bakal buah. Itulah bedanya dengan Gymnospermae.", ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ac84b3031a.png", "Pembuahan ganda pada tumbuhan berbiji tertutup (diagram)"]],
 
   ["tumbuhan", "Reproduksi vegetatif alami adalah perkembangbiakan tumbuhan melalui biji hasil penyerbukan.", false,
     "Vegetatif alami justru berkembang biak TANPA biji (lewat rimpang, umbi, geragih, tunas). Yang melalui biji hasil penyerbukan disebut generatif (seksual)."]
@@ -1187,6 +1213,11 @@ function escapeHtml(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+function qFigHtml(img) {
+  if (!img) return "";
+  return `<figure class="q-fig"><a href="${img[0]}" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="${img[0]}" alt="${escapeHtml(img[1])}" loading="lazy"></a><figcaption>${escapeHtml(img[1])}</figcaption></figure>`;
+}
+
 const topicNames = { saraf: "Sistem Saraf", repro: "Sistem Reproduksi", tumbuhan: "Reproduksi Tumbuhan" };
 
 function visibleIndexes() {
@@ -1202,12 +1233,14 @@ function renderQuiz() {
   list.innerHTML = "";
   idxs.forEach((i, pos) => {
     const [topic, stem, opts, ans, exp] = questions[i];
+    const img = questions[i][5];
     const card = document.createElement("div");
     card.className = "card";
     const chosen = answeredMap[i];
     const done = chosen !== undefined;
     let html = `<div class="question-num">Soal ${pos + 1}<span class="topic-tag">${topicNames[topic]}</span></div>
-      <div class="question-text">${escapeHtml(stem)}</div>
+      <div class="question-text">${escapeHtml(stem)}</div>` +
+      qFigHtml(img) + `
       <div class="options">`;
     opts.forEach((o, j) => {
       let cls = "opt";
@@ -1252,12 +1285,14 @@ function renderTF() {
   list.innerHTML = "";
   idxs.forEach((i, pos) => {
     const [topic, stem, isTrue, exp] = tfQuestions[i];
+    const img = tfQuestions[i][4];
     const card = document.createElement("div");
     card.className = "card";
     const chosen = tfAnsweredMap[i];
     const done = chosen !== undefined;
     let html = `<div class="question-num">Pernyataan ${pos + 1}<span class="topic-tag">${topicNames[topic]}</span></div>
-      <div class="question-text">${escapeHtml(stem)}</div>
+      <div class="question-text">${escapeHtml(stem)}</div>` +
+      qFigHtml(img) + `
       <div class="tf-options">`;
     const kinds = [["benar", "Benar"], ["salah", "Salah"]];
     kinds.forEach(([kind, label]) => {
