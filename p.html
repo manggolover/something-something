@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Thingamabab &mdash; Matematika SMP</title>
+<style>
+  :root {
+    --bg: #f0fdf4;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #047857;
+    --primary-dark: #065f46;
+    --accent: #0ea5e9;
+    --good: #059669;
+    --bad: #dc2626;
+    --tip: #fef9c3;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    padding: 28px 20px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.9rem; }
+  header p { margin: 0; opacity: 0.92; }
+  .lang-switch {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    opacity: 0.95;
+  }
+  .lang-switch a { color: #ffffff; font-weight: 700; text-decoration: underline; }
+  .lang-switch .current { font-weight: 700; }
+  nav.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 16px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .tab-btn, .chip {
+    border: none;
+    background: #d1fae5;
+    color: var(--primary-dark);
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.93rem;
+    font-weight: 600;
+  }
+  .tab-btn.active, .chip.active { background: var(--primary); color: white; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .card h2 { margin-top: 0; font-size: 1.3rem; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .card ul { margin: 6px 0 0 20px; padding: 0; }
+  .card li { margin-bottom: 6px; }
+  .card ol { margin: 6px 0 0 20px; padding: 0; }
+  .card ol li { margin-bottom: 6px; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .topic-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .topic-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .topic-thumb {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+  }
+  .btn {
+    margin-top: auto;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    align-self: flex-start;
+    font-family: inherit;
+    font-size: 0.93rem;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn.secondary { background: #6b7280; }
+  .btn.secondary:hover { background: #4b5563; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .btn-row .btn { margin-top: 0; }
+  .filter-row, .score-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--card);
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .filter-row { justify-content: center; }
+  .question-num { font-weight: 700; color: var(--primary); font-size: 0.92rem; }
+  .topic-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-left: 6px;
+    font-weight: 600;
+  }
+  .question-text { white-space: pre-line; margin: 8px 0 14px; }
+  .options { display: grid; gap: 8px; }
+  .opt {
+    text-align: left;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text);
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--primary); background: #ecfdf5; }
+  .opt.correct { border-color: var(--good); background: #ecfdf5; }
+  .opt.wrong { border-color: var(--bad); background: #fef2f2; }
+  .opt:disabled { cursor: default; }
+  .feedback { margin-top: 10px; font-weight: 600; }
+  .feedback.good { color: var(--good); }
+  .feedback.bad { color: var(--bad); }
+  .explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    background: #f9fafb;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+  }
+  .explanation.show { display: block; }
+  .tip-card { background: var(--tip); }
+  .tip-card p { margin: 0; }
+  .tip-card + .tip-card { margin-top: 0; }
+  .empty { text-align: center; color: var(--muted); padding: 30px 0; }
+  .note-box {
+    background: #fff7ed;
+    border-left: 4px solid #f97316;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 0.95rem;
+  }
+  figure.edu-fig { margin: 16px 0 6px; }
+  figure.edu-fig img {
+    width: 100%;
+    max-height: 430px;
+    object-fit: contain;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  figure.edu-fig figcaption {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 6px;
+  }
+  .img-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  table.cmp { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+  table.cmp th { background: #d1fae5; color: var(--primary-dark); text-align: left; }
+  table.cmp th, table.cmp td { border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; }
+  table.cmp tr:nth-child(even) td { background: #f8fafc; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0; }
+  .flow .step {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: var(--primary-dark);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .flow .arr { color: var(--accent); font-weight: 700; }
+  .why-box {
+    background: #eff6ff;
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-size: 0.95rem;
+  }
+  details.terms {
+    margin-top: 14px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: #f9fafb;
+  }
+  details.terms summary { cursor: pointer; font-weight: 700; color: var(--primary-dark); }
+  details.terms ul { margin: 10px 0 2px 18px; }
+  details.terms li { margin-bottom: 4px; font-size: 0.93rem; }
+  .video-group-title {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin: 22px 0 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .video-group-title h2 { margin: 0; font-size: 1.1rem; }
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+  }
+  .video-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .video-thumb {
+    position: relative;
+    cursor: pointer;
+    background: #0f172a;
+    aspect-ratio: 16 / 9;
+    border: none;
+    padding: 0;
+    width: 100%;
+    display: block;
+  }
+  .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .play-tri {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 0;
+    height: 0;
+    border-left: 22px solid rgba(255,255,255,0.95);
+    border-top: 13px solid transparent;
+    border-bottom: 13px solid transparent;
+    filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4));
+  }
+  .video-thumb:hover .play-tri { border-left-color: #38bdf8; }
+  .video-frame { width: 100%; height: 100%; border: 0; display: block; }
+  .video-info { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .video-info h3 { margin: 0; font-size: 0.98rem; line-height: 1.4; }
+  .video-info p { margin: 0; color: var(--muted); font-size: 0.88rem; flex: 1; }
+  .video-channel { font-size: 0.78rem; color: var(--primary); font-weight: 600; }
+  .lang-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    background: #fef3c7;
+    color: #92400e;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-weight: 700;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .video-note {
+    background: #eff6ff;
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 8px;
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.5rem; }
+  }
+  .math-divider { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; }
+  .math-divider h2 { color: white; margin-top: 0; }
+  .math-divider p { margin: 6px 0 0; opacity: 0.93; }
+  .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .formula { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 12px; font-family: Consolas, monospace; font-size: 0.95rem; }
+  .formula strong { display: block; font-family: system-ui, sans-serif; margin-bottom: 4px; color: var(--primary-dark); }
+  .pointer { margin-top: 12px; font-size: 0.9rem; color: var(--primary); font-weight: 600; }
+  .explanation ol { margin: 6px 0 0 18px; padding: 0; }
+  .explanation li { margin-bottom: 4px; }
+  .explanation p { margin: 8px 0 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Math Thingamabab</h1>
+  <p>Eksponen &bull; Bentuk Akar &bull; Aljabar &bull; Pola Bilangan &bull; SPLDV &bull; Pythagoras &bull; Notasi Ilmiah &mdash; Materi, video, dan latihan soal</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-target="start">Mulai</button>
+  <button class="tab-btn" data-target="materi">Materi</button>
+  <button class="tab-btn" data-target="video">Video</button>
+  <button class="tab-btn" data-target="mtk">Latihan PG</button>
+  <button class="tab-btn" data-target="uraian">Soal Uraian</button>
+  <button class="tab-btn" data-target="hots">Soal HOTS</button>
+  <button class="tab-btn" data-target="tips">Kiat &amp; Trik</button>
+</nav>
+
+<main>
+
+  <section id="start" class="section active">
+    <div class="card">
+      <h2>Selamat datang!</h2>
+      <p>Situs ini membantu kamu menguasai <strong>Matematika SMP</strong> &mdash; bilangan berpangkat, bentuk akar, aljabar, pola bilangan, SPLDV, hingga Teorema Pythagoras &mdash; dengan cara yang sederhana. Ada ringkasan materi, <strong><span id="count-video"></span> video pembelajaran</strong>, <strong><span id="count-mtk"></span> soal PG</strong>, <strong><span id="count-uraian"></span> soal uraian</strong>, dan <strong><span id="count-hots"></span> soal HOTS Kurikulum Merdeka</strong> beserta kiat untuk mengingat hal-hal yang sering membingungkan.</p>
+      <p><strong>Cara belajar yang disarankan:</strong></p>
+      <ol>
+        <li>Baca ringkasan materi di tab <em>Materi</em> (bagian M1&ndash;M5) &mdash; mulai dari bagian yang paling sulit untukmu.</li>
+        <li>Masih bingung? Tonton video pembelajaran yang relevan di tab <em>Video</em>.</li>
+        <li>Coba jawab soal pilihan ganda di tab <em>Latihan PG</em> sebelum melihat pembahasan.</li>
+        <li>Lanjut ke <em>Soal Uraian</em> untuk berlatih menuliskan langkah penyelesaian dengan runtut.</li>
+        <li>Tantang dirimu di <em>Soal HOTS</em> (disusun dari materi buku Kurikulum Merdeka SMP Matematika karya Wono Setya Budhi, dkk.).</li>
+        <li>Setelah menjawab, pembahasan langsung muncul. Baca dengan teliti walaupun jawabanmu benar.</li>
+        <li>Jika sering salah di satu topik, buka tab <em>Kiat &amp; Trik</em>.</li>
+      </ol>
+    </div>
+
+    <div class="topic-grid">
+      <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fa0a1a4a7b70.jpg" alt="Tulisan rumus eksponen di papan tulis">
+        <h3>Bilangan Berpangkat &amp; Notasi Ilmiah</h3>
+        <p>Sifat-sifat eksponen, pangkat nol &amp; negatif, notasi ilmiah, dan trik menyamakan basis seperti 2^(3x&minus;1) = 128.</p>
+        <div class="btn-row">
+          <button class="btn" data-mtk-goto="eksponen">Latihan PG</button>
+          <button class="btn secondary" data-hots-goto="hots">Soal HOTS</button>
+        </div>
+      </div>
+      <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d7a1c6b86dbd.jpg" alt="Persamaan matematika ditulis di buku catatan">
+        <h3>Aljabar &amp; Faktorisasi</h3>
+        <p>Suku sejenis, operasi bentuk aljabar, dan faktorisasi bentuk kuadrat ax&sup2; + bx + c.</p>
+        <div class="btn-row">
+          <button class="btn" data-mtk-goto="aljabar">Latihan PG</button>
+          <button class="btn secondary" data-uraian-goto="uraian">Soal Uraian</button>
+        </div>
+      </div>
+      <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5a47f4dad796.jpg" alt="Tulisan bentuk akar di papan tulis">
+        <h3>Bentuk Akar &amp; Pythagoras</h3>
+        <p>Menyederhanakan akar, merasionalkan penyebut, dan kaitannya dengan Teorema Pythagoras.</p>
+        <div class="btn-row">
+          <button class="btn" data-mtk-goto="akar">Latihan PG</button>
+          <button class="btn secondary" data-hots-goto="hots">Soal HOTS</button>
+        </div>
+      </div>
+      <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/473bb46d5bb6.jpg" alt="Siswa mengerjakan soal matematika di buku latihan">
+        <h3>Soal Cerita &amp; SPLDV</h3>
+        <p>Empat langkah mengubah cerita menjadi model matematika: umur, pekerja, tarif, hingga SPLDV.</p>
+        <div class="btn-row">
+          <button class="btn" data-mtk-goto="cerita">Latihan PG</button>
+          <button class="btn secondary" data-uraian-goto="uraian">Soal Uraian</button>
+        </div>
+      </div>
+  </section>
+
+
+  <section id="materi" class="section">
+    <div class="card math-divider">
+      <h2>Materi Matematika &mdash; Aljabar, Eksponen &amp; Bentuk Akar</h2>
+      <p>Bagian ini adalah "bekal minimum" sebelum kamu mengerjakan tab <em>Latihan PG</em>, <em>Soal Uraian</em>, dan <em>Soal HOTS</em>. Semua soal matematika di situs ini disusun mengikuti materi buku <strong>Matematika SMP/MTs Kelas VIII edisi Kurikulum Merdeka (Wono Setya Budhi, dkk., Penerbit Erlangga)</strong>: bilangan berpangkat &amp; bentuk akar, notasi ilmiah, pola bilangan, persamaan &amp; pertidaksamaan linear, SPLDV, dan Teorema Pythagoras. Setiap istilah dijelaskan dari nol, jadi kamu tidak perlu menghafal apa pun dulu.</p>
+    </div>
+
+    <div class="card">
+      <h2>M1. Rumus penting untuk diingat</h2>
+      <p>Enam kelompok rumus ini dipakai berulang kali di seluruh soal matematika situs ini. Tidak perlu dihafal sekaligus &mdash; kembali ke halaman ini setiap kali kamu macet di satu soal, dan rumusnya akan terangkat dengan sendirinya karena sering dipakai.</p>
+      <div class="formula-grid">
+        <div class="formula"><strong>Sifat-sifat eksponen</strong>a&#7505; &times; a&#8319; = a&#7505;&#8319;&#8314;&#8319;<br>a&#7505; &divide; a&#8319; = a&#7505;&#8315;&#8319;<br>(a&#7505;)&#8319; = a&#7505;&#215;&#8319;<br>a&#8304; = 1<br>a&#8315;&#8319; = 1/a&#8319;</div>
+        <div class="formula"><strong>Akar kuadrat</strong>&radic;a &times; &radic;b = &radic;(ab)<br>&radic;48 = 4&radic;3<br>a&radic;b &plusmn; c&radic;b = (a &plusmn; c)&radic;b</div>
+        <div class="formula"><strong>Selisih dua kuadrat</strong>(a + b)(a &minus; b) = a&sup2; &minus; b&sup2;</div>
+        <div class="formula"><strong>Rumus kecepatan</strong>jarak = kecepatan &times; waktu<br>waktu = jarak &divide; kecepatan</div>
+        <div class="formula"><strong>Merasionalkan penyebut</strong>1/(&radic;a + &radic;b) = (&radic;a &minus; &radic;b)/(a &minus; b)</div>
+        <div class="formula"><strong>Faktorisasi</strong>ax&sup2; + bx + c: cari dua bilangan yang hasil kalinya a&middot;c dan jumlahnya b</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>M2. Aljabar: suku, variabel, dan faktorisasi</h2>
+      <p>Aljabar adalah cara menuliskan bilangan yang <em>belum diketahui</em>. Huruf seperti <strong>p, x, atau y</strong> disebut <strong>variabel</strong> &mdash; bayangkan sebagai "kotak misteri" yang berisi sebuah bilangan. Angka yang menempel di depan variabel disebut <strong>koefisien</strong> (pada 4p, angka 4 adalah koefisien), dan angka yang berdiri sendiri tanpa huruf disebut <strong>konstanta</strong>. Satu potongan bentuk aljabar yang dipisahkan tanda + atau &minus; disebut <strong>suku</strong>: bentuk 4p &minus; 7q + 5r punya tiga suku.</p>
+      <p><strong>Suku sejenis</strong> adalah suku yang variabel DAN pangkatnya sama; hanya suku sejenis yang boleh dijumlahkan atau dikurangkan. 9p &minus; 4p = 5p bisa digabung, tetapi 5p dan 5p&sup2; tidak bisa &mdash; pangkatnya berbeda. Tiga kebiasaan yang paling sering bikin salah:</p>
+      <table class="cmp">
+        <tr><th>Kesalahan umum</th><th>Contoh salah</th><th>Cara benar</th></tr>
+        <tr><td>Menggabungkan suku yang tidak sejenis</td><td>3p + 5q = 8pq</td><td>3p + 5q tetap ditulis apa adanya (sudah paling sederhana)</td></tr>
+        <tr><td>Lupa membalik SEMUA tanda di dalam kurung minus</td><td>9p &minus; (4p &minus; 7q) = 5p &minus; 7q</td><td>9p &minus; 4p + 7q = 5p + 7q (minus bertemu minus menjadi plus)</td></tr>
+        <tr><td>Mengalikan pangkat saat mengalikan suku</td><td>x&sup2; &middot; x&sup3; = x&#8310;</td><td>x&sup2; &middot; x&sup3; = x&#8317; (pangkat diJUMLAHKAN saat perkalian)</td></tr>
+      </table>
+      <div class="why-box">Dua kata kunci soal: <strong>"dikurangkan dari"</strong> berarti urutannya dibalik (A dikurangkan dari B = B &minus; A), dan <strong>"sederhanakan"</strong> berarti gabungkan semua suku sejenis sampai tidak ada yang bisa digabung lagi.</div>
+      <p><strong>Faktorisasi</strong> adalah kebalikan dari menjumlah: dari bentuk panjang kita kembali ke bentuk perkalian. Untuk ax&sup2; + bx + c, cari dua bilangan yang <em>dikalikan</em> hasilnya a&middot;c dan <em>dijumlahkan</em> hasilnya b. Contoh: 3x&sup2; + 5x &minus; 2 &rarr; a&middot;c = 3&middot;(&minus;2) = &minus;6 dan b = 5; dua bilangan itu adalah 6 dan &minus;1, sehingga hasilnya (3x &minus; 1)(x + 2). Periksa selalu dengan menjabarkan kembali.</p>
+      <p class="pointer">Dijelaskan lewat soal &rarr; Latihan PG no. 1, 2, 8, 12, 13, 15, 16 &bull; Soal Uraian no. 2, 12, 14</p>
+    </div>
+
+    <div class="card">
+      <h2>M3. Angka berpangkat (eksponen) dan notasi ilmiah</h2>
+      <p><strong>Pangkat</strong> (disebut juga <strong>eksponen</strong>) adalah perkalian berulang yang ditulis singkat: 2&#8308; = 2 &times; 2 &times; 2 &times; 2 = 16. Angka 2 disebut <strong>bilangan pokok</strong> (basis) dan angka 4 disebut <strong>pangkat</strong>. Dengan sifat-sifat di bawah, perhitungan panjang bisa dipersingkat tanpa menghitung nilainya satu per satu:</p>
+      <table class="cmp">
+        <tr><th>Sifat</th><th>Bentuk</th><th>Contoh</th></tr>
+        <tr><td>Perkalian basis sama</td><td>a&#7505; &times; a&#8319; = a&#7505;&#8319;&#8314;&#8319;</td><td>2&sup3; &times; 2&#8308; = 2&#8311;</td></tr>
+        <tr><td>Pembagian basis sama</td><td>a&#7505; : a&#8319; = a&#7505;&#8315;&#8319;</td><td>5&#8310; : 5&sup2; = 5&#8308;</td></tr>
+        <tr><td>Pangkat dari pangkat</td><td>(a&#7505;)&#8319; = a&#7505;&#215;&#8319;</td><td>(3&sup2;)&sup3; = 3&#8310;</td></tr>
+        <tr><td>Pangkat nol</td><td>a&#8304; = 1 (a &ne; 0)</td><td>129&#8304; = 1</td></tr>
+        <tr><td>Pangkat negatif</td><td>a&#8315;&#8319; = 1/a&#8319;</td><td>2&#8315;&sup3; = 1/2&sup3; = 1/8</td></tr>
+        <tr><td>Pangkat pecahan</td><td>a^(m/n) = (akar pangkat n dari a) dipangkatkan m</td><td>27^(2/3) = (akar pangkat 3 dari 27)&sup2; = 3&sup2; = 9</td></tr>
+      </table>
+      <div class="note-box">Jebakan paling sering muncul: <strong>a&#7505; + a&#8319; TIDAK sama dengan a&#7505;&#8319;&#8314;&#8319;</strong>. Sifat pangkat hanya berlaku untuk PERKALIAN dan PEMBAGIAN. 2&sup3; + 2&#8308; = 8 + 16 = 24, bukan 2&#8311; = 128. Kalau kamu melihat tanda + atau &minus; antara dua pangkat, hitung nilainya masing-masing dulu.</div>
+      <p><strong>Notasi ilmiah</strong> (bentuk baku) adalah cara menulis bilangan sangat besar/kecil sebagai a &times; 10&#8319; dengan syarat 1 &le; a &lt; 10. Contoh: jarak 150.000.000 km ditulis 1,5 &times; 10&#8312;. Saat membagi dua notasi ilmiah, bagi angkanya dan KURANGKAN pangkatnya: (1,5 &times; 10&#8312;) &divide; (3 &times; 10&#8317;) = 0,5 &times; 10&sup3; = 500.</p>
+      <div class="why-box">Taktik soal "cari nilai x" (mis. 2^(3x&minus;1) = 128): nyatakan ruas kanan dengan bilangan pokok yang SAMA (128 = 2&#8311;), lalu karena basisnya sama, pangkatnya boleh disamakan: 3x &minus; 1 = 7. Trik ini dipakai di hampir semua soal eksponen di situs ini.</div>
+      <p class="pointer">Dijelaskan lewat soal &rarr; Latihan PG no. 4, 7, 11, 14, 17, 18, 19, 20, 23 &bull; Soal Uraian no. 6, 7, 8, 15 &bull; Soal HOTS</p>
+    </div>
+
+    <div class="card">
+      <h2>M4. Bentuk akar: menyederhanakan, menghitung, merasionalkan</h2>
+      <p><strong>Bentuk akar</strong> adalah bilangan yang mengandung tanda akar dan nilainya bukan bilangan rasional, misalnya &radic;3, 2&radic;5, atau 4&radic;3. Ia bukan "bilangan aneh" &mdash; hanya cara jujur menulis bilangan yang nilainya tidak persis kalau dibulatkan (misalnya &radic;3 &asymp; 1,732...). Karena itu jawaban soal biasanya diminta <em>dalam bentuk akar paling sederhana</em>, bukan desimal.</p>
+      <p><strong>Menyederhanakan:</strong> uraikan bilangan di dalam akar menjadi hasil kali bilangan kuadrat sempurna dengan bilangan lain: &radic;48 = &radic;(16 &middot; 3) = &radic;16 &middot; &radic;3 = 4&radic;3. Setelah semua suku disederhanakan, &radic;3 dengan &radic;3 menjadi suku sejenis dan boleh dijumlah/dikurang seperti aljabar biasa.</p>
+      <p><strong>Mengalikan:</strong> gunakan &radic;a &middot; &radic;b = &radic;(ab), dan jika bentuknya (a + b)(a &minus; b) gunakan selisih dua kuadrat: (2&radic;5 + 3)(2&radic;5 &minus; 3) = (2&radic;5)&sup2; &minus; 3&sup2; = 20 &minus; 9 = 11. Hasil akhirnya bahkan tidak mengandung akar lagi.</p>
+      <p><strong>Merasionalkan penyebut</strong> artinya menghilangkan akar dari bawah pecahan. Caranya: kalikan atas-bawah dengan <strong>bentuk sekawan</strong> penyebutnya. Sekawan = bentuk yang sama tetapi tandanya dibalik: sekawan (&radic;7 + &radic;3) adalah (&radic;7 &minus; &radic;3). Saat dikalikan, penyebut menjadi selisih dua kuadrat: (&radic;7 + &radic;3)(&radic;7 &minus; &radic;3) = 7 &minus; 3 = 4 &mdash; akarnya hilang. Contoh lengkap: 12/(&radic;7 + &radic;3) = 12(&radic;7 &minus; &radic;3)/4 = 3(&radic;7 &minus; &radic;3).</p>
+      <div class="why-box">Bentuk akar sering muncul berpasangan dengan <strong>Teorema Pythagoras</strong> (mencari sisi miring segitiga siku-siku) dan soal keliling/luas bangun datar: biarkan sisi berbentuk akar selama menghitung, lalu sederhanakan di akhir supaya hasilnya ringkas.</div>
+      <p class="pointer">Dijelaskan lewat soal &rarr; Latihan PG no. 3, 10, 21, 22 &bull; Soal Uraian no. 1, 4, 9, 10 &bull; Soal HOTS (tangga bersandar)</p>
+    </div>
+
+    <div class="card">
+      <h2>M5. Dari soal cerita ke model matematika</h2>
+      <p>Soal cerita sering terasa sulit bukan karena hitungannya, tetapi karena kita melompat langsung ke angka. Gunakan empat langkah ini secara berurutan &mdash; sama seperti yang ditulis di pembahasan setiap soal:</p>
+      <div class="flow">
+        <span class="step">1. Pahami &amp; garisbawahi data</span><span class="arr">&rarr;</span>
+        <span class="step">2. Misalkan variabel</span><span class="arr">&rarr;</span>
+        <span class="step">3. Susun model (persamaan)</span><span class="arr">&rarr;</span>
+        <span class="step">4. Selesaikan &amp; periksa</span>
+      </div>
+      <p>Langkah 2 adalah kuncinya: tulis dengan jelas, misalnya "umur anak = y, umur ayah = 3y". Langkah 4 bukan sekadar mencocokkan pilihan &mdash; masukkan jawabanmu kembali ke cerita dan pastikan masuk akal (jawaban pekerja tidak mungkin 0,5 orang; jawaban umur tidak mungkin negatif).</p>
+      <table class="cmp">
+        <tr><th>Situasi yang sering muncul</th><th>Model matematika</th><th>Contoh di situs ini</th></tr>
+        <tr><td>Pekerjaan harus selesai lebih cepat</td><td>pekerja &times; hari tetap sama, dibagi hari baru</td><td>PG no. 5: 15 &times; 24 = 360 hari-orang</td></tr>
+        <tr><td>Titik di antara dua titik lain</td><td>PQ + QR = PR</td><td>PG no. 6</td></tr>
+        <tr><td>Umur "x kali lipat" dengan selisih</td><td>dua persamaan, eliminasi/substitusi</td><td>PG no. 9 &bull; HOTS umur ayah</td></tr>
+        <tr><td>Biaya sewa</td><td>biaya tetap + tarif per jam &times; lama</td><td>PG no. 25: 85.000h + 50.000 = 390.000</td></tr>
+        <tr><td>Skor lomba</td><td>4(benar) &minus; 2(salah) &minus; 1(kosong)</td><td>Uraian no. 5 &bull; HOTS uraian no. 1</td></tr>
+        <tr><td>Pertumbuhan/meluruh berlipat</td><td>jumlah awal &times; 2&#8319;</td><td>Uraian no. 15 (bakteri) &bull; HOTS bakteri &amp; paruh waktu</td></tr>
+        <tr><td>Dua jenis barang/tarif sekaligus</td><td>SPLDV: dua persamaan, dua variabel</td><td>HOTS parkir mall</td></tr>
+      </table>
+      <p class="pointer">Dijelaskan lewat soal &rarr; Latihan PG no. 5, 6, 9, 24, 25 &bull; Soal Uraian no. 3, 5, 11, 13 (no. 14 memakai pertidaksamaan linear)</p>
+    </div>
+  </section>
+
+
+  <section id="video" class="section">
+    <div class="card">
+      <h2>Video pembelajaran</h2>
+      <p>Kumpulan video pilihan yang cocok untuk materi di situs ini, dikelompokkan per topik. Klik gambar video untuk memutar &mdash; video diambil langsung dari YouTube, jadi butuh koneksi internet.</p>
+      <div class="video-note">Video bertanda <span class="lang-tag">EN</span> berbahasa Inggris. Penjelasannya sangat bagus dan mudah diikuti walau tanpa suara Indonesia &mdash; cocok untuk memahami konsep seperti sifat eksponen dan bentuk akar.</div>
+    </div>
+    <div id="video-list"></div>
+  </section>
+
+
+  <section id="mtk" class="section">
+    <div class="card">
+      <h2>Latihan PG Matematika</h2>
+      <p>Situs ini berisi 25 soal pilihan ganda. Setiap soal dilengkapi penjelasan langkah demi langkah yang mudah dipahami pemula. Soal disusun mengikuti materi buku <strong>Matematika SMP/MTs Kelas VIII Kurikulum Merdeka (Wono Setya Budhi, dkk.)</strong>.</p>
+      <p><strong>Cara menggunakannya:</strong></p>
+      <ol>
+        <li>Coba kerjakan soal terlebih dahulu di kertas coretan.</li>
+        <li>Pilih jawaban. Kamu akan langsung tahu apakah jawabanmu benar.</li>
+        <li>Pembahasan langkah demi langkah langsung muncul &mdash; baca sampai habis walaupun jawabanmu benar.</li>
+        <li>Gunakan chip di bawah untuk fokus ke satu topik (Eksponen, Aljabar, Bentuk Akar, atau Soal Cerita), dan tombol <em>Ulangi</em> untuk mulai dari awal.</li>
+      </ol>
+    </div>
+    <div class="filter-row" id="mtk-filters">
+      <button class="chip active" data-mtkfilter="all">Semua</button>
+      <button class="chip" data-mtkfilter="eksponen">Eksponen</button>
+      <button class="chip" data-mtkfilter="aljabar">Aljabar</button>
+      <button class="chip" data-mtkfilter="akar">Bentuk Akar</button>
+      <button class="chip" data-mtkfilter="cerita">Soal Cerita</button>
+    </div>
+    <div class="score-bar">
+      <span>Skor: <strong id="mtk-score">0</strong> benar dari <span id="mtk-answered">0</span> soal dijawab</span>
+      <button class="btn secondary" id="mtk-resetBtn">Ulangi dari awal</button>
+    </div>
+    <div id="mtk-list"></div>
+  </section>
+
+
+  <section id="uraian" class="section">
+    <div class="card">
+      <h2>Soal Uraian Matematika</h2>
+      <p>15 soal uraian tentang aljabar, eksponen, bentuk akar, dan soal cerita. Kerjakan dulu di kertas coretan &mdash; jangan buru-buru membuka pembahasan &mdash; lalu bandingkan langkahmu dengan pembahasan langkah demi langkah dan jawaban akhirnya. Topik setiap soal tertulis pada label di sebelah nomor.</p>
+    </div>
+    <div id="essay-list"></div>
+  </section>
+
+
+  <section id="hots" class="section">
+    <div class="card">
+      <h2>Soal HOTS &mdash; Kurikulum Merdeka SMP Matematika</h2>
+      <p>HOTS (<em>Higher Order Thinking Skills</em>) adalah soal berpikir tingkat tinggi: kamu tidak cukup menghafal rumus, tetapi harus <strong>menganalisis, mengaitkan konsep, dan mengambil keputusan</strong>. Di bawah ini ada 10 soal pilihan ganda + 2 soal uraian yang disusun setara soal HOTS dan mengacu pada materi buku <strong>Matematika SMP/MTs Kelas VIII edisi Kurikulum Merdeka (Wono Setya Budhi, dkk., Penerbit Erlangga)</strong>: bilangan berpangkat &amp; bentuk akar, notasi ilmiah, pola bilangan, persamaan &amp; pertidaksamaan linear, SPLDV, serta Teorema Pythagoras.</p>
+      <div class="why-box">Setiap soal punya label materi (mis. "Bilangan Berpangkat"). Kalau kamu sering salah di satu label, buka kembali bagian materi yang sesuai di tab <em>Materi</em> (bagian M1&ndash;M5), lalu coba lagi.</div>
+    </div>
+    <div class="score-bar">
+      <span>Skor HOTS: <strong id="hots-score">0</strong> benar dari <span id="hots-answered">0</span> soal pilihan ganda dijawab</span>
+      <button class="btn secondary" id="hots-resetBtn">Ulangi dari awal</button>
+    </div>
+    <div id="hots-list"></div>
+  </section>
+
+
+  <section id="tips" class="section">
+    <div class="card math-divider">
+      <h2>Kiat &amp; Trik Matematika</h2>
+      <p>Kiat berikut khusus untuk tab <em>Latihan PG</em>, <em>Soal Uraian</em>, dan <em>Soal HOTS</em>. Nomor 1&ndash;11 diambil dari situs latihan aslinya; nomor 12&ndash;13 adalah siasatan khusus untuk soal HOTS.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>1. Baca soal dua kali</h3>
+      <p>Garisbawahi kata-kata penting, seperti "dari", "paling sederhana", atau "rasional". Kata-kata tersebut menunjukkan apa yang harus kamu lakukan.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>2. "A dari B" berarti B &minus; A</h3>
+      <p>"Kurangkan A dari B" berarti B dikurangi A. Bilangan setelah kata "dari" adalah bilangan yang ditulis terlebih dahulu.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>3. Jika bilangan pokoknya sama, samakan eksponennya</h3>
+      <p>Jika kedua ruas memiliki bilangan pokok yang sama, seperti 2, 3, atau 5, bilangan pokoknya dapat dihilangkan lalu eksponennya disamakan. Contoh: 2^(3x&minus;1) = 2&#8311; berarti 3x &minus; 1 = 7.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>4. Ubah bilangan besar menjadi bentuk pangkat</h3>
+      <p>Uraikan bilangan menjadi hasil kali faktor-faktor prima. Contoh: 49&sup3; = (7&sup2;)&sup3; = 7&#8310; dan 343 = 7&sup3;.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>5. Hilangkan akar dari penyebut</h3>
+      <p>Kalikan pembilang dan penyebut dengan bentuk sekawan. Contoh: 1/(&radic;7 + &radic;3) &times; (&radic;7 &minus; &radic;3)/(&radic;7 &minus; &radic;3). Penyebutnya menjadi 7 &minus; 3 = 4.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>6. Sederhanakan bentuk akar terlebih dahulu</h3>
+      <p>Uraikan bilangan di dalam akar menjadi hasil kali bilangan kuadrat sempurna dan bilangan lainnya. &radic;48 = &radic;(16 &middot; 3) = 4&radic;3. Setelah itu, suku-suku sejenis dapat dijumlahkan atau dikurangkan.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>7. Gunakan variabel untuk umur atau jumlah yang belum diketahui</h3>
+      <p>Tuliskan "ayah = x" dan "anak = y" sebelum menyusun persamaan. Cara ini memudahkan penyelesaian soal cerita.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>8. Periksa dengan mengganti variabel menggunakan bilangan sederhana</h3>
+      <p>Setelah mendapatkan jawaban, substitusikan suatu bilangan ke soal semula untuk memastikan kedua ruas bernilai sama.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>9. Perhatikan tanda minus</h3>
+      <p>Saat mengurangkan seluruh bentuk aljabar, ubah tanda setiap suku di dalam kurung. &minus;(4p &minus; 7q + 5r) = &minus;4p + 7q &minus; 5r.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>10. Soal perbandingan waktu kerja</h3>
+      <p>Kalikan jumlah pekerja &times; jumlah hari untuk mendapatkan total beban kerja. Jika pekerjaan harus selesai lebih cepat, total beban kerja yang sama dibagi dengan jumlah hari yang lebih sedikit.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>11. Jika jawabanmu tidak tersedia dalam pilihan</h3>
+      <p>Periksa kembali langkah-langkahmu terlebih dahulu. Jika kamu yakin, mungkin terdapat kesalahan pada kunci jawaban. Pilih opsi yang paling mendekati dan catat perbedaannya.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>12. Soal HOTS: ubah cerita menjadi bentuk matematika dulu</h3>
+      <p>Soal HOTS jarang langsung bertanya "hitunglah". Tulis dulu apa yang diketahui dan apa yang ditanya dalam bentuk simbol (variabel, persamaan, pangkat). Setelah cerita berubah menjadi bentuk matematika, 80% soal HOTS berubah menjadi soal biasa.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>13. Soal HOTS: waspadai kata "melebihi" dan "pertama kali"</h3>
+      <p>"Tepat 12.800" dan "melebihi 12.800" itu berbeda. Kata "pertama kali kurang dari" berarti kamu harus memeriksa nilai tepat sebelumnya juga. Berhenti sejenak, tulis beberapa nilai urutan (misalnya 6.400, 12.800, 25.600), lalu baru pilih jawaban yang benar-benar memenuhi syaratnya.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+
+document.addEventListener("contextmenu", event => event.preventDefault());
+
+document.addEventListener("keydown", event => {
+  const key = event.key.toLowerCase();
+  const blocked =
+    key === "f12" ||
+    ((event.ctrlKey || event.metaKey) && event.shiftKey &&
+      ["i", "j", "c", "k"].includes(key)) ||
+    ((event.ctrlKey || event.metaKey) && ["u", "s", "p"].includes(key));
+
+  if (blocked) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+}, true);
+
+const videoData = [
+  { group: "Matematika: Eksponen & Notasi Ilmiah", videos: [
+    { id: "63igPFIZ1aY", title: "Kelas 8 Bab 1: Sifat-Sifat Bilangan Berpangkat (Kurikulum Merdeka)", ch: "Bu And' Channel",
+      desc: "Pembahasan halaman 12-15 buku Matematika kelas 8 Kurikulum Merdeka - nyambung langsung dengan materi dan latihan soal di situs ini." },
+    { id: "JZ0yljWy_8s", title: "Trik Kilat Bentuk Baku (Notasi Ilmiah) dalam 4 Menit", ch: "PA Deni JIBAN",
+      desc: "Ringkas dan cepat: cara menulis notasi ilmiah plus soal kontekstual - pas untuk soal kecepatan cahaya (PG no. 23)." },
+    { id: "kITJ6qH7jS0", title: "Exponent Rules Part 1 (Pre-Algebra)", ch: "Khan Academy", en: true,
+      desc: "Klasik sedunia: sifat-sifat eksponen dijelaskan perlahan dengan contoh dasar." }
+  ]},
+  { group: "Matematika: Bentuk Akar", videos: [
+    { id: "JHHnSrkLehM", title: "Square Roots: Intro, Perfect Squares, and Simplifying", ch: "Math with Mr. J", en: true,
+      desc: "Mulai dari nol: apa itu akar kuadrat, bilangan kuadrat sempurna, dan cara menyederhanakannya." },
+    { id: "GjiA0nGYlLM", title: "Simplifying Square Roots", ch: "Math with Mr. J", en: true,
+      desc: "Latihan menyederhanakan bentuk akar langkah demi langkah, contohnya seperti √48 = 4√3." },
+    { id: "LnY-B5Vd6Bo", title: "Trik Mudah Merasionalkan Penyebut Bentuk Akar", ch: "I-Math Tutorial",
+      desc: "Khusus trik merasionalkan penyebut dengan bentuk sekawan - inti soal PG no. 3 dan 10." }
+  ]},
+  { group: "Matematika: Aljabar & Soal HOTS", videos: [
+    { id: "elYmzdXTGog", title: "Bentuk Aljabar - Konsep Dasar (Kelas 7 SMP)", ch: "Fastest Math",
+      desc: "Konsep dasar bentuk aljabar untuk pemula: variabel, koefisien, dan suku sejenis." },
+    { id: "Th5XDUHz4lI", title: "Faktorisasi Bentuk Aljabar", ch: "Media MTs Ma'arif Ambulu",
+      desc: "Cara memfaktorkan bentuk aljabar - bekal untuk PG no. 8, 13 dan Uraian no. 2, 12." },
+    { id: "RhavDNThgmM", title: "Tutorial Soal HOTS: Operasi Bentuk Aljabar", ch: "ARMARU2405",
+      desc: "Contoh pengerjaan soal HOTS bentuk aljabar - cocok ditonton sebelum masuk tab Soal HOTS." }
+  ]}
+];
+
+const labels = ["A", "B", "C", "D", "E"];
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function renderVideos() {
+  const wrap = document.getElementById("video-list");
+  let total = 0;
+  wrap.innerHTML = videoData.map(group => {
+    total += group.videos.length;
+    return `<div class="video-group-title"><h2>${group.group}</h2><span class="topic-tag">${group.videos.length} video</span></div>
+      <div class="video-grid">` +
+      group.videos.map(v => `
+        <div class="video-card">
+          <div class="video-media" data-yt="${v.id}">
+            <button class="video-thumb" aria-label="Putar video: ${escapeHtml(v.title)}">
+              <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="Thumbnail video: ${escapeHtml(v.title)}" loading="lazy">
+              <span class="play-tri"></span>
+            </button>
+          </div>
+          <div class="video-info">
+            <h3>${escapeHtml(v.title)}${v.en ? '<span class="lang-tag">EN</span>' : ""}</h3>
+            <p>${escapeHtml(v.desc)}</p>
+            <span class="video-channel">${escapeHtml(v.ch)}</span>
+          </div>
+        </div>`).join("") +
+      `</div>`;
+  }).join("");
+  document.getElementById("count-video").textContent = total;
+}
+
+document.getElementById("video-list").addEventListener("click", e => {
+  const thumb = e.target.closest(".video-thumb");
+  if (!thumb) return;
+  const media = thumb.closest(".video-media");
+  const yt = media.dataset.yt;
+  media.innerHTML = `<iframe class="video-frame" src="https://www.youtube.com/embed/${yt}?autoplay=1&rel=0" title="Video pembelajaran" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+});
+
+function showTab(target) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.target === target));
+  document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === target));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => showTab(btn.dataset.target));
+});
+
+
+
+const mathTopicNames = { eksponen: "Eksponen", aljabar: "Aljabar", akar: "Bentuk Akar", cerita: "Soal Cerita" };
+
+const mathQuestions = [
+  { t: "aljabar", q: "1. Hasil pengurangan 4p − 7q + 5r dari 9p − 2q − 3r adalah ....",
+    opts: ["5p + 5q − 8r", "5p − 9q + 2r", "−5p − 5q + 8r", "13p − 9q + 2r"], ans: 0,
+    steps: ["\"A dari B\" berarti B − A, jadi kita hitung (9p − 2q − 3r) − (4p − 7q + 5r).", "Hilangkan tanda kurung dengan mengubah setiap tanda di dalamnya: 9p − 2q − 3r − 4p + 7q − 5r.", "Gabungkan suku-suku sejenis: 5p + 5q − 8r."] },
+  { t: "aljabar", q: "2. Bentuk sederhana dari 3m(2m − 4n) − 2(m² − 5mn + 3n²) adalah ....",
+    opts: ["4m² − 2mn − 6n²", "4m² − 22mn + 6n²", "8m² − 2mn − 6n²", "4m² − 7mn − 3n²"], ans: 0,
+    steps: ["Jabarkan 3m(2m − 4n) = 6m² − 12mn.", "Jabarkan −2(m² − 5mn + 3n²) = −2m² + 10mn − 6n².", "Jumlahkan: 4m² − 2mn − 6n²."] },
+  { t: "akar", q: "3. Papan kayu panjang 12/(√7 + √3) meter. Bentuk rasional panjangnya adalah ....",
+    opts: ["3(√7 − √3) meter", "4(√7 − √3) meter", "3(√7 + √3) meter", "6(√7 − √3) meter"], ans: 0,
+    steps: ["Kalikan pembilang dan penyebut dengan bentuk sekawan (√7 − √3).", "Penyebut: (√7 + √3)(√7 − √3) = 7 − 3 = 4.", "Pembilang: 12(√7 − √3). Bagi dengan 4: 3(√7 − √3)."] },
+  { t: "eksponen", q: "4. Bentuk sederhana dari (16³ × 27²) / (8² × 9⁴) adalah ....",
+    opts: ["2⁶ × 3⁻²", "2¹⁸ × 3²", "2⁶ × 3²", "2¹⁰ × 3⁻²"], ans: 0,
+    steps: ["Nyatakan setiap bilangan sebagai pangkat 2 atau 3: 16³ = 2¹², 27² = 3⁶, 8² = 2⁶, 9⁴ = 3⁸.", "Pembilang: 2¹² × 3⁶. Penyebut: 2⁶ × 3⁸.", "Kurangkan eksponennya: 2⁶ × 3⁻²."] },
+  { t: "cerita", q: "5. Proyek renovasi selesai dalam 24 hari dengan 15 pekerja. Agar selesai dalam 18 hari, banyaknya pekerja tambahan adalah ....",
+    opts: ["15 orang", "10 orang", "20 orang", "5 orang"], ans: 3,
+    steps: ["Total beban kerja = 15 × 24 = 360 hari-orang.", "Jumlah pekerja yang dibutuhkan untuk 18 hari = 360 ÷ 18 = 20.", "Pekerja tambahan = 20 − 15 = 5."] },
+  { t: "cerita", q: "6. Titik Q terletak di antara P dan R. PQ = (4x − 3) cm, QR = (2x + 7) cm, PR = 58 cm. Selisih PQ dan QR adalah ....",
+    opts: ["5 cm", "8 cm", "12 cm", "14 cm"], ans: 1,
+    steps: ["Karena Q berada di antara P dan R: PQ + QR = PR, sehingga (4x − 3) + (2x + 7) = 58.", "6x + 4 = 58, jadi x = 9.", "PQ = 33 cm, QR = 25 cm. Selisihnya = 8 cm."] },
+  { t: "eksponen", q: "7. Diketahui 3^p × 3^q = 729 dan p = q + 2. Nilai p × q adalah ....",
+    opts: ["6", "8", "12", "16"], ans: 1,
+    steps: ["729 = 3⁶, sehingga 3^(p+q) = 3⁶ dan p + q = 6.", "Substitusikan p = q + 2: (q + 2) + q = 6, sehingga q = 2 dan p = 4.", "p × q = 4 × 2 = 8."] },
+  { t: "aljabar", q: "8. Bentuk sederhana dari (3x² + 5x − 2) / (9x² − 1) adalah ....",
+    opts: ["(x − 2)/(3x − 1)", "(x + 2)/(3x − 1)", "(3x − 1)/(x + 2)", "(x + 2)/(3x + 1)"], ans: 3,
+    steps: ["Faktorkan pembilang: 3x² + 5x − 2 = (3x − 1)(x + 2).", "Faktorkan penyebut (selisih dua kuadrat): 9x² − 1 = (3x − 1)(3x + 1).", "Sederhanakan dengan mencoret (3x − 1): (x + 2)/(3x + 1)."] },
+  { t: "cerita", q: "9. Selisih umur ayah dan anak adalah 28 tahun. Jika umur ayah tiga kali umur anaknya, jumlah umur mereka 5 tahun lagi adalah ....",
+    opts: ["56 tahun", "61 tahun", "66 tahun", "70 tahun"], ans: 2,
+    steps: ["Misalkan umur ayah = x dan umur anak = y.", "x − y = 28 dan x = 3y, sehingga 3y − y = 28, maka y = 14 dan x = 42.", "Lima tahun lagi: (42 + 5) + (14 + 5) = 66."] },
+  { t: "akar", q: "10. Bentuk rasional dari 18/√6 m² adalah ....",
+    opts: ["3√6 m²", "6√3 m²", "2√6 m²", "3√3 m²"], ans: 0,
+    steps: ["Kalikan dengan √6/√6: 18√6 / 6.", "18/6 = 3, jadi hasilnya 3√6."] },
+  { t: "eksponen", q: "11. Sifat operasi bilangan berpangkat yang benar adalah ....",
+    opts: ["(5³)⁴ = 5⁷", "4⁵ × 4⁻² = 4³", "6⁸ : 6² = 6⁴", "2³ + 2³ = 2⁶"], ans: 1,
+    steps: ["Periksa setiap pilihan.", "(5³)⁴ = 5¹² (bukan 5⁷). 6⁸ : 6² = 6⁶ (bukan 6⁴). 2³ + 2³ = 16, sedangkan 2⁶ = 64.", "4⁵ × 4⁻² = 4³ adalah pernyataan yang benar."] },
+  { t: "aljabar", q: "12. Hasil dari (2y + 3)/4 − (y − 5)/6 adalah ....",
+    opts: ["(4y + 19)/12", "(4y − 1)/12", "(8y + 19)/12", "(4y + 1)/12"], ans: 0,
+    steps: ["Gunakan 12 sebagai penyebut yang sama: 3(2y + 3) − 2(y − 5), seluruhnya dibagi 12.", "= (6y + 9 − 2y + 10)/12.", "= (4y + 19)/12."] },
+  { t: "aljabar", q: "13. Bentuk pemfaktoran yang ekuivalen dengan 6x² + 11x − 10 adalah ....\n(1) (3x − 2)(2x + 5)\n(2) (6x − 4)(x + 5/2)\n(3) (3x + 5)(2x − 2)\n(4) 2(3x − 2)(x + 5/2)",
+    opts: ["(1), (3), dan (4)", "(1) dan (3) saja", "(2) dan (3) saja", "(1), (2), dan (4)"], ans: 3,
+    steps: ["Faktorkan terlebih dahulu: 6x² + 11x − 10 = (3x − 2)(2x + 5).", "(1) sama dengan hasil tersebut, jadi benar.", "(2) = 2(3x − 2) · ½(2x + 5) = (3x − 2)(2x + 5), jadi benar.", "(3) = 6x² + 4x − 10, jadi salah.", "(4) = 2 · ½ · (3x − 2)(2x + 5) = (3x − 2)(2x + 5), jadi benar.", "Jadi pernyataan yang benar adalah (1), (2), dan (4)."] },
+  { t: "eksponen", q: "14. Hasil dari 49³ × 343⁴ dalam bentuk pangkat dengan basis 7 adalah ....",
+    opts: ["7¹²", "7¹⁸", "7²⁴", "7³⁶"], ans: 1,
+    steps: ["49³ = (7²)³ = 7⁶.", "343⁴ = (7³)⁴ = 7¹².", "7⁶ × 7¹² = 7¹⁸."] },
+  { t: "aljabar", q: "15. Jika −4k + 9 dikurangkan dari 6k − 5, hasilnya adalah ....",
+    opts: ["10k − 14", "−10k + 14", "2k + 4", "10k + 4"], ans: 0,
+    steps: ["Hitung (6k − 5) − (−4k + 9).", "= 6k − 5 + 4k − 9.", "= 10k − 14."] },
+  { t: "aljabar", q: "16. Bentuk sederhana dari 5(3p − 2q) − 3(4p − 5q) adalah ....",
+    opts: ["3p − 25q", "27p + 5q", "3p + 5q", "3p − 5q"], ans: 2,
+    steps: ["Jabarkan: 15p − 10q − 12p + 15q.", "Gabungkan suku sejenis: 3p + 5q."] },
+  { t: "eksponen", q: "17. Jika 64^(2n−4) = (−13)⁰, nilai n adalah ....",
+    opts: ["0", "1", "2", "4"], ans: 2,
+    steps: ["Setiap bilangan bukan nol yang berpangkat 0 bernilai 1, sehingga (−13)⁰ = 1.", "64 = 2⁶, sehingga 64^(2n−4) = 2^(6(2n−4)).", "Maka 6(2n − 4) = 0, sehingga 2n − 4 = 0 dan n = 2."] },
+  { t: "eksponen", q: "18. Perhatikan pernyataan berikut:\n(1) 8³ × 4⁵ = 2¹⁹\n(2) aᵖ : aᑫ = aᵖ⁻ᑫ (a ≠ 0)\n(3) 5⁻² × 5⁻³ = 1/5⁶\n(4) (x³y²)⁴ = x¹²y⁸\nPernyataan yang benar adalah ....",
+    opts: ["(1), (2), dan (3)", "(1) dan (3) saja", "(1), (2), dan (4)", "(2), (3), dan (4)"], ans: 2,
+    steps: ["(1) 8³ × 4⁵ = 2⁹ × 2¹⁰ = 2¹⁹, benar.", "(2) Pembagian bilangan berpangkat dengan bilangan pokok sama dilakukan dengan mengurangkan eksponennya, benar.", "(3) 5⁻² × 5⁻³ = 5⁻⁵ = 1/5⁵, bukan 1/5⁶, jadi salah.", "(4) (x³y²)⁴ = x¹²y⁸, benar.", "Pernyataan yang benar adalah (1), (2), dan (4)."] },
+  { t: "eksponen", q: "19. Diketahui 2^(3x−1) = 128. Nilai dari 2x + 3 adalah ....",
+    opts: ["6", "7", "25/3", "10"], ans: 2,
+    steps: ["128 = 2⁷, sehingga 3x − 1 = 7 dan diperoleh x = 8/3.", "2x + 3 = 16/3 + 3 = 16/3 + 9/3 = 25/3.", "Jadi nilai dari 2x + 3 adalah 25/3 (pilihan C)."] },
+  { t: "eksponen", q: "20. Bentuk paling sederhana dari (12a⁴b⁻²c⁵) / (18a³b³c²) adalah ....",
+    opts: ["2ac³ / (3b⁵)", "2c³ / (3a³b⁵)", "2b⁵c³ / (3a³)", "3c³ / (2a³b⁵)"], ans: 0,
+    steps: ["Sederhanakan bilangan: 12/18 = 2/3.", "a: a⁴ ÷ a³ = a¹ = a.", "b: b⁻² ÷ b³ = b⁻⁵ = 1/b⁵.", "c: c⁵ ÷ c² = c³.", "Hasil: 2ac³ / (3b⁵)."] },
+  { t: "akar", q: "21. Hasil dari 3√48 − 2√27 + √75 adalah ....",
+    opts: ["9√3", "10√3", "11√3", "23√3"], ans: 2,
+    steps: ["Sederhanakan setiap bentuk akar: √48 = 4√3, √27 = 3√3, √75 = 5√3.", "3(4√3) − 2(3√3) + 5√3 = 12√3 − 6√3 + 5√3.", "= 11√3."] },
+  { t: "akar", q: "22. Hasil perkalian (2√5 + 3)(2√5 − 3) adalah ....",
+    opts: ["1", "11", "17", "29"], ans: 1,
+    steps: ["Gunakan rumus selisih dua kuadrat: (a + b)(a − b) = a² − b².", "(2√5)² − 3² = 20 − 9 = 11."] },
+  { t: "eksponen", q: "23. Jarak rata-rata planet ke bintang 1,5 × 10⁸ km. Kecepatan cahaya 3 × 10⁵ km/detik. Waktu cahaya dari bintang ke planet adalah ....",
+    opts: ["50 detik", "500 detik", "2.000 detik", "5.000 detik"], ans: 1,
+    steps: ["Gunakan rumus waktu = jarak ÷ kecepatan.", "(1,5 × 10⁸) ÷ (3 × 10⁵) = 0,5 × 10³ = 500 detik."] },
+  { t: "cerita", q: "24. Mobil boks dengan kapasitas 1.200 kg. Berat mobil 140 kg. Setiap kotak 35 kg. Banyak kotak maksimal yang dapat diangkut adalah ....",
+    opts: ["29 kotak", "30 kotak", "31 kotak", "34 kotak"], ans: 1,
+    steps: ["Kapasitas yang tersisa = 1.200 − 140 = 1.060 kg.", "1.060 ÷ 35 ≈ 30,3.", "Kotak harus berupa bilangan bulat, jadi jawabannya 30."] },
+  { t: "cerita", q: "25. Sewa lapangan futsal: biaya tetap Rp50.000 + Rp85.000 per jam. Total yang dibayar Rp390.000 untuk h jam. Model matematika dan lama sewa adalah ....",
+    opts: ["85.000h + 50.000 = 390.000; 4 jam", "50.000h + 85.000 = 390.000; 4 jam", "85.000h − 50.000 = 390.000; 5 jam", "135.000h = 390.000; 3 jam"], ans: 0,
+    steps: ["Biaya total = biaya tetap + biaya per jam: 85.000h + 50.000 = 390.000.", "85.000h = 340.000, sehingga h = 4 jam."] }
+];
+
+const essayData = [
+  { t: "akar", q: "1. Sebuah kolam berbentuk persegi panjang memiliki panjang (6 + √12) m dan lebar (4 + √3) m.\na) Tentukan kelilingnya dalam bentuk paling sederhana.\nb) Tentukan luasnya dalam bentuk paling sederhana.",
+    steps: ["Ubah √12 = 2√3, sehingga panjang = 6 + 2√3.", "a) Keliling = 2(panjang + lebar) = 2(10 + 3√3) = 20 + 6√3 m.", "b) Luas = (6 + 2√3)(4 + √3) = 24 + 6√3 + 8√3 + 6 = 30 + 14√3 m²."],
+    ans: "a) 20 + 6√3 m     b) 30 + 14√3 m²" },
+  { t: "aljabar", q: "2. Sebuah kebun berbentuk persegi panjang memiliki luas (3x² + 14x − 24) m² dan panjang (3x − 4) m. Tentukan lebarnya.",
+    steps: ["Faktorkan luasnya: 3x² + 14x − 24 = (3x − 4)(x + 6).", "Lebar = luas ÷ panjang = (x + 6) m."],
+    ans: "(x + 6) m" },
+  { t: "cerita", q: "3. Daniel bersepeda ke taman dengan kecepatan 12 km/jam. Ia pulang dengan kecepatan 18 km/jam. Total waktu bersepeda adalah 50 menit. Tentukan jaraknya.",
+    steps: ["Misalkan jaraknya d km. Ubah 50 menit menjadi 5/6 jam.", "d/12 + d/18 = 5/6. Kalikan semua ruas dengan 36: 3d + 2d = 30.", "5d = 30, sehingga d = 6 km."],
+    ans: "6 km" },
+  { t: "akar", q: "4. Ibu Rina memiliki kain batik seluas 24√3 dm². Kain itu dipotong menjadi (3 + √3) bagian yang sama. Tentukan luas setiap bagian dalam bentuk paling sederhana.",
+    steps: ["Luas setiap bagian = 24√3 / (3 + √3).", "Kalikan dengan bentuk sekawan (3 − √3)/(3 − √3). Penyebutnya menjadi 9 − 3 = 6.", "Pembilang: 24√3(3 − √3) = 72√3 − 72. Bagi dengan 6: 12√3 − 12."],
+    ans: "12√3 − 12 dm² (≈ 8,78 dm²)" },
+  { t: "cerita", q: "5. Sebuah olimpiade memiliki 40 soal. Jawaban benar mendapat nilai +4, jawaban salah mendapat −2, dan soal yang tidak dijawab mendapat −1.\na) Michelle: 28 benar, 7 salah, 5 tidak dijawab.\nb) Kevin: 31 benar, 5 salah, 4 tidak dijawab.",
+    steps: ["Model: skor = 4(jawaban benar) + (−2)(jawaban salah) + (−1)(tidak dijawab).", "a) 4(28) − 2(7) − 1(5) = 112 − 14 − 5 = 93.", "b) 4(31) − 2(5) − 1(4) = 124 − 10 − 4 = 110."],
+    ans: "a) 4(28) − 2(7) − 1(5) = 93     b) 4(31) − 2(5) − 1(4) = 110" },
+  { t: "eksponen", q: "6. Hitung nilai: 27^(2/3) + 16^(3/4) − (1/5)^(−2).",
+    steps: ["27^(2/3) = (∛27)² = 3² = 9.", "16^(3/4) = (⁴√16)³ = 2³ = 8.", "(1/5)^(−2) = 5² = 25.", "9 + 8 − 25 = −8."],
+    ans: "−8" },
+  { t: "eksponen", q: "7. Nyatakan dengan eksponen positif dan sederhanakan: ( 4x⁻³y⁵z² / (12x²y⁻¹z⁴) )²",
+    steps: ["Sederhanakan bagian dalam: 4/12 = 1/3. x: x⁻³⁻² = x⁻⁵. y: y⁵⁺¹ = y⁶. z: z²⁻⁴ = z⁻².", "Bagian dalam = (1/3)x⁻⁵y⁶z⁻².", "Kuadratkan: (1/9)x⁻¹⁰y¹²z⁻⁴ = y¹² / (9x¹⁰z⁴)."],
+    ans: "y¹² / (9x¹⁰z⁴)" },
+  { t: "eksponen", q: "8. Tentukan x: 25^(x + 2) = 125^(2x − 4).",
+    steps: ["Nyatakan kedua ruas dengan bilangan pokok 5: 25 = 5², 125 = 5³.", "5^(2(x+2)) = 5^(3(2x−4)).", "2x + 4 = 6x − 12, sehingga 16 = 4x dan diperoleh x = 4."],
+    ans: "x = 4" },
+  { t: "akar", q: "9. Sederhanakan: 10/(√8 − √3) − 2√18 + √12.",
+    steps: ["Rasionalkan penyebut: 10/(√8 − √3) = 10(√8 + √3)/5 = 2√8 + 2√3 = 4√2 + 2√3.", "2√18 = 2 · 3√2 = 6√2.", "√12 = 2√3.", "Hasilnya: 4√2 + 2√3 − 6√2 + 2√3 = 4√3 − 2√2."],
+    ans: "4√3 − 2√2" },
+  { t: "akar", q: "10. Sebuah segitiga siku-siku memiliki panjang sisi-sisi tegak (3√2 + 1) cm dan (3√2 − 1) cm. Tentukan panjang sisi miringnya dalam bentuk paling sederhana.",
+    steps: ["Gunakan teorema Pythagoras: c² = a² + b².", "(3√2 + 1)² = 18 + 6√2 + 1 = 19 + 6√2.", "(3√2 − 1)² = 19 − 6√2.", "Jumlahnya = 38, sehingga c = √38 cm."],
+    ans: "√38 cm" },
+  { t: "cerita", q: "11. Di koperasi sekolah, harga 3 buku tulis dan 2 pulpen adalah Rp23.000. Harga sebuah buku tulis Rp1.000 lebih mahal daripada sebuah pulpen. Tentukan harga masing-masing.",
+    steps: ["Misalkan harga pulpen = p. Maka harga buku tulis = p + 1.000.", "3(p + 1.000) + 2p = 23.000.", "5p + 3.000 = 23.000, sehingga p = 4.000.", "Harga buku tulis = 5.000."],
+    ans: "Buku tulis: Rp5.000    Pulpen: Rp4.000" },
+  { t: "aljabar", q: "12. Sederhanakan: (x² − 16)/(2x² + 7x − 4) : (x + 4)/(2x − 1).",
+    steps: ["Pembagian diubah menjadi perkalian dengan kebalikan pecahan.", "Faktorkan: x² − 16 = (x − 4)(x + 4). 2x² + 7x − 4 = (2x − 1)(x + 4).", "Sederhanakan dengan mencoret (x + 4) dan (2x − 1): (x − 4)/(x + 4)."],
+    ans: "(x − 4)/(x + 4)" },
+  { t: "cerita", q: "13. Persediaan makanan di asrama cukup untuk 36 penghuni selama 20 hari. Setelah 5 hari, 6 penghuni pindah dan tidak kembali. Berapa hari lagi persediaan makanan itu akan bertahan?",
+    steps: ["Total persediaan makanan = 36 × 20 = 720 orang-hari.", "Makanan yang digunakan selama 5 hari = 36 × 5 = 180 orang-hari, sehingga tersisa 540.", "Penghuni yang tersisa berjumlah 30 orang: 540 ÷ 30 = 18 hari."],
+    ans: "18 hari lagi" },
+  { t: "aljabar", q: "14. Sebuah foto berbentuk persegi panjang dengan panjang (3x + 5) cm dan lebar (2x − 1) cm. Kelilingnya paling besar 58 cm dan x > ½. Tentukan rentang nilai x dan ukuran maksimumnya.",
+    steps: ["Keliling = 2[(3x + 5) + (2x − 1)] = 10x + 8 ≤ 58.", "10x ≤ 50, sehingga x ≤ 5.", "Gabungkan dengan x > ½: ½ < x ≤ 5.", "Saat x = 5: panjang = 20 cm dan lebar = 9 cm."],
+    ans: "½ < x ≤ 5; ukuran maksimum 20 cm × 9 cm" },
+  { t: "eksponen", q: "15. Jumlah bakteri menjadi dua kali lipat setiap 20 menit. Pada pukul 08.00 terdapat 50 bakteri. Berapa jumlah bakteri pada pukul 10.20 di hari yang sama?",
+    steps: ["Dari pukul 08.00 hingga 10.20 ada 140 menit.", "140 ÷ 20 = 7 kali pelipatan.", "50 × 2⁷ = 50 × 128 = 6.400."],
+    ans: "6.400 bakteri" }
+];
+
+const hotsMC = [
+  { bab: "Bilangan Berpangkat", q: "1. Tanpa menghitung nilainya secara penuh, bandingkan 2⁵⁰ dan 5²⁰. Pernyataan yang benar adalah ....",
+    opts: ["2⁵⁰ lebih besar dari 5²⁰", "5²⁰ lebih besar dari 2⁵⁰", "Keduanya sama besar", "Tidak dapat ditentukan tanpa kalkulator"], ans: 0,
+    steps: ["Trik: samakan pangkatnya. 50 = 5 × 10, sehingga 2⁵⁰ = (2⁵)¹⁰ = 32¹⁰.", "20 = 2 × 10, sehingga 5²⁰ = (5²)¹⁰ = 25¹⁰.", "Keduanya kini berpangkat 10, jadi cukup bandingkan basisnya: 32 > 25, maka 32¹⁰ > 25¹⁰.", "Jadi 2⁵⁰ lebih besar — tanpa perlu kalkulator."] },
+  { bab: "Bilangan Berpangkat", q: "2. Empat siswa mengerjakan soal sifat pangkat berikut:\n(1) Ali: 5⁶ : 5² = 5³\n(2) Beni: 5⁶ : 5² = 5⁴\n(3) Cita: (2³)² = 2⁶\n(4) Dita: 2³ + 2⁴ = 2⁷\nSiswa yang jawabannya benar adalah ....",
+    opts: ["Beni dan Cita", "Ali dan Dita", "Beni dan Dita", "Cita dan Dita"], ans: 0,
+    steps: ["Pembagian dengan basis sama: pangkat DIKURANGKAN. 5⁶ : 5² = 5⁶⁻² = 5⁴, jadi Beni benar dan Ali salah.", "Pangkat dari pangkat: pangkat DIKALIKAN. (2³)² = 2³ˣ² = 2⁶, jadi Cita benar.", "Sifat pangkat TIDAK berlaku untuk penjumlahan: 2³ + 2⁴ = 8 + 16 = 24, sedangkan 2⁷ = 128. Dita salah.", "Kesimpulan: yang benar adalah Beni dan Cita. Kesalahan Dita adalah jebakan yang paling sering muncul."] },
+  { bab: "Bentuk Akar", q: "3. Tanpa kalkulator, urutan bilangan dari terkecil ke terbesar untuk 8, √65, dan 3√7 adalah ....",
+    opts: ["3√7, 8, √65", "8, 3√7, √65", "3√7, √65, 8", "8, √65, 3√7"], ans: 0,
+    steps: ["Ubah semua bilangan ke bentuk akar agar mudah dibandingkan: 8 = √64.", "3√7 = √(9 × 7) = √63. Ingat: a√b = √(a² × b).", "Sekarang bandingkan angka di dalam akar: √63, √64, √65 → 63 < 64 < 65.", "Jadi urutan dari terkecil: 3√7, lalu 8, lalu √65."] },
+  { bab: "Teorema Pythagoras & Bentuk Akar", q: "4. Tangga sepanjang 6 m bersandar pada dinding, dengan kaki tangga berjarak 2 m dari dinding. Tinggi ujung tangga dari tanah adalah ....",
+    opts: ["4√2 m", "5√2 m", "√34 m", "3√3 m"], ans: 0,
+    steps: ["Tangga, dinding, dan tanah membentuk segitiga siku-siku: tangga adalah sisi miring (6 m).", "Tinggi dinding = √(6² − 2²) = √(36 − 4) = √32.", "Sederhanakan: √32 = √(16 × 2) = 4√2 ≈ 5,66 m.", "Analisis HOTS: jika kaki tangga digeser mendekat menjadi 1 m, tinggi menjadi √(36 − 1) = √35 ≈ 5,92 m — tangga NAIK. Makin tegak tangga berdiri, makin tinggi ujungnya."] },
+  { bab: "Pola Bilangan", q: "5. Di kantin sekolah, meja persegi panjang digabung menjadi satu baris panjang. Pola kursinya: 1 meja dapat 6 kursi, 2 meja dapat 8 kursi, 3 meja dapat 10 kursi. Rumus banyak kursi untuk n meja adalah ....",
+    opts: ["2n + 4", "4n + 2", "6n", "2(n + 1)"], ans: 0,
+    steps: ["Perhatikan polanya: 6, 8, 10 — naik tetap 2 setiap meja ditambah. Pola naik tetap → bentuknya an × n + c dengan a = 2.", "Substitusi n = 1: 2(1) + c = 6, sehingga c = 4. Rumusnya 2n + 4.", "Uji dengan n = 2: 2(2) + 4 = 8 ✓ dan n = 3: 2(3) + 4 = 10 ✓.", "Perhatikan jebakan 4n + 2: benar untuk n = 1 (6), tetapi salah untuk n = 2 (10, seharusnya 8). Selalu uji pola pada n yang kedua!", "Info tambahan: agar dapat 40 kursi, 2n + 4 = 40 sehingga n = 18 meja."] },
+  { bab: "SPLDV (Sistem Persamaan Linear Dua Variabel)", q: "6. Di pusat perbelanjaan, Tante Ani membayar Rp19.000 untuk parkir 2 motor dan 3 mobil. Tante Bela membayar Rp11.000 untuk parkir 4 motor dan 1 mobil (lama parkir sama). Tarif parkir satu motor dan satu mobil adalah ....",
+    opts: ["Rp1.400 dan Rp5.400", "Rp1.500 dan Rp5.000", "Rp2.000 dan Rp4.600", "Rp1.200 dan Rp5.600"], ans: 0,
+    steps: ["Misalkan tarif motor = m dan tarif mobil = M. Susun dua persamaan: 2m + 3M = 19.000 dan 4m + M = 11.000.", "Dari persamaan kedua: M = 11.000 − 4m (substitusi).", "Masukkan ke persamaan pertama: 2m + 3(11.000 − 4m) = 19.000 → 2m + 33.000 − 12m = 19.000.", "−10m = −14.000, sehingga m = 1.400. Maka M = 11.000 − 4(1.400) = 5.400.", "Periksa: 2(1.400) + 3(5.400) = 2.800 + 16.200 = 19.000 ✓ dan 4(1.400) + 5.400 = 11.000 ✓."] },
+  { bab: "Teorema Pythagoras", q: "7. Perhatikan kelompok sisi segitiga berikut:\n(1) 6, 8, 10\n(2) 7, 24, 25\n(3) 5, 12, 14\n(4) 9, 12, 15\nKelompok yang PASTI membentuk segitiga siku-siku adalah ....",
+    opts: ["(1), (2), dan (4)", "(1) dan (2) saja", "(1), (2), dan (3)", "(2), (3), dan (4)"], ans: 0,
+    steps: ["Syarat siku-siku: kuadrat sisi TERPANJANG = jumlah kuadrat dua sisi lainnya.", "(1) 6² + 8² = 36 + 64 = 100 = 10² ✓.", "(2) 7² + 24² = 49 + 576 = 625 = 25² ✓.", "(3) 5² + 12² = 25 + 144 = 169, sedangkan 14² = 196. 169 ≠ 196, jadi bukan siku-siku ✗.", "(4) 9² + 12² = 81 + 144 = 225 = 15² ✓.", "Jadi kelompok (1), (2), dan (4). Angka-angka ini disebut tripel Pythagoras."] },
+  { bab: "Bilangan Berpangkat", q: "8. Jumlah bakteri menjadi dua kali lipat setiap 20 menit. Pukul 08.00 terdapat 50 bakteri. Untuk PERTAMA KALI jumlah bakteri melebihi 12.800 terjadi pada pukul ....",
+    opts: ["Pukul 10.20", "Pukul 10.40", "Pukul 11.00", "Pukul 11.20"], ans: 2,
+    steps: ["Setiap 20 menit = 1 kali pelipatan, jadi setelah n pelipatan jumlahnya 50 × 2ⁿ.", "Tulis urutannya: 2⁷ = 128 → 50 × 128 = 6.400 (pukul 10.20, masih di bawah).", "2⁸ = 256 → 50 × 256 = 12.800 (pukul 10.40) — ini TEPAT 12.800, belum MELEBIHI.", "2⁹ = 512 → 50 × 512 = 25.600 (pukul 11.00) — baru melebihi 12.800.", "Jawabannya pukul 11.00. Kata kunci \"melebihi\" membuat 10.40 menjadi jebakan."] },
+  { bab: "Notasi Ilmiah (Bentuk Baku)", q: "9. Tiga galaksi berjarak: P = 1,5 × 10⁸ km, Q = 2,25 × 10⁸ km, R = 7,5 × 10⁷ km. Kecepatan cahaya 3 × 10⁵ km/detik. Pernyataan yang benar tentang waktu tempuh cahaya adalah ....",
+    opts: ["Galaksi Q paling lama: 750 detik", "Galaksi R paling lama: 250 detik", "Galaksi P lebih lama dari galaksi Q", "Semua waktu tempuhnya sama"], ans: 0,
+    steps: ["Rumus: waktu = jarak ÷ kecepatan. Saat membagi notasi ilmiah, bagi angkanya dan kurangkan pangkatnya.", "P: (1,5 × 10⁸) ÷ (3 × 10⁵) = 0,5 × 10³ = 500 detik.", "Q: (2,25 × 10⁸) ÷ (3 × 10⁵) = 0,75 × 10³ = 750 detik.", "R: (7,5 × 10⁷) ÷ (3 × 10⁵) = 2,5 × 10² = 250 detik.", "Urutan waktu: R (250) < P (500) < Q (750). Jadi galaksi Q paling lama, 750 detik."] },
+  { bab: "Aljabar & SPLDV", q: "10. Umur ayah tiga kali umur anaknya dan selisih umur mereka 28 tahun. Setelah k tahun, umur ayah akan tepat dua kali umur anaknya. Nilai k adalah ....",
+    opts: ["7 tahun", "10 tahun", "14 tahun", "28 tahun"], ans: 2,
+    steps: ["Misalkan umur anak = y dan ayah = 3y. Selisih: 3y − y = 28 → y = 14, ayah = 42.", "Setelah k tahun: (42 + k) = 2 × (14 + k).", "42 + k = 28 + 2k → 42 − 28 = 2k − k → k = 14.", "Periksa: 14 tahun lagi ayah 56 dan anak 28; 56 = 2 × 28 ✓. Perhatikan rasio umur terus mengecil (3× → 2×) seiring waktu — itulah ciri soal umur."] }
+];
+
+const hotsEssay = [
+  { bab: "SPLDV & Aljabar", q: "1. Lomba matematika berisi 40 soal: jawaban benar bernilai +4, salah −2, dan tidak dijawab −1.\na) Siswa A menjawab SEMUA soal dan mendapat skor 106. Berapa banyak jawaban benar dan salahnya?\nb) Jika sistem penilaian diubah menjadi \"tidak dijawab bernilai 0 (tanpa penalti)\" dengan jawaban siswa A sama, berapa skor barunya? Jelaskan mengapa skornya naik.",
+    steps: ["a) Misalkan benar = b dan salah = s. Karena semua soal dijawab: b + s = 40.", "Skor: 4b − 2s = 106. Substitusi s = 40 − b: 4b − 2(40 − b) = 106.", "4b − 80 + 2b = 106 → 6b = 186 → b = 31, sehingga s = 9.", "Periksa: 4(31) − 2(9) = 124 − 18 = 106 ✓ dengan 31 + 9 = 40 ✓.", "b) Dengan sistem baru: skor = 4(31) + 0(9) + 0(0) = 124. Skor naik 18 karena penalti salah (2 × 9 = 18) hilang.", "Kesimpulan HOTS: penalti dibuat supaya menebak gegabah menjadi tidak menguntungkan. Dengan penalti −2, menebak hanya menguntungkan jika peluang benar cukup besar (sekitar lebih dari 1/3)."] },
+  { bab: "Bilangan Berpangkat (penerapan)", q: "2. Sebanyak 160 mg obat di dalam tubuh meluruh menjadi setengahnya setiap 1 jam (paruh waktu).\na) Tuliskan rumus banyak obat yang tersisa setelah t jam.\nb) Berapa mg obat yang tersisa setelah 5 jam?\nc) Untuk pertama kalinya sisa obat KURANG DARI 5 mg terjadi setelah berapa jam? Jelaskan.",
+    steps: ["a) Meluruh setengah = dikalikan 1/2 setiap jam, jadi sisa = 160 × (1/2)^t = 160 × 2^(−t). Ini kebalikan dari pertumbuhan bakteri (tapi pola pangkatnya sama).", "b) Setelah 5 jam: 160 × 2^(−5) = 160/32 = 5 mg.", "c) Pada t = 5 sisa obat TEPAT 5 mg (belum kurang dari 5). Pada t = 6: 160/64 = 2,5 mg < 5 mg.", "Jadi pertama kali kurang dari 5 mg adalah setelah 6 jam. Seperti di soal bakteri, kata \"kurang dari\" membuat nilai tepat pada batas menjadi jebakan."] }
+];
+
+
+let mtkFilter = "all";
+const mtkAnswered = {};
+
+function mtkVisibleIndexes() {
+  return mathQuestions
+    .map((q, i) => ({ q, i }))
+    .filter(x => mtkFilter === "all" || x.q.t === mtkFilter)
+    .map(x => x.i);
+}
+
+function renderMtk() {
+  const list = document.getElementById("mtk-list");
+  const idxs = mtkVisibleIndexes();
+  list.innerHTML = "";
+  idxs.forEach((i, pos) => {
+    const item = mathQuestions[i];
+    const chosen = mtkAnswered[i];
+    const done = chosen !== undefined;
+    const card = document.createElement("div");
+    card.className = "card";
+    let html = `<div class="question-num">Soal ${pos + 1}<span class="topic-tag">${mathTopicNames[item.t]}</span></div>
+      <div class="question-text">${escapeHtml(item.q.replace(/^\d+\.\s*/, ""))}</div>
+      <div class="options">`;
+    item.opts.forEach((o, j) => {
+      let cls = "opt";
+      if (done) {
+        if (j === item.ans) cls += " correct";
+        if (j === chosen && chosen !== item.ans) cls += " wrong";
+      }
+      html += `<button class="${cls}" data-mtk="${i}" data-o="${j}" ${done ? "disabled" : ""}>${labels[j]}. ${escapeHtml(o)}</button>`;
+    });
+    html += `</div>`;
+    if (done) {
+      const correct = chosen === item.ans;
+      html += `<div class="feedback ${correct ? "good" : "bad"}">${correct ? "Benar!" : `Belum tepat. Jawabannya adalah ${labels[item.ans]}.`}</div>`;
+      html += `<div class="explanation show"><strong>Langkah-langkah:</strong><ol>${item.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol></div>`;
+    }
+    card.innerHTML = html;
+    list.appendChild(card);
+  });
+  if (idxs.length === 0) list.innerHTML = `<div class="empty">Belum ada soal untuk topik ini.</div>`;
+}
+
+function updateMtkScore() {
+  let s = 0, a = 0;
+  Object.keys(mtkAnswered).forEach(k => {
+    a++;
+    if (mtkAnswered[k] === mathQuestions[k].ans) s++;
+  });
+  document.getElementById("mtk-score").textContent = s;
+  document.getElementById("mtk-answered").textContent = a;
+}
+
+document.getElementById("mtk-list").addEventListener("click", e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  const qi = +btn.dataset.mtk, oi = +btn.dataset.o;
+  mtkAnswered[qi] = oi;
+  updateMtkScore();
+  renderMtk();
+});
+
+document.getElementById("mtk-filters").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll("#mtk-filters .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  mtkFilter = btn.dataset.mtkfilter;
+  renderMtk();
+});
+
+document.getElementById("mtk-resetBtn").addEventListener("click", () => {
+  Object.keys(mtkAnswered).forEach(k => delete mtkAnswered[k]);
+  updateMtkScore();
+  renderMtk();
+});
+
+function renderEssays() {
+  const list = document.getElementById("essay-list");
+  list.innerHTML = "";
+  essayData.forEach((item, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="question-num">Soal uraian ${i + 1}<span class="topic-tag">${mathTopicNames[item.t]}</span></div>
+      <div class="question-text">${escapeHtml(item.q.replace(/^\d+\.\s*/, ""))}</div>
+      <button class="btn secondary" data-essay="${i}">Lihat pembahasan</button>
+      <div class="explanation" id="ea-${i}">
+        <strong>Langkah-langkah:</strong>
+        <ol>${item.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+        <p><strong>Jawaban akhir:</strong> ${escapeHtml(item.ans)}</p>
+      </div>`;
+    list.appendChild(card);
+  });
+}
+
+document.getElementById("essay-list").addEventListener("click", e => {
+  const btn = e.target.closest("[data-essay]");
+  if (!btn) return;
+  document.getElementById(`ea-${btn.dataset.essay}`).classList.toggle("show");
+});
+
+
+const hotsAnswered = {};
+
+function renderHots() {
+  const list = document.getElementById("hots-list");
+  list.innerHTML = "";
+  hotsMC.forEach((item, i) => {
+    const chosen = hotsAnswered[i];
+    const done = chosen !== undefined;
+    const card = document.createElement("div");
+    card.className = "card";
+    let html = `<div class="question-num">HOTS ${i + 1}<span class="topic-tag">${escapeHtml(item.bab)}</span></div>
+      <div class="question-text">${escapeHtml(item.q.replace(/^\d+\.\s*/, ""))}</div>
+      <div class="options">`;
+    item.opts.forEach((o, j) => {
+      let cls = "opt";
+      if (done) {
+        if (j === item.ans) cls += " correct";
+        if (j === chosen && chosen !== item.ans) cls += " wrong";
+      }
+      html += `<button class="${cls}" data-hots="${i}" data-o="${j}" ${done ? "disabled" : ""}>${labels[j]}. ${escapeHtml(o)}</button>`;
+    });
+    html += `</div>`;
+    if (done) {
+      const correct = chosen === item.ans;
+      html += `<div class="feedback ${correct ? "good" : "bad"}">${correct ? "Benar!" : `Belum tepat. Jawabannya adalah ${labels[item.ans]}.`}</div>`;
+      html += `<div class="explanation show"><strong>Pembahasan langkah demi langkah:</strong><ol>${item.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol></div>`;
+    }
+    card.innerHTML = html;
+    list.appendChild(card);
+  });
+  list.insertAdjacentHTML("beforeend", `<div class="video-group-title"><h2>HOTS Uraian</h2><span class="topic-tag">${hotsEssay.length} soal</span></div>`);
+  hotsEssay.forEach((item, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="question-num">HOTS uraian ${i + 1}<span class="topic-tag">${escapeHtml(item.bab)}</span></div>
+      <div class="question-text">${escapeHtml(item.q.replace(/^\d+\.\s*/, ""))}</div>
+      <button class="btn secondary" data-hotsessay="${i}">Lihat pembahasan</button>
+      <div class="explanation" id="he-${i}">
+        <strong>Pembahasan langkah demi langkah:</strong>
+        <ol>${item.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+      </div>`;
+    list.appendChild(card);
+  });
+}
+
+function updateHotsScore() {
+  let s = 0, a = 0;
+  Object.keys(hotsAnswered).forEach(k => {
+    a++;
+    if (hotsAnswered[k] === hotsMC[k].ans) s++;
+  });
+  document.getElementById("hots-score").textContent = s;
+  document.getElementById("hots-answered").textContent = a;
+}
+
+document.getElementById("hots-list").addEventListener("click", e => {
+  const toggle = e.target.closest("[data-hotsessay]");
+  if (toggle) {
+    document.getElementById(`he-${toggle.dataset.hotsessay}`).classList.toggle("show");
+    return;
+  }
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  const qi = +btn.dataset.hots, oi = +btn.dataset.o;
+  hotsAnswered[qi] = oi;
+  updateHotsScore();
+  renderHots();
+});
+
+document.getElementById("hots-resetBtn").addEventListener("click", () => {
+  Object.keys(hotsAnswered).forEach(k => delete hotsAnswered[k]);
+  updateHotsScore();
+  renderHots();
+});
+
+
+document.querySelectorAll("[data-mtk-goto]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    mtkFilter = btn.dataset.mtkGoto;
+    document.querySelectorAll("#mtk-filters .chip").forEach(c => c.classList.toggle("active", c.dataset.mtkfilter === mtkFilter));
+    renderMtk();
+    showTab("mtk");
+  });
+});
+
+document.querySelectorAll("[data-hots-goto]").forEach(btn => {
+  btn.addEventListener("click", () => showTab("hots"));
+});
+
+document.querySelectorAll("[data-uraian-goto]").forEach(btn => {
+  btn.addEventListener("click", () => showTab("uraian"));
+});
+
+
+renderMtk();
+updateMtkScore();
+renderEssays();
+renderHots();
+document.getElementById("count-mtk").textContent = mathQuestions.length;
+document.getElementById("count-uraian").textContent = essayData.length;
+document.getElementById("count-hots").textContent = hotsMC.length + hotsEssay.length;
+
+renderVideos();
+</script>
+</body>
+</html>
