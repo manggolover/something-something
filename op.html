@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English SBA Practice</title>
+<style>
+  :root {
+    --bg: #f0fdf4;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #047857;
+    --primary-dark: #065f46;
+    --accent: #0ea5e9;
+    --good: #059669;
+    --bad: #dc2626;
+    --tip: #fef9c3;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    padding: 28px 20px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.9rem; }
+  header p { margin: 0; opacity: 0.92; }
+  nav.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 16px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .tab-btn, .chip {
+    border: none;
+    background: #d1fae5;
+    color: var(--primary-dark);
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.93rem;
+    font-weight: 600;
+  }
+  .tab-btn.active, .chip.active { background: var(--primary); color: white; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .card h2 { margin-top: 0; font-size: 1.3rem; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .card ul { margin: 6px 0 0 20px; padding: 0; }
+  .card li { margin-bottom: 6px; }
+  .card ol { margin: 6px 0 0 20px; padding: 0; }
+  .card ol li { margin-bottom: 6px; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .topic-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .topic-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .topic-thumb {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+  }
+  .btn {
+    margin-top: auto;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    align-self: flex-start;
+    font-family: inherit;
+    font-size: 0.93rem;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn.secondary { background: #6b7280; }
+  .btn.secondary:hover { background: #4b5563; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .btn-row .btn { margin-top: 0; }
+  .filter-row, .score-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--card);
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .filter-row { justify-content: center; }
+  .question-num { font-weight: 700; color: var(--primary); font-size: 0.92rem; }
+  .topic-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-left: 6px;
+    font-weight: 600;
+  }
+  .question-text { white-space: pre-line; margin: 8px 0 14px; }
+  .options { display: grid; gap: 8px; }
+  .opt {
+    text-align: left;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text);
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--primary); background: #ecfdf5; }
+  .opt.selected { border-color: var(--primary); background: #d1fae5; }
+  .opt.correct { border-color: var(--good); background: #ecfdf5; }
+  .opt.wrong { border-color: var(--bad); background: #fef2f2; }
+  .opt:disabled { cursor: default; }
+  .check-btn {
+    margin-top: 10px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: inherit;
+    font-size: 0.93rem;
+  }
+  .check-btn:hover { background: #0284c7; }
+  .feedback { margin-top: 10px; font-weight: 600; }
+  .feedback.good { color: var(--good); }
+  .feedback.bad { color: var(--bad); }
+  .explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    background: #f9fafb;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+  }
+  .explanation.show { display: block; }
+  .tip-card { background: var(--tip); }
+  .tip-card p { margin: 0; }
+  .tip-card + .tip-card { margin-top: 0; }
+  .empty { text-align: center; color: var(--muted); padding: 30px 0; }
+  .note-box {
+    background: #fff7ed;
+    border-left: 4px solid #f97316;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 0.95rem;
+  }
+  table.cmp { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+  table.cmp th { background: #d1fae5; color: var(--primary-dark); text-align: left; }
+  table.cmp th, table.cmp td { border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; }
+  table.cmp tr:nth-child(even) td { background: #f8fafc; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0; }
+  .flow .step {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: var(--primary-dark);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .flow .arr { color: var(--accent); font-weight: 700; }
+  .why-box {
+    background: #eff6ff;
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-size: 0.95rem;
+  }
+  details.terms {
+    margin-top: 14px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: #f9fafb;
+  }
+  details.terms summary { cursor: pointer; font-weight: 700; color: var(--primary-dark); }
+  details.terms ul { margin: 10px 0 2px 18px; }
+  details.terms li { margin-bottom: 4px; font-size: 0.93rem; }
+  .video-group-title {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin: 22px 0 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .video-group-title h2 { margin: 0; font-size: 1.1rem; }
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+  }
+  .video-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .video-thumb {
+    position: relative;
+    cursor: pointer;
+    background: #0f172a;
+    aspect-ratio: 16 / 9;
+    border: none;
+    padding: 0;
+    width: 100%;
+    display: block;
+  }
+  .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .play-tri {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 0;
+    height: 0;
+    border-left: 22px solid rgba(255,255,255,0.95);
+    border-top: 13px solid transparent;
+    border-bottom: 13px solid transparent;
+    filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4));
+  }
+  .video-thumb:hover .play-tri { border-left-color: #38bdf8; }
+  .video-frame { width: 100%; height: 100%; border: 0; display: block; }
+  .video-info { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .video-info h3 { margin: 0; font-size: 0.98rem; line-height: 1.4; }
+  .video-info p { margin: 0; color: var(--muted); font-size: 0.88rem; flex: 1; }
+  .video-channel { font-size: 0.78rem; color: var(--primary); font-weight: 600; }
+  .video-note {
+    background: #eff6ff;
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 8px;
+  }
+  .tf-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tf-opt {
+    text-align: center;
+    padding: 14px;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: var(--text);
+    transition: 0.15s;
+  }
+  .tf-opt.true:hover:not(:disabled) { border-color: var(--good); background: #ecfdf5; }
+  .tf-opt.false:hover:not(:disabled) { border-color: var(--bad); background: #fef2f2; }
+  .tf-opt.correct { border-color: var(--good); background: #ecfdf5; }
+  .tf-opt.wrong { border-color: var(--bad); background: #fef2f2; }
+  .tf-opt:disabled { cursor: default; }
+  .multi-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    background: #fce7f3;
+    color: #9d174d;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-left: 6px;
+    font-weight: 700;
+  }
+  .passage-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin: 8px 0 14px;
+  }
+  .passage-box summary { cursor: pointer; font-weight: 700; color: var(--primary-dark); font-size: 0.92rem; }
+  .passage-text {
+    white-space: pre-line;
+    margin-top: 10px;
+    font-size: 0.94rem;
+    background: #ffffff;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .sample-box {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 10px 0;
+    font-size: 0.95rem;
+  }
+  .essay-item {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    background: #f9fafb;
+    font-size: 0.96rem;
+  }
+  .essay-item details { margin-top: 8px; }
+  .blank-hint { color: var(--muted); font-size: 0.9rem; }
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.5rem; }
+    .tf-options { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>English SBA Practice</h1>
+  <p>Grade 9 English SBA Material &bull; Grammar &amp; Writing &mdash; illustrated notes, videos, and practice questions</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-target="start">Start</button>
+  <button class="tab-btn" data-target="materi">Materials</button>
+  <button class="tab-btn" data-target="video">Videos</button>
+  <button class="tab-btn" data-target="latihan">MCQ Practice</button>
+  <button class="tab-btn" data-target="benarsalah">True / False</button>
+  <button class="tab-btn" data-target="essay">Writing Tasks</button>
+  <button class="tab-btn" data-target="tips">Tips &amp; Tricks</button>
+</nav>
+
+<main>
+
+  <section id="start" class="section active">
+    <div class="card">
+      <h2>Welcome!</h2>
+      <p>This site helps you prepare for the <strong>Grade 9 English SBA</strong> in a simple way. It covers the <strong>grammar topics</strong> (adjectival clauses, present perfect tense, regular and irregular verbs, subject&ndash;verb agreement, conjunctive adverbs, possessive nouns and possessive adjectives) and the <strong>writing topics</strong> (compare and contrast paragraphs, persuasive paragraphs, and how to use possessives, present perfect, and conjunctive adverbs in your writing). You also get <strong><span id="count-video"></span> learning videos</strong>, <strong><span id="count-pg"></span> practice questions</strong> (multiple choice and complex multiple choice), <strong><span id="count-tf"></span> true/false statements</strong>, and the five <strong>essay tasks</strong> from the SBA practice sheet with model answers.</p>
+      <p><strong>Recommended way to study:</strong></p>
+      <ol>
+        <li>Read the notes in the <em>Materials</em> tab &mdash; start with the topic you find hardest.</li>
+        <li>Still confused? Watch a relevant video in the <em>Videos</em> tab.</li>
+        <li>Try the questions in the <em>MCQ Practice</em> tab. Careful: some are <strong>complex multiple choice</strong> where you must choose <em>more than one</em> answer &mdash; tick all the correct options, then press <em>Check</em>.</li>
+        <li>Test yourself with the <em>True / False</em> statements &mdash; here you must be truly sure of the rule, not just guessing between options.</li>
+        <li>Open the <em>Writing Tasks</em> tab, write your answers in your notebook first, and only then open the model answers to compare.</li>
+        <li>After every answer, read the explanation &mdash; even when you got it right. If you keep making the same mistake, open the <em>Tips &amp; Tricks</em> tab.</li>
+      </ol>
+    </div>
+
+    <div class="topic-grid">
+      <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/12c44fe85aee.jpg" alt="Open English grammar reference book">
+        <h3>Adjectival Clauses</h3>
+        <p>Restrictive vs non-restrictive clauses: commas or no commas, that or which, who / whose / where.</p>
+        <div class="btn-row">
+          <button class="btn" data-goto="clause">MCQ Practice</button>
+          <button class="btn secondary" data-tf-goto="clause">True/False</button>
+        </div>
+      </div>
+      <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fac4e0cfa184.jpg" alt="English grammar textbook with notebook on a desk">
+        <h3>Present Perfect Tense</h3>
+        <p>have/has + V3, since vs for, already / yet / just / ever / never, and the classic SBA traps.</p>
+        <div class="btn-row">
+          <button class="btn" data-goto="pperfect">MCQ Practice</button>
+          <button class="btn secondary" data-tf-goto="pperfect">True/False</button>
+        </div>
+      </div>
+      <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/25544e06dd1e.jpg" alt="Stack of colorful reference books">
+        <h3>Regular &amp; Irregular Verbs</h3>
+        <p>The three verb forms V1, V2, V3, the AAA / ABB / ABC / ABA patterns, and regular vs irregular verbs.</p>
+        <div class="btn-row">
+          <button class="btn" data-goto="verbs">MCQ Practice</button>
+          <button class="btn secondary" data-tf-goto="verbs">True/False</button>
+        </div>
+      </div>
+      <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/20a6052d117a.jpeg" alt="Teacher explaining a lesson in a classroom">
+        <h3>Subject&ndash;Verb Agreement</h3>
+        <p>Singular and plural subjects, each / every, neither...nor, there is / there are, and tricky subjects.</p>
+        <div class="btn-row">
+          <button class="btn" data-goto="agreement">MCQ Practice</button>
+          <button class="btn secondary" data-tf-goto="agreement">True/False</button>
+        </div>
+      </div>
+      <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3fee97b8a275.jpg" alt="Hand writing with a pencil on lined paper">
+        <h3>Conjunctive Adverbs</h3>
+        <p>however, therefore, furthermore, meanwhile &mdash; and the famous semicolon&ndash;comma sandwich.</p>
+        <div class="btn-row">
+          <button class="btn" data-goto="conj">MCQ Practice</button>
+          <button class="btn secondary" data-tf-goto="conj">True/False</button>
+        </div>
+      </div>
+      <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/eda634e39cdb.jpg" alt="Student writing notes during an English lesson">
+        <h3>Possessive Nouns &amp; Adjectives</h3>
+        <p>'s vs s', joint vs separate ownership, children's toys, and my / your / his / her / its / our / their.</p>
+        <div class="btn-row">
+          <button class="btn" data-goto="poss">MCQ Practice</button>
+          <button class="btn secondary" data-tf-goto="poss">True/False</button>
+        </div>
+      </div>
+      <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3da45f3eed6d.png" alt="Student planning a written paragraph">
+        <h3>Writing: Paragraphs</h3>
+        <p>Compare-and-contrast and persuasive paragraphs, signal words, and the OREO plan.</p>
+        <div class="btn-row">
+          <button class="btn" data-goto="writing">MCQ Practice</button>
+          <button class="btn secondary" data-tf-goto="writing">True/False</button>
+        </div>
+      </div>
+      <div class="topic-card">
+        <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/93e0345296ad.jpeg" alt="Students reading books together">
+        <h3>Reading Comprehension</h3>
+        <p>Two SBA reading passages &mdash; Wangari Maathai and Adrian's competition story &mdash; with 10 questions.</p>
+        <div class="btn-row">
+          <button class="btn" data-goto="reading">MCQ Practice</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="materi" class="section">
+    <div class="card">
+      <h2>1. Restrictive and Non-Restrictive Adjectival Clauses</h2>
+      <p>An <strong>adjectival clause</strong> (also called a <strong>relative clause</strong>) is a group of words with its own subject and verb that describes a noun &mdash; like a camera zooming in on exactly which person or thing we mean. It usually starts with a <strong>relative pronoun</strong>: <em>who, whom, whose, which, that, where, when</em>. The noun it describes is called the <strong>antecedent</strong>.</p>
+
+      <h3>1.1 The relative pronouns and their jobs</h3>
+      <table class="cmp">
+        <tr><th>Relative pronoun</th><th>Used for</th><th>Example</th></tr>
+        <tr><td><strong>who</strong></td><td>People (as the subject)</td><td>The girl <em>who sits next to me</em> is my cousin.</td></tr>
+        <tr><td><strong>whom</strong></td><td>People (as the object, formal)</td><td>The teacher <em>whom we interviewed</em> was friendly.</td></tr>
+        <tr><td><strong>whose</strong></td><td>Possession</td><td>The student <em>whose bag was stolen</em> reported it.</td></tr>
+        <tr><td><strong>which</strong></td><td>Things and animals</td><td>The device <em>which uses solar energy</em> is cheap.</td></tr>
+        <tr><td><strong>that</strong></td><td>People or things &mdash; restrictive clauses only</td><td>The book <em>that I borrowed</em> is interesting.</td></tr>
+        <tr><td><strong>where</strong></td><td>Places</td><td>This is the school <em>where my father teaches</em>.</td></tr>
+        <tr><td><strong>when</strong></td><td>Time</td><td>I remember the day <em>when we first met</em>.</td></tr>
+      </table>
+
+      <h3>1.2 Restrictive vs non-restrictive: the big difference</h3>
+      <table class="cmp">
+        <tr><th></th><th>Restrictive (defining)</th><th>Non-restrictive (non-defining)</th></tr>
+        <tr><td><strong>Job</strong></td><td>Gives information you <strong>need</strong> to identify the noun</td><td>Gives <strong>extra</strong> information; the noun is already clear</td></tr>
+        <tr><td><strong>Punctuation</strong></td><td>No commas</td><td>Between two commas (or one comma if it ends the sentence)</td></tr>
+        <tr><td><strong>Pronouns</strong></td><td>who / which / <strong>that</strong></td><td>who / which only &mdash; <strong>never "that"</strong></td></tr>
+        <tr><td><strong>Removal test</strong></td><td>Cannot be removed &mdash; the meaning changes</td><td>Can be removed &mdash; the sentence still makes sense</td></tr>
+        <tr><td><strong>Example</strong></td><td>Students <em>who participate in extracurricular activities</em> can develop leadership skills.</td><td>My mother<em>, who works at a hospital,</em> enjoys reading novels.</td></tr>
+      </table>
+      <p>Compare the two examples above. In the first sentence, the clause answers the question <em>which students?</em> &mdash; only those who participate. In the second sentence, you already know exactly who "my mother" is, so the clause just adds bonus information about her.</p>
+      <div class="flow">
+        <span class="step">Restrictive = Restricts = narrows down which one</span>
+        <span class="arr">&rarr;</span>
+        <span class="step">no commas, "that" allowed</span>
+      </div>
+      <div class="flow">
+        <span class="step">Non-restrictive = Non-essential = bonus info</span>
+        <span class="arr">&rarr;</span>
+        <span class="step">commas, "that" forbidden</span>
+      </div>
+      <div class="why-box">Proper nouns (Mount Fuji, Albert Einstein, the Eiffel Tower, your English teacher's name) usually take a <strong>non-restrictive</strong> clause, because the noun is already unique &mdash; there is only one Mount Fuji, so "which is located in Japan" is extra information. That is why exam sentences like <em>Mount Fuji, which is located in Japan, attracts many tourists</em> are non-restrictive.</div>
+
+      <h3>1.3 Common traps in the SBA</h3>
+      <ul>
+        <li><strong>Never use "that" after a comma.</strong> Wrong: <em>My mother, that works at a hospital, ...</em> &rarr; Right: <em>My mother, who works at a hospital, ...</em></li>
+        <li><strong>Do not put commas around essential information.</strong> Wrong: <em>The students, who wear uniforms, must line up.</em> (this means ALL students wear uniforms) &mdash; if you mean only some students, write it without commas.</li>
+        <li><strong>Don't repeat the object.</strong> Wrong: <em>The book that I borrowed it ...</em> &rarr; Right: <em>The book that I borrowed ...</em></li>
+        <li><strong>Whose shows possession,</strong> not who's. <em>The woman whose car was stolen</em> (the car belongs to her).</li>
+      </ul>
+
+      <details class="terms">
+        <summary>Mini glossary of adjectival clauses (click to open)</summary>
+        <ul>
+          <li><strong>Adjectival / relative clause</strong> &mdash; a clause that describes a noun.</li>
+          <li><strong>Antecedent</strong> &mdash; the noun that the clause describes.</li>
+          <li><strong>Restrictive (defining)</strong> &mdash; essential information, no commas.</li>
+          <li><strong>Non-restrictive (non-defining)</strong> &mdash; extra information, between commas.</li>
+          <li><strong>Relative pronoun</strong> &mdash; who, whom, whose, which, that, where, when.</li>
+          <li><strong>Comma pair</strong> &mdash; the two commas that "hug" a non-restrictive clause in the middle of a sentence.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>2. Present Perfect Tense</h2>
+      <p>The present perfect tense is a <strong>bridge between the past and now</strong>. The action started in the past, but its result, effect, or connection is still felt in the present. Imagine a timeline:</p>
+      <div class="flow">
+        <span class="step">PAST</span><span class="arr">&rarr;</span>
+        <span class="step">the action happened / started</span><span class="arr">&rarr;</span>
+        <span class="step">NOW &mdash; result or connection is still true</span>
+      </div>
+
+      <h3>2.1 The form: have / has + V3 (past participle)</h3>
+      <table class="cmp">
+        <tr><th>Subject</th><th>Helper</th><th>Example</th></tr>
+        <tr><td>I / You / We / They</td><td><strong>have</strong> + V3</td><td>They <strong>have participated</strong> in several competitions this year.</td></tr>
+        <tr><td>He / She / It (or one name)</td><td><strong>has</strong> + V3</td><td>She <strong>has written</strong> three articles for the school magazine.</td></tr>
+        <tr><td>Negative</td><td>have/has + <strong>not</strong> + V3</td><td>He <strong>has not (hasn't) submitted</strong> his project yet.</td></tr>
+        <tr><td>Question</td><td><strong>Have/Has</strong> + subject + V3?</td><td><strong>Has</strong> your brother <strong>submitted</strong> his science project yet?</td></tr>
+      </table>
+
+      <h3>2.2 When do we use it? (four main uses)</h3>
+      <ol>
+        <li><strong>Life experience</strong> (with <em>ever / never</em>): "She <strong>has visited</strong> Bali three times." / "I have <strong>never eaten</strong> sushi."</li>
+        <li><strong>Started in the past and still continues</strong> (with <em>since / for</em>): "He <strong>has lived</strong> in Bangka <strong>since 2019</strong>." (and he still lives there)</li>
+        <li><strong>Recently finished with a result now</strong> (with <em>just / already / yet</em>): "I <strong>have finished</strong> my homework, so I can play now."</li>
+        <li><strong>In an unfinished time period</strong> (with <em>this year, today, so far</em>): "We <strong>have read</strong> five books <strong>this year</strong>." (the year is not over)</li>
+      </ol>
+
+      <h3>2.3 Signal words to watch for</h3>
+      <table class="cmp">
+        <tr><th>Signal word</th><th>Meaning / use</th><th>Example</th></tr>
+        <tr><td><strong>already</strong></td><td>sooner than expected (positive sentences)</td><td>I have <strong>already</strong> finished my homework.</td></tr>
+        <tr><td><strong>yet</strong></td><td>not finished until now (negatives &amp; questions)</td><td>She hasn't submitted her essay <strong>yet</strong>.</td></tr>
+        <tr><td><strong>just</strong></td><td>a very short time ago</td><td>The bell has <strong>just</strong> rung.</td></tr>
+        <tr><td><strong>ever / never</strong></td><td>in your whole life (experience)</td><td>Have you <strong>ever</strong> seen a rainbow? / I have <strong>never</strong> been to London.</td></tr>
+        <tr><td><strong>since</strong></td><td>a point in time when it started</td><td>He has studied English <strong>since 2022</strong>.</td></tr>
+        <tr><td><strong>for</strong></td><td>a length of time</td><td>He has studied English <strong>for five years</strong>.</td></tr>
+        <tr><td><strong>so far / recently / this year</strong></td><td>unfinished time periods</td><td>Three students have joined the club <strong>so far</strong>.</td></tr>
+      </table>
+
+      <h3>2.4 since vs for &mdash; the classic SBA trap</h3>
+      <table class="cmp">
+        <tr><th></th><th>since</th><th>for</th></tr>
+        <tr><td><strong>Followed by</strong></td><td>a <strong>point</strong> in time (when it started)</td><td>a <strong>duration</strong> (how long)</td></tr>
+        <tr><td><strong>Examples</strong></td><td>since 2020, since Monday, since last month, since I was a child</td><td>for five years, for two hours, for a long time</td></tr>
+      </table>
+      <div class="note-box">Wrong: <em>He has lived in Bangka <strong>since five years</strong>.</em> &rarr; Right: <em>He has lived in Bangka <strong>for five years</strong>.</em> ("five years" is a duration, not a starting point.)</div>
+
+      <h3>2.5 The four most common errors (and how to fix them)</h3>
+      <table class="cmp">
+        <tr><th>Wrong</th><th>Right</th><th>Why</th></tr>
+        <tr><td>She has <strong>wrote</strong> three articles.</td><td>She has <strong>written</strong> three articles.</td><td>have/has needs V3 (past participle), not V2 (past simple)</td></tr>
+        <tr><td>He <strong>have</strong> completed his homework.</td><td>He <strong>has</strong> completed his homework.</td><td>he / she / it &rarr; has</td></tr>
+        <tr><td>I <strong>have seen</strong> that movie <strong>yesterday</strong>.</td><td>I <strong>saw</strong> that movie yesterday.</td><td>"yesterday" is finished time &rarr; past simple, not present perfect</td></tr>
+        <tr><td>The researchers have <strong>discover</strong> a new solution.</td><td>They have <strong>discovered</strong> a new solution.</td><td>after have/has, always V3</td></tr>
+      </table>
+
+      <details class="terms">
+        <summary>Mini glossary of the present perfect (click to open)</summary>
+        <ul>
+          <li><strong>Past participle (V3)</strong> &mdash; the third verb form: written, driven, bought, finished.</li>
+          <li><strong>Helper / auxiliary</strong> &mdash; have or has, which changes with the subject.</li>
+          <li><strong>Unfinished time</strong> &mdash; a period (this year, today) that is still going on.</li>
+          <li><strong>Signal word</strong> &mdash; a word like already, yet, since that hints you need the present perfect.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>3. Regular and Irregular Verbs (V1, V2, V3)</h2>
+      <p>Every English verb has three main forms. Your SBA material calls them <strong>V1, V2, and V3</strong>:</p>
+      <table class="cmp">
+        <tr><th>Form</th><th>Name</th><th>Where it is used</th><th>Example (write)</th></tr>
+        <tr><td><strong>V1</strong></td><td>Base form</td><td>Present tense, after <em>to</em>, after do/does</td><td>I <strong>write</strong> a diary every day.</td></tr>
+        <tr><td><strong>V2</strong></td><td>Past simple</td><td>Finished past events (yesterday, last week)</td><td>I <strong>wrote</strong> a letter yesterday.</td></tr>
+        <tr><td><strong>V3</strong></td><td>Past participle</td><td>Perfect tenses (have/has + V3) and passive voice</td><td>I <strong>have written</strong> three articles.</td></tr>
+      </table>
+
+      <h3>3.1 Regular verbs: just add -ed</h3>
+      <p>A <strong>regular verb</strong> forms V2 and V3 by adding <strong>-ed</strong> to V1. V2 and V3 always look the same:</p>
+      <ul>
+        <li>walk &rarr; walked &rarr; walked &nbsp;&bull;&nbsp; play &rarr; played &rarr; played &nbsp;&bull;&nbsp; finish &rarr; finished &rarr; finished &nbsp;&bull;&nbsp; organize &rarr; organized &rarr; organized</li>
+        <li>Spelling notes: <em>study &rarr; studied</em> (consonant + y &rarr; -ied), <em>use &rarr; used</em> (already ends in e, just add -d), <em>stop &rarr; stopped</em> (double the last consonant after a short vowel).</li>
+      </ul>
+
+      <h3>3.2 Irregular verbs: learn them in families</h3>
+      <p>An <strong>irregular verb</strong> does not follow the -ed rule. Instead of memorizing a random list, group them into four families:</p>
+      <table class="cmp">
+        <tr><th>Family</th><th>Pattern</th><th>Examples</th></tr>
+        <tr><td><strong>AAA</strong></td><td>All three forms the same</td><td>cut&ndash;cut&ndash;cut, put&ndash;put&ndash;put, hit&ndash;hit&ndash;hit, read&ndash;read&ndash;read (but the sound changes!)</td></tr>
+        <tr><td><strong>ABB</strong></td><td>V2 = V3</td><td>buy&ndash;bought&ndash;bought, find&ndash;found&ndash;found, make&ndash;made&ndash;made, have&ndash;had&ndash;had, keep&ndash;kept&ndash;kept, bring&ndash;brought&ndash;brought</td></tr>
+        <tr><td><strong>ABC</strong></td><td>All three different</td><td>write&ndash;wrote&ndash;written, go&ndash;went&ndash;gone, see&ndash;saw&ndash;seen, eat&ndash;ate&ndash;eaten, drive&ndash;drove&ndash;driven, take&ndash;took&ndash;taken, give&ndash;gave&ndash;given, sing&ndash;sang&ndash;sung</td></tr>
+        <tr><td><strong>ABA</strong></td><td>V1 = V3</td><td>come&ndash;came&ndash;come, become&ndash;became&ndash;become, run&ndash;ran&ndash;run</td></tr>
+      </table>
+
+      <h3>3.3 The verbs you must know for the SBA</h3>
+      <table class="cmp">
+        <tr><th>V1 (base)</th><th>V2 (past)</th><th>V3 (participle)</th><th>Regular or irregular?</th></tr>
+        <tr><td>write</td><td>wrote</td><td>written</td><td>Irregular (ABC)</td></tr>
+        <tr><td>go</td><td>went</td><td>gone</td><td>Irregular (ABC)</td></tr>
+        <tr><td>see</td><td>saw</td><td>seen</td><td>Irregular (ABC)</td></tr>
+        <tr><td>eat</td><td>ate</td><td>eaten</td><td>Irregular (ABC)</td></tr>
+        <tr><td>drive</td><td>drove</td><td>driven</td><td>Irregular (ABC)</td></tr>
+        <tr><td>take</td><td>took</td><td>taken</td><td>Irregular (ABC)</td></tr>
+        <tr><td>buy</td><td>bought</td><td>bought</td><td>Irregular (ABB)</td></tr>
+        <tr><td>make</td><td>made</td><td>made</td><td>Irregular (ABB)</td></tr>
+        <tr><td>find</td><td>found</td><td>found</td><td>Irregular (ABB)</td></tr>
+        <tr><td>have</td><td>had</td><td>had</td><td>Irregular (ABB)</td></tr>
+        <tr><td>come</td><td>came</td><td>come</td><td>Irregular (ABA)</td></tr>
+        <tr><td>cut</td><td>cut</td><td>cut</td><td>Irregular (AAA)</td></tr>
+        <tr><td>study</td><td>studied</td><td>studied</td><td>Regular</td></tr>
+        <tr><td>finish</td><td>finished</td><td>finished</td><td>Regular</td></tr>
+        <tr><td>organize</td><td>organized</td><td>organized</td><td>Regular</td></tr>
+        <tr><td>discover</td><td>discovered</td><td>discovered</td><td>Regular</td></tr>
+      </table>
+      <div class="why-box">Why does this matter? Because the <strong>present perfect always uses V3</strong>. When an exam shows <em>She has wrote / has went / has drove</em>, those are traps: the correct forms are <strong>has written, has gone, has driven</strong>. Also remember: in complex multiple choice, "irregular verb in the present perfect" means the V3 itself is irregular &mdash; <em>has driven</em> and <em>has bought</em> are irregular, but <em>has finished</em> and <em>has organized</em> are regular.</div>
+    </div>
+
+    <div class="card">
+      <h2>4. Subject&ndash;Verb Agreement</h2>
+      <p>Subject&ndash;verb agreement means the verb must match its subject: a <strong>singular subject takes a singular verb</strong> and a <strong>plural subject takes a plural verb</strong>. In English this shows up as the -s ending in the present tense and in <em>is/are, was/were, has/have</em>:</p>
+      <div class="flow">
+        <span class="step">She writes.</span><span class="arr">&bull;</span>
+        <span class="step">They write.</span><span class="arr">&bull;</span>
+        <span class="step">He has.</span><span class="arr">&bull;</span>
+        <span class="step">They have.</span><span class="arr">&bull;</span>
+        <span class="step">The list is.</span><span class="arr">&bull;</span>
+        <span class="step">The lists are.</span>
+      </div>
+
+      <h3>4.1 The rules that exams love to test</h3>
+      <table class="cmp">
+        <tr><th>Rule</th><th>Example</th></tr>
+        <tr><td><strong>1. Words between the subject and verb do not count.</strong> Cross out prepositional phrases to find the real subject.</td><td>The <strong>list</strong> <em>of important dates</em> <strong>is</strong> on the wall. (list = singular, not "dates")</td></tr>
+        <tr><td><strong>2. each, every, everyone, everybody, somebody, nobody, either, neither &rarr; always singular.</strong></td><td><strong>Each</strong> of the students <strong>has</strong> a dictionary. <strong>Everyone</strong> in the class <strong>has</strong> finished the task.</td></tr>
+        <tr><td><strong>3. Two subjects joined by "and" &rarr; plural.</strong></td><td>Sarah and Tom <strong>are</strong> in the same class.</td></tr>
+        <tr><td><strong>4. either...or / neither...nor &rarr; agree with the NEAREST subject.</strong></td><td>Neither the students nor the teacher <strong>is</strong> late. / Neither the teacher nor the students <strong>are</strong> late.</td></tr>
+        <tr><td><strong>5. Uncountable nouns &rarr; singular.</strong> (water, homework, information, news, mathematics)</td><td><strong>Mathematics is</strong> my favorite subject. Her <strong>homework is</strong> difficult.</td></tr>
+        <tr><td><strong>6. There is / There are</strong> &mdash; the verb follows the noun that comes after it.</td><td>There <strong>is</strong> a pen on the desk. / There <strong>are</strong> many new books on the shelf.</td></tr>
+        <tr><td><strong>7. Collective nouns</strong> (team, class, family, band) are usually singular.</td><td>Our team <strong>plays</strong> every Saturday.</td></tr>
+        <tr><td><strong>8. Indefinite pronouns like all, some, most</strong> depend on the noun after them.</td><td>Some of the water <strong>is</strong> dirty. / Some of the students <strong>are</strong> here.</td></tr>
+      </table>
+
+      <h3>4.2 Fix the SBA sentences (error correction practice)</h3>
+      <ul>
+        <li><em>My classmates <strong>has</strong> finished their English assignments.</em> &rarr; "classmates" is plural &rarr; <strong>have</strong> finished.</li>
+        <li><em>She <strong>have</strong> never visited Singapore.</em> &rarr; "she" is singular &rarr; she <strong>has</strong> never visited.</li>
+        <li><em>There <strong>is</strong> many books on the shelf.</em> &rarr; "books" is plural &rarr; There <strong>are</strong> many books.</li>
+        <li><em>Everyone <strong>have</strong> brought their own lunch.</em> &rarr; "everyone" is singular &rarr; Everyone <strong>has</strong> brought.</li>
+      </ul>
+      <div class="note-box"><strong>Exam trick:</strong> read the sentence and ask "WHO is the real subject?" Ignore the words that sit between the subject and the verb. Then check: singular &rarr; verb with -s / is / was / has, plural &rarr; base verb / are / were / have.</div>
+    </div>
+
+    <div class="card">
+      <h2>5. Conjunctive Adverbs</h2>
+      <p>A <strong>conjunctive adverb</strong> is a word that connects two complete ideas <em>and</em> shows the relationship between them: contrast, result, addition, time, and so on. Common ones: <em>however, therefore, furthermore, moreover, meanwhile, nevertheless, consequently, otherwise, instead, then, still</em>.</p>
+
+      <h3>5.1 Meaning groups</h3>
+      <table class="cmp">
+        <tr><th>Relationship</th><th>Conjunctive adverbs</th><th>Example</th></tr>
+        <tr><td><strong>Contrast</strong></td><td>however, nevertheless, on the other hand, still, instead</td><td>It was raining heavily; <strong>however</strong>, the students continued playing football.</td></tr>
+        <tr><td><strong>Result / effect</strong></td><td>therefore, consequently, as a result, thus</td><td>Sarah studied hard for the examination; <strong>therefore</strong>, she received an excellent score.</td></tr>
+        <tr><td><strong>Addition</strong></td><td>furthermore, moreover, in addition, besides</td><td>Reading books improves vocabulary; <strong>furthermore</strong>, it develops critical thinking skills.</td></tr>
+        <tr><td><strong>Time / sequence</strong></td><td>meanwhile, then, subsequently, finally, afterward</td><td>The students were preparing their presentation; <strong>meanwhile</strong>, the teacher was checking their assignments.</td></tr>
+        <tr><td><strong>Negative condition</strong></td><td>otherwise</td><td>Submit your homework on time; <strong>otherwise</strong>, you will lose marks.</td></tr>
+      </table>
+
+      <h3>5.2 Punctuation: the semicolon&ndash;comma sandwich</h3>
+      <p>A conjunctive adverb is <strong>not</strong> a conjunction like <em>but, so, and</em>. It is an adverb, so it needs special punctuation when it joins two complete sentences:</p>
+      <table class="cmp">
+        <tr><th>Pattern</th><th>Example</th><th>Correct?</th></tr>
+        <tr><td>Clause 1 <strong>;</strong> adverb<strong>,</strong> clause 2.</td><td>It was raining heavily<strong>; however,</strong> the students continued playing football.</td><td>Correct &mdash; the classic sandwich</td></tr>
+        <tr><td>Clause 1<strong>.</strong> Adverb<strong>,</strong> clause 2.</td><td>It was raining heavily<strong>. However,</strong> the students continued playing football.</td><td>Correct &mdash; new sentence</td></tr>
+        <tr><td>Clause 1<strong>,</strong> adverb clause 2.</td><td>It was raining heavily<strong>, however</strong> the students continued playing football.</td><td><strong>Wrong</strong> &mdash; this is a comma splice</td></tr>
+      </table>
+      <p>Compare with coordinating conjunctions, which join with just a comma: <em>It was raining heavily<strong>, but</strong> the students continued playing football.</em> (no semicolon needed, because "but" is a real conjunction).</p>
+
+      <h3>5.3 How the SBA tests them</h3>
+      <ul>
+        <li><strong>Combine two sentences</strong> with the adverb given in brackets &mdash; check the punctuation!</li>
+        <li><strong>Choose the best adverb</strong> for the relationship: cause and effect &rarr; <em>therefore</em>; adding a similar idea &rarr; <em>furthermore</em>; opposite idea &rarr; <em>however</em>; things happening at the same time &rarr; <em>meanwhile</em>.</li>
+        <li><strong>Error correction:</strong> a comma alone before <em>however / therefore / moreover</em> is wrong.</li>
+      </ul>
+      <div class="note-box"><strong>Memory trick:</strong> picture the adverb lying in a sandwich &mdash; semicolon bread before it, comma bread after it: <strong>; however,</strong></div>
+    </div>
+
+    <div class="card">
+      <h2>6. Possessive Nouns</h2>
+      <p>A <strong>possessive noun</strong> shows ownership or belonging using an apostrophe (<strong>'</strong>). It answers the question <em>whose?</em> &mdash; "the bag of the girl" becomes <strong>the girl's bag</strong>.</p>
+
+      <h3>6.1 The four rules</h3>
+      <table class="cmp">
+        <tr><th>Rule</th><th>How</th><th>Example</th></tr>
+        <tr><td><strong>1. Singular noun</strong></td><td>add <strong>'s</strong></td><td>the girl's bag, Kevin's notebook, my teacher's car</td></tr>
+        <tr><td><strong>2. Plural noun ending in -s</strong></td><td>add only <strong>'</strong> (after the s)</td><td>the students' desks, the boys' bags, the teachers' room</td></tr>
+        <tr><td><strong>3. Irregular plural not ending in -s</strong></td><td>add <strong>'s</strong></td><td>the children's toys, the men's shoes, the women's team</td></tr>
+        <tr><td><strong>4. Compound names / organizations</strong></td><td>'s on the last word</td><td>her sister-in-law's shop, the Student Council's program</td></tr>
+      </table>
+
+      <h3>6.2 Joint vs separate ownership (the trickiest rule)</h3>
+      <table class="cmp">
+        <tr><th>Situation</th><th>Rule</th><th>Example</th></tr>
+        <tr><td><strong>Joint ownership</strong> &mdash; two people share ONE thing</td><td>'s only on the <strong>last</strong> name</td><td>Mrs. Amanda and Mr. Robert<strong>'s</strong> classroom (they share one classroom)</td></tr>
+        <tr><td><strong>Separate ownership</strong> &mdash; each person owns a different thing</td><td>'s on <strong>both</strong> names</td><td>Kevin<strong>'s</strong> and Daniel<strong>'s</strong> notebooks (each has his own notebook)</td></tr>
+      </table>
+      <p>Notice the clue in the sentence: <em>"They own different notebooks"</em> &rarr; separate &rarr; both names take 's. <em>"They share the same classroom"</em> &rarr; joint &rarr; only the last name takes 's.</p>
+
+      <h3>6.3 From the SBA essay task</h3>
+      <ul>
+        <li>The notebooks belong to Kevin and Daniel (different notebooks) &rarr; <strong>Kevin's and Daniel's notebooks</strong> are on the desk.</li>
+        <li>The classroom belongs to Mrs. Amanda and Mr. Robert (shared) &rarr; <strong>Mrs. Amanda and Mr. Robert's classroom</strong> is on the second floor.</li>
+        <li>The toys belong to the children &rarr; <strong>The children's toys</strong> are all over the room. (irregular plural &rarr; 's, never childrens')</li>
+        <li>The project belongs to Lisa and her sister (they worked together) &rarr; <strong>Lisa and her sister's project</strong> won the competition.</li>
+      </ul>
+      <div class="note-box"><strong>Never double up:</strong> do not use 's together with "of" for the same owner. Wrong: <em>the children's of toys</em>. Just choose one form: <em>the children's toys</em> or <em>the toys of the children</em>.</div>
+    </div>
+
+    <div class="card">
+      <h2>7. Possessive Adjectives</h2>
+      <p>A <strong>possessive adjective</strong> comes <strong>before a noun</strong> and shows who owns it: <em>my, your, his, her, its, our, their</em>. It does the same job as a possessive noun, but it is a different kind of word.</p>
+
+      <h3>7.1 The full family: pronoun &rarr; possessive adjective &rarr; possessive pronoun</h3>
+      <table class="cmp">
+        <tr><th>Subject pronoun</th><th>Possessive adjective (before a noun)</th><th>Possessive pronoun (stands alone)</th></tr>
+        <tr><td>I</td><td><strong>my</strong> locker</td><td>The red locker is <strong>mine</strong>.</td></tr>
+        <tr><td>you</td><td><strong>your</strong> locker</td><td>The red locker is <strong>yours</strong>.</td></tr>
+        <tr><td>he</td><td><strong>his</strong> locker</td><td>The red locker is <strong>his</strong>.</td></tr>
+        <tr><td>she</td><td><strong>her</strong> locker</td><td>The red locker is <strong>hers</strong>.</td></tr>
+        <tr><td>it</td><td><strong>its</strong> tail</td><td>(rare as a pronoun)</td></tr>
+        <tr><td>we</td><td><strong>our</strong> classroom</td><td>The classroom is <strong>ours</strong>.</td></tr>
+        <tr><td>they</td><td><strong>their</strong> toys</td><td>The toys are <strong>theirs</strong>.</td></tr>
+      </table>
+
+      <h3>7.2 Rules to remember</h3>
+      <ul>
+        <li>A possessive adjective is always followed by a noun: <strong>my</strong> book, <strong>her</strong> idea, <strong>their</strong> school.</li>
+        <li>It agrees with the <strong>owner</strong>, not with the thing owned: <em>he has <strong>his</strong> books</em> (many books, but still "his").</li>
+        <li><strong>its vs it's</strong>: <em>its</em> (no apostrophe) shows possession &mdash; "The dog wagged <strong>its</strong> tail." <em>it's</em> (with apostrophe) is short for <em>it is / it has</em> &mdash; "<strong>It's</strong> raining."</li>
+        <li><strong>hers, yours, ours, theirs</strong> never take an apostrophe. Wrong: <em>her's</em>. Right: <em>hers</em>.</li>
+      </ul>
+
+      <h3>7.3 Possessive noun or possessive adjective?</h3>
+      <p>Both show ownership &mdash; they often replace each other:</p>
+      <div class="flow">
+        <span class="step">the boy's bag (possessive noun)</span>
+        <span class="arr">&harr;</span>
+        <span class="step">his bag (possessive adjective)</span>
+      </div>
+      <div class="flow">
+        <span class="step">the children's toys</span>
+        <span class="arr">&harr;</span>
+        <span class="step">their toys</span>
+      </div>
+      <div class="why-box">In the SBA writing task you may be asked to rewrite information using possessives. Read the owner carefully: one owner &rarr; 's; plural owner ending in -s &rarr; s'; irregular plural &rarr; 's. Then decide if the sentence sounds better with a possessive noun (<em>the children's toys</em>) or a possessive adjective (<em>their toys</em>).</div>
+    </div>
+
+    <div class="card">
+      <h2>8. Writing: Compare and Contrast Paragraph</h2>
+      <p>A <strong>compare and contrast paragraph</strong> explains how two things are <strong>similar</strong> (compare) and/or <strong>different</strong> (contrast): two schools, two hobbies, two characters in a story, two cities. Your job is not just to list facts &mdash; it is to show the reader clearly what is alike and what is not.</p>
+
+      <h3>8.1 Structure of a good paragraph</h3>
+      <ol>
+        <li><strong>Topic sentence</strong> &mdash; name both subjects and announce the comparison. "My old school and my new school are different in several ways."</li>
+        <li><strong>Similarities</strong> &mdash; what both have in common, with signals like <em>both, similarly, likewise, also</em>.</li>
+        <li><strong>Differences</strong> &mdash; what separates them, with signals like <em>however, in contrast, on the other hand, while, whereas</em>.</li>
+        <li><strong>Concluding sentence</strong> &mdash; restate the main likeness or difference in one line.</li>
+      </ol>
+
+      <h3>8.2 Two ways to organize</h3>
+      <table class="cmp">
+        <tr><th>Method</th><th>How it works</th><th>Best for</th></tr>
+        <tr><td><strong>Block method</strong></td><td>Say everything about subject A first, then everything about subject B</td><td>Short paragraphs with few points</td></tr>
+        <tr><td><strong>Point-by-point method</strong></td><td>Take one aspect at a time (size, teachers, activities) and compare both subjects on it</td><td>Clear, balanced comparisons</td></tr>
+      </table>
+
+      <h3>8.3 Signal words</h3>
+      <table class="cmp">
+        <tr><th>Showing similarity</th><th>Showing difference</th></tr>
+        <tr><td>both, similarly, likewise, also, the same as, as...as, too, in the same way</td><td>however, in contrast, on the other hand, while, whereas, but, differ from, unlike, on the contrary</td></tr>
+      </table>
+
+      <h3>8.4 A model paragraph (signals in bold)</h3>
+      <div class="sample-box">
+        <strong>My old school and my new school are different in several ways, but both helped me grow.</strong> <strong>Both</strong> schools have experienced teachers and complete facilities. <strong>However</strong>, my old school was smaller, so everyone knew one another. <strong>In contrast</strong>, my new school is much bigger, and I have made many new friends there. <strong>While</strong> my old school started at 7:00 in the morning, my new school starts at 7:30, which gives me more time to prepare. <strong>Similarly</strong> in both schools, the teachers expect us to respect deadlines. Overall, each school has taught me something valuable in its own way.
+      </div>
+      <div class="note-box"><strong>Checklist before you submit:</strong> Did you name BOTH subjects in the topic sentence? Did you use at least two similarity signals and two contrast signals? Does every sentence talk about the comparison (not just one school)? Is there a closing sentence?</div>
+    </div>
+
+    <div class="card">
+      <h2>9. Writing: Persuasive Paragraph</h2>
+      <p>A <strong>persuasive paragraph</strong> tries to <strong>convince</strong> the reader to agree with your opinion or to take action: "Students should join extracurricular activities", "Our school needs longer recess", "Reading is better than scrolling your phone". In persuasive writing, an opinion is not enough &mdash; you must support it with reasons and evidence.</p>
+
+      <h3>9.1 The OREO plan</h3>
+      <div class="flow">
+        <span class="step"><strong>O</strong>pinion &mdash; state your position</span><span class="arr">&rarr;</span>
+        <span class="step"><strong>R</strong>easons &mdash; why you believe it</span><span class="arr">&rarr;</span>
+        <span class="step"><strong>E</strong>vidence / Examples &mdash; facts, experiences</span><span class="arr">&rarr;</span>
+        <span class="step"><strong>O</strong>pinion restated &mdash; end strongly</span>
+      </div>
+      <ul>
+        <li><strong>Opinion:</strong> "I believe every student should join at least one extracurricular activity."</li>
+        <li><strong>Reasons:</strong> "First, it builds teamwork and leadership skills. Second, it is a healthy way to spend free time."</li>
+        <li><strong>Evidence / Examples:</strong> "According to several studies, students active in organizations often manage their time better." / "For example, students in the school band learn discipline through daily practice."</li>
+        <li><strong>Opinion restated:</strong> "Therefore, extracurricular activities are not a waste of time &mdash; they are an essential part of education."</li>
+      </ul>
+
+      <h3>9.2 Persuasive language toolkit</h3>
+      <table class="cmp">
+        <tr><th>Tool</th><th>Words to use</th><th>Example</th></tr>
+        <tr><td><strong>Modal verbs</strong></td><td>should, must, have to, ought to</td><td>Students <strong>should</strong> read for fifteen minutes every day.</td></tr>
+        <tr><td><strong>Strong adjectives</strong></td><td>important, essential, beneficial, harmful, valuable</td><td>Exercise is <strong>essential</strong> for concentration.</td></tr>
+        <tr><td><strong>Fact markers</strong></td><td>According to..., Studies show that..., For example...</td><td><strong>According to</strong> our school nurse, students who sleep early get better grades.</td></tr>
+        <tr><td><strong>Connectors</strong></td><td>furthermore, therefore, in addition, however</td><td><strong>Furthermore</strong>, joining a club helps you make new friends.</td></tr>
+      </table>
+
+      <h3>9.3 A model paragraph (plan in bold)</h3>
+      <div class="sample-box">
+        <strong>I believe that every student should join at least one extracurricular activity.</strong> <strong>First</strong>, these activities develop skills that textbooks cannot teach, such as teamwork, leadership, and discipline. <strong>Furthermore</strong>, joining a club is an excellent way to make new friends and reduce stress after a long day of classes. <strong>According to several studies</strong>, students who are active in organizations often show better time-management skills than those who are not. <strong>Therefore, extracurricular activities are not a waste of time &mdash; they are an important part of every student's education.</strong>
+      </div>
+      <div class="note-box"><strong>Checklist before you submit:</strong> Is your opinion stated clearly at the start? Do you have at least two reasons? Did you add one fact, example, or experience as evidence? Did you end by restating your opinion? Did you use persuasive connectors (<em>furthermore, therefore</em>)?</div>
+    </div>
+
+    <div class="card">
+      <h2>10. Writing Clinic: Possessives, Present Perfect &amp; Conjunctive Adverbs in Paragraphs</h2>
+      <p>The SBA writing list also includes three grammar topics used <strong>inside your writing</strong>: possessive noun&ndash;adjective forms, the present perfect tense, and conjunctive adverbs. Here is how to make each one work in a paragraph.</p>
+
+      <h3>10.1 Possessive nouns and adjectives in writing</h3>
+      <ul>
+        <li>Use possessive <strong>nouns</strong> to show whose work or idea it is: <em>the students' essays, our teacher's feedback, Indonesia's rainforests</em>.</li>
+        <li>Use possessive <strong>adjectives</strong> to keep your sentences smooth: <em>our school, their arguments, her paragraph</em>.</li>
+        <li>In persuasive writing they add weight: <em>"Protecting <strong>our</strong> environment is every citizen's duty."</em></li>
+      </ul>
+
+      <h3>10.2 Present perfect in writing</h3>
+      <ul>
+        <li>Use it to describe <strong>results you can see now</strong>: <em>"Our class <strong>has started</strong> a reading program this semester."</em></li>
+        <li>Use it for <strong>experience and achievement</strong>: <em>"The students <strong>have written</strong> more than twenty book reviews so far."</em></li>
+        <li>Useful in persuasive conclusions: <em>"Many schools <strong>have proved</strong> that this program works."</em></li>
+      </ul>
+
+      <h3>10.3 Conjunctive adverbs in writing</h3>
+      <table class="cmp">
+        <tr><th>To...</th><th>Use</th><th>Example in a paragraph</th></tr>
+        <tr><td>add a similar point</td><td><strong>furthermore / moreover</strong></td><td>Students have read twenty books; <strong>furthermore</strong>, they have written short reviews of each title.</td></tr>
+        <tr><td>show an opposite point</td><td><strong>however / nevertheless</strong></td><td>Some people thought the program was useless; <strong>however</strong>, the results have proved otherwise.</td></tr>
+        <tr><td>show a consequence</td><td><strong>therefore / consequently</strong></td><td>Reading time has doubled; <strong>therefore</strong>, our school should continue the program.</td></tr>
+        <tr><td>show simultaneous actions</td><td><strong>meanwhile</strong></td><td>Students were reading in the library; <strong>meanwhile</strong>, teachers were preparing the next list.</td></tr>
+      </table>
+
+      <h3>10.4 A model paragraph using all three</h3>
+      <div class="sample-box">
+        <strong>Our class <em>(possessive adjective)</em> has started <em>(present perfect)</em> a reading program this semester. The students have read more than twenty books so far; furthermore, <em>(conjunctive adverb)</em> they have written short reviews of each title. Some people thought reading programs were a waste of time; however, the results have proved otherwise. Therefore, our school should continue the program, because every student's vocabulary <em>(possessive noun)</em> has grown.
+      </div>
+      <div class="why-box">Why does this matter for the SBA? Examiners look for correct <strong>have/has + V3</strong>, correct <strong>'s / s' / their</strong> forms, and correctly punctuated <strong>; however,</strong> structures in your paragraphs. Using them deliberately &mdash; and correctly &mdash; raises your writing score.</div>
+    </div>
+  </section>
+
+
+  <section id="video" class="section">
+    <div class="card">
+      <h2>Learning videos</h2>
+      <p>A hand-picked collection of videos that match the grammar and writing material on this site, grouped by skill. Click a thumbnail to play &mdash; the videos stream straight from YouTube, so you need an internet connection.</p>
+      <div class="video-note">All videos are in English. Their examples and animations are easy to follow, and watching one after reading the notes helps the rules stick.</div>
+    </div>
+    <div id="video-list"></div>
+  </section>
+
+
+  <section id="latihan" class="section">
+    <div class="filter-row" id="filters">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="clause">Adjectival Clauses</button>
+      <button class="chip" data-filter="pperfect">Present Perfect</button>
+      <button class="chip" data-filter="verbs">Irregular Verbs</button>
+      <button class="chip" data-filter="agreement">Agreement</button>
+      <button class="chip" data-filter="conj">Conj. Adverbs</button>
+      <button class="chip" data-filter="poss">Possessives</button>
+      <button class="chip" data-filter="writing">Writing</button>
+      <button class="chip" data-filter="reading">Reading</button>
+    </div>
+    <div class="score-bar">
+      <span>Score: <strong id="score">0</strong> correct out of <span id="answered">0</span> questions answered</span>
+      <button class="btn secondary" id="resetBtn">Start over</button>
+    </div>
+    <div id="quiz-list"></div>
+  </section>
+
+
+  <section id="benarsalah" class="section">
+    <div class="card">
+      <h2>True / False practice</h2>
+      <p>Read each statement carefully, then decide <strong>True</strong> or <strong>False</strong>. Be careful: a single word (like "always", "only", or "that") can make a statement that looks right turn out to be false. The explanation appears after you answer.</p>
+    </div>
+    <div class="filter-row" id="tf-filters">
+      <button class="chip active" data-tffilter="all">All</button>
+      <button class="chip" data-tffilter="clause">Adjectival Clauses</button>
+      <button class="chip" data-tffilter="pperfect">Present Perfect</button>
+      <button class="chip" data-tffilter="verbs">Irregular Verbs</button>
+      <button class="chip" data-tffilter="agreement">Agreement</button>
+      <button class="chip" data-tffilter="conj">Conj. Adverbs</button>
+      <button class="chip" data-tffilter="poss">Possessives</button>
+      <button class="chip" data-tffilter="writing">Writing</button>
+    </div>
+    <div class="score-bar">
+      <span>Score: <strong id="tf-score">0</strong> correct out of <span id="tf-answered">0</span> statements answered</span>
+      <button class="btn secondary" id="tf-resetBtn">Start over</button>
+    </div>
+    <div id="tf-list"></div>
+  </section>
+
+
+  <section id="essay" class="section">
+    <div class="card">
+      <h2>SBA Writing Tasks (Essay)</h2>
+      <p>These are the five essay tasks from the SBA practice sheet. Answer each instruction with <strong>complete, meaningful sentences</strong>. Write your answers in your notebook <strong>first</strong>, then open the model answer and compare: Did you use the right form? The right punctuation? The right possession rule?</p>
+    </div>
+
+    <div class="card">
+      <h2>Task 1 &mdash; Adjectival Clauses</h2>
+      <p>Write complete sentences using adjectival clauses based on the instructions below!</p>
+      <div class="essay-item"><strong>a.</strong> Write one sentence using a <strong>restrictive</strong> adjectival clause about a student who is good at mathematics.
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>Sample: "The student <strong>who is good at mathematics</strong> always helps her classmates solve difficult problems."</li>
+          <li><strong>Why:</strong> It is restrictive because the clause identifies WHICH student we mean &mdash; no commas, and "who" or "that" is correct.</li></ul>
+        </details>
+      </div>
+      <div class="essay-item"><strong>b.</strong> Write one sentence using a <strong>restrictive</strong> adjectival clause about a book that you enjoy reading.
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>Sample: "The book <strong>that I enjoy reading the most</strong> is a collection of folktales from Kalimantan."</li>
+          <li><strong>Why:</strong> Restrictive &mdash; the clause tells the reader exactly which book; written without commas.</li></ul>
+        </details>
+      </div>
+      <div class="essay-item"><strong>c.</strong> Write one sentence using a <strong>non-restrictive</strong> adjectival clause about your English teacher.
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>Sample: "Mrs. Rahma<strong>, who teaches us English twice a week,</strong> is very patient with our pronunciation."</li>
+          <li><strong>Why:</strong> Non-restrictive &mdash; there is only one Mrs. Rahma, so the clause is extra information between a comma pair. Never use "that" here.</li></ul>
+        </details>
+      </div>
+      <div class="essay-item"><strong>d.</strong> Write one sentence using a <strong>non-restrictive</strong> adjectival clause about a famous person you admire.
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>Sample: "Wangari Maathai<strong>, whom I admire a lot,</strong> was the first African woman to receive the Nobel Peace Prize."</li>
+          <li><strong>Why:</strong> A proper noun (a famous person) is already unique, so the clause is non-restrictive and sits between commas.</li></ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Task 2 &mdash; Present Perfect Tense</h2>
+      <p>Write complete sentences using the present perfect tense based on the instructions!</p>
+      <div class="essay-item"><strong>a.</strong> Write a sentence about an activity you <strong>have completed</strong> at school.
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>Sample: "I <strong>have finished</strong> my science project at school."</li>
+          <li><strong>Why:</strong> have + V3 (finished). The result is visible now.</li></ul>
+        </details>
+      </div>
+      <div class="essay-item"><strong>b.</strong> Write a sentence using the word <strong>never</strong> to describe an experience you have not had.
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>Sample: "I <strong>have never eaten</strong> sushi in my life."</li>
+          <li><strong>Why:</strong> never + V3, for a life experience that has not happened.</li></ul>
+        </details>
+      </div>
+      <div class="essay-item"><strong>c.</strong> Write a sentence using <strong>since</strong> to describe an activity that started in the past and continues until now.
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>Sample: "I <strong>have studied</strong> English <strong>since 2022</strong>."</li>
+          <li><strong>Why:</strong> since + a point in time (2022). If you say a duration (four years), you must use "for".</li></ul>
+        </details>
+      </div>
+      <div class="essay-item"><strong>d.</strong> Write a sentence using <strong>already</strong> to describe something you have completed.
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>Sample: "We <strong>have already submitted</strong> our group presentation."</li>
+          <li><strong>Why:</strong> already goes between have/has and V3 and shows it was completed sooner than expected.</li></ul>
+        </details>
+      </div>
+      <div class="essay-item"><strong>e.</strong> Write a sentence using <strong>yet</strong> to describe something you have not completed.
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>Sample: "I <strong>have not cleaned</strong> my room <strong>yet</strong>."</li>
+          <li><strong>Why:</strong> yet is used in negative sentences and questions, usually at the end.</li></ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Task 3 &mdash; Conjunctive Adverbs</h2>
+      <p>Combine the two ideas into one complete sentence using the conjunctive adverb provided. Pay attention to punctuation!</p>
+      <div class="essay-item"><strong>a.</strong> It was raining heavily. The students continued playing football. &nbsp;<em>(however)</em>
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>"It was raining heavily<strong>; however,</strong> the students continued playing football."</li>
+          <li><strong>Why:</strong> semicolon before the adverb, comma after it. A new sentence also works: "It was raining heavily. However, the students..."</li></ul>
+        </details>
+      </div>
+      <div class="essay-item"><strong>b.</strong> Sarah studied hard for the examination. She received an excellent score. &nbsp;<em>(therefore)</em>
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>"Sarah studied hard for the examination<strong>; therefore,</strong> she received an excellent score."</li>
+          <li><strong>Why:</strong> "therefore" shows result, so it sits between the cause and the effect with the semicolon&ndash;comma sandwich.</li></ul>
+        </details>
+      </div>
+      <div class="essay-item"><strong>c.</strong> Reading books improves vocabulary. It develops critical thinking skills. &nbsp;<em>(furthermore)</em>
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>"Reading books improves vocabulary<strong>; furthermore,</strong> it develops critical thinking skills."</li>
+          <li><strong>Why:</strong> "furthermore" adds a similar idea, so the second clause strengthens the first.</li></ul>
+        </details>
+      </div>
+      <div class="essay-item"><strong>d.</strong> The students were preparing their presentation. The teacher was checking their assignments. &nbsp;<em>(meanwhile)</em>
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>"The students were preparing their presentation<strong>; meanwhile,</strong> the teacher was checking their assignments."</li>
+          <li><strong>Why:</strong> "meanwhile" shows two actions happening at the same time.</li></ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Task 4 &mdash; Possessive Nouns and Possessive Adjectives</h2>
+      <p>Rewrite the following information into complete sentences using the correct possessive form!</p>
+      <div class="essay-item"><strong>a.</strong> The notebooks belong to Kevin and Daniel. They own <em>different</em> notebooks.
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>"<strong>Kevin's and Daniel's notebooks</strong> are on the desk."</li>
+          <li><strong>Why:</strong> separate ownership &mdash; each boy owns his own notebook, so BOTH names take 's.</li></ul>
+        </details>
+      </div>
+      <div class="essay-item"><strong>b.</strong> The classroom belongs to Mrs. Amanda and Mr. Robert. They share the <em>same</em> classroom.
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>"<strong>Mrs. Amanda and Mr. Robert's classroom</strong> is on the second floor."</li>
+          <li><strong>Why:</strong> joint ownership &mdash; one shared classroom, so only the LAST name takes 's.</li></ul>
+        </details>
+      </div>
+      <div class="essay-item"><strong>c.</strong> The toys belong to the children. Each child has several toys.
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>"<strong>The children's toys</strong> are all over the room."</li>
+          <li><strong>Why:</strong> "children" is an irregular plural that does not end in -s, so it takes 's. "Childrens'" is always wrong.</li></ul>
+        </details>
+      </div>
+      <div class="essay-item"><strong>d.</strong> The project belongs to Lisa and her sister. They worked together to complete it.
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>"<strong>Lisa and her sister's project</strong> won the competition."</li>
+          <li><strong>Why:</strong> they built one project together (joint ownership), so only "sister" takes 's. You could also say "their project".</li></ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Task 5 &mdash; Present Perfect: Error Correction</h2>
+      <p>Read each sentence carefully, identify the errors, and rewrite each sentence correctly!</p>
+      <div class="essay-item"><strong>a.</strong> <em>My classmates has finished their English assignments.</em>
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>"My classmates <strong>have finished</strong> their English assignments."</li>
+          <li><strong>Why:</strong> "classmates" is a plural subject, so it needs "have", not "has".</li></ul>
+        </details>
+      </div>
+      <div class="essay-item"><strong>b.</strong> <em>She have never visited Singapore.</em>
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>"She <strong>has</strong> never visited Singapore."</li>
+          <li><strong>Why:</strong> he/she/it takes "has". "She" is third-person singular.</li></ul>
+        </details>
+      </div>
+      <div class="essay-item"><strong>c.</strong> <em>The researchers have discover a new solution to the problem.</em>
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>"The researchers have <strong>discovered</strong> a new solution to the problem."</li>
+          <li><strong>Why:</strong> the present perfect always uses V3 (past participle) &mdash; discovered, not discover.</li></ul>
+        </details>
+      </div>
+      <div class="essay-item"><strong>d.</strong> <em>He has lived in Bangka since five years.</em>
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>"He has lived in Bangka <strong>for five years</strong>."</li>
+          <li><strong>Why:</strong> "five years" is a duration, so use "for". "Since" only goes with points in time (since 2021, since last Monday).</li></ul>
+        </details>
+      </div>
+      <div class="essay-item"><strong>e.</strong> <em>Have your brother submitted his science project yet?</em>
+        <details class="terms"><summary>Model answer &amp; explanation</summary>
+          <ul><li>"<strong>Has</strong> your brother submitted his science project yet?"</li>
+          <li><strong>Why:</strong> "your brother" = he (third-person singular), so the question starts with "Has".</li></ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="tips" class="section">
+    <div class="card tip-card">
+      <h3>1. Restrictive = no commas; non-restrictive = commas</h3>
+      <p>If the clause is needed to identify the noun, write it without commas. If it is just bonus information, hug it with commas. "Students who wear uniforms..." (only some students) vs "My mother, who works at a hospital, ..." (I have only one mother).</p>
+    </div>
+    <div class="card tip-card">
+      <h3>2. The removal test</h3>
+      <p>Cross out the clause and read the sentence again. If the sentence still clearly points to the same noun, the clause was non-restrictive. If the meaning collapses, it was restrictive.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>3. Never use "that" after a comma</h3>
+      <p>"That" introduces restrictive clauses only. After a comma pair, use who (people) or which (things). "My phone, that I bought last year..." is always wrong.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>4. Proper nouns take non-restrictive clauses</h3>
+      <p>Mount Fuji, Albert Einstein, the Eiffel Tower &mdash; there is only one of each, so any clause after them is extra information: "Mount Fuji, which is located in Japan, attracts many tourists."</p>
+    </div>
+    <div class="card tip-card">
+      <h3>5. has vs have in one line</h3>
+      <p>he / she / it / one name &rarr; has. I / you / we / they / plural subjects &rarr; have. "She has written" but "They have written".</p>
+    </div>
+    <div class="card tip-card">
+      <h3>6. Present perfect = have/has + V3 &mdash; never V2</h3>
+      <p>If you see "has wrote", "has went", "has drove" or "have discover", fix them to "has written", "has gone", "has driven", "have discovered". After have/has, only the V3 form may appear.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>7. Learn irregular verbs in families</h3>
+      <p>AAA (cut&ndash;cut&ndash;cut), ABB (buy&ndash;bought&ndash;bought), ABC (write&ndash;wrote&ndash;written), ABA (come&ndash;came&ndash;come). Families are much easier to memorize than a random list of 100 verbs.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>8. since + point, for + duration</h3>
+      <p>since 2021, since Monday, since I was a child &mdash; but for five years, for two hours, for a long time. "Since five years" is always wrong.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>9. Finished time words kill the present perfect</h3>
+      <p>Yesterday, last week, in 2020, two days ago belong to the past simple: "I saw him yesterday." Signals like already, yet, just, ever, never, since, for, so far belong to the present perfect.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>10. Cross out prepositional phrases to find the subject</h3>
+      <p>"The list of important dates IS on the wall." The subject is "list", not "dates". Cross out everything between the subject and the verb, then check agreement.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>11. each / every / everyone / nobody = singular</h3>
+      <p>"Each of the students has a book." "Everyone in the class has finished." No matter how many people follow, these words stay singular.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>12. neither...nor / either...or &rarr; nearest subject wins</h3>
+      <p>"Neither the students nor the teacher IS ready." "Neither the teacher nor the students ARE ready." The verb agrees with the subject closest to it.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>13. The semicolon&ndash;comma sandwich</h3>
+      <p>A conjunctive adverb joining two sentences needs bread on both sides: semicolon before, comma after &mdash; "It was raining; however, we played." A comma alone is a comma splice and is wrong.</p>
+    </div>
+    <div class="card tip-card">
+      <h3>14. Possessive shortcuts</h3>
+      <p>One owner &rarr; 's (the girl's bag). Plural owner ending in -s &rarr; s' (the boys' bags). Irregular plural &rarr; 's (the children's toys). Joint ownership &rarr; 's on the last name only (Lisa and her sister's project). Separate ownership &rarr; 's on both names (Kevin's and Daniel's notebooks).</p>
+    </div>
+    <div class="card tip-card">
+      <h3>15. its vs it's / her's</h3>
+      <p>its = belonging to it ("the dog wagged its tail"). it's = it is. And hers, yours, ours, theirs never take an apostrophe: "This locker is hers", never "her's".</p>
+    </div>
+    <div class="card tip-card">
+      <h3>16. Writing: pick the right signal for the job</h3>
+      <p>Similarity &rarr; both, similarly, likewise. Difference &rarr; however, in contrast, whereas. Result &rarr; therefore. Addition &rarr; furthermore. Same time &rarr; meanwhile. And for persuasive paragraphs, follow OREO: Opinion, Reasons, Evidence, Opinion restated.</p>
+    </div>
+  </section>
+
+</main>
+<script>
+
+document.addEventListener("contextmenu", event => event.preventDefault());
+
+document.addEventListener("keydown", event => {
+  const key = event.key.toLowerCase();
+  const blocked =
+    key === "f12" ||
+    ((event.ctrlKey || event.metaKey) && event.shiftKey &&
+      ["i", "j", "c", "k"].includes(key)) ||
+    ((event.ctrlKey || event.metaKey) && ["u", "s", "p"].includes(key));
+
+  if (blocked) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+}, true);
+
+const PASSAGES = {
+  p1: {
+    title: "Reading Passage 1 — Wangari Maathai",
+    text: "Wangari Maathai\n\nWangari Maathai was born in 1940 in a small village in Kenya. Growing up in a rural community, she developed a strong appreciation for nature and the environment. She was an excellent student and eventually received a scholarship to study in the United States. After completing her education, she returned to Kenya and became a university professor.\n\nDuring her time in Kenya, Maathai noticed that many forests were disappearing because people were cutting down trees for farming and other activities. This environmental destruction affected local communities, especially women who had to walk longer distances to collect firewood and water.\n\nIn 1977, Maathai founded the Green Belt Movement, an organization that encouraged women to plant trees in their communities. The movement aimed to protect the environment while also improving people's living conditions. Over time, millions of trees were planted across Kenya.\n\nMaathai's work received international recognition. In 2004, she became the first African woman to receive the Nobel Peace Prize. Her achievements demonstrated that protecting the environment could also support human rights, democracy, and community development. Today, she is remembered as an influential environmental activist whose work continues to inspire people worldwide."
+  },
+  p2: {
+    title: "Reading Passage 2 — The Unexpected Opportunity",
+    text: "The Unexpected Opportunity\n\nWhen Adrian joined the school's public speaking competition, he was not confident about his abilities. Although he enjoyed sharing his opinions during classroom discussions, speaking in front of a large audience made him nervous. His teacher encouraged him to participate because she believed that he had the potential to improve.\n\nFor several weeks, Adrian practiced his speech every afternoon. He recorded himself, listened to his pronunciation, and asked his classmates to give feedback. However, during the competition, he suddenly forgot part of his speech. His hands began to shake, and he could hear people whispering in the audience.\n\nInstead of leaving the stage, Adrian paused for a moment and took a deep breath. He looked at his notes and continued speaking using his own words. Although his presentation was not perfect, he managed to finish it confidently.\n\nAt the end of the competition, Adrian did not receive first place. However, the judges praised his ability to recover from an unexpected situation. His teacher reminded him that personal growth was not always measured by awards but also by the courage to face difficult experiences.\n\nAdrian realized that the competition had taught him something more valuable than winning: he had learned to believe in himself and remain calm under pressure."
+  }
+};
+
+const topicNames = {
+  clause: "Adjectival Clauses",
+  pperfect: "Present Perfect",
+  verbs: "Irregular Verbs",
+  agreement: "Subject-Verb Agreement",
+  conj: "Conjunctive Adverbs",
+  poss: "Possessives",
+  writing: "Writing",
+  reading: "Reading Comprehension"
+};
+
+const questions = [
+
+  ["reading", "What influenced Wangari Maathai to become involved in environmental activities?",
+    ["Her experience studying in the United States.", "Her observation of environmental destruction in Kenya.", "Her desire to become a famous university professor.", "Her interest in developing new farming technology."], 1,
+    "Maathai noticed that many forests in Kenya were disappearing, and that destruction pushed her to act. Her scholarship came before that, and the text never says she wanted fame or new farming technology.", { passage: "p1" }],
+
+  ["reading", "What was the main purpose of establishing the Green Belt Movement?",
+    ["To encourage women to become university professors.", "To provide international scholarships for students.", "To protect the environment and improve local communities.", "To develop new agricultural technology in Kenya."], 2,
+    "The movement encouraged women to plant trees in order to protect the environment while also improving people's living conditions — environment and community at the same time.", { passage: "p1" }],
+
+  ["reading", "Why were women particularly affected by deforestation?",
+    ["They had to travel farther to collect firewood and water.", "They were responsible for cutting down all the trees.", "They could no longer attend university.", "They had to move to other countries."], 0,
+    "The passage states that women had to walk longer distances to collect firewood and water once the trees were cut down.", { passage: "p1" }],
+
+  ["reading", "What can we infer from Maathai's achievements?",
+    ["Environmental protection is only the responsibility of governments.", "Education does not play an important role in social change.", "Environmental problems cannot be solved by local communities.", "Individual actions can contribute to significant social and environmental changes."], 3,
+    "One person's decision to plant trees grew into millions of trees and a Nobel Peace Prize. The text shows that individuals CAN drive social and environmental change.", { passage: "p1" }],
+
+  ["reading", "What is the main idea of the text?",
+    ["The history of environmental problems in Africa.", "Wangari Maathai's contribution to environmental protection and society.", "The importance of studying abroad to become successful.", "The challenges of becoming a university professor."], 1,
+    "The whole passage is built around Maathai's life and how her Green Belt Movement helped both the environment and the community.", { passage: "p1" }],
+
+  ["reading", "Why did Adrian initially feel nervous about the competition?",
+    ["He did not enjoy discussing his opinions.", "He was afraid of speaking in front of a large audience.", "He did not have enough time to prepare.", "He disliked his teacher's encouragement."], 1,
+    "Adrian enjoyed classroom discussions, but speaking in front of a large audience made him nervous.", { passage: "p2" }],
+
+  ["reading", "How did Adrian prepare for the competition?",
+    ["He memorized other participants' speeches.", "He practiced only during classroom lessons.", "He recorded himself and asked for feedback.", "He avoided practicing in front of other people."], 2,
+    "For several weeks he recorded himself, listened to his pronunciation, and asked his classmates to give feedback.", { passage: "p2" }],
+
+  ["reading", "What did Adrian do when he forgot part of his speech?",
+    ["He immediately left the stage.", "He asked the judges to stop the competition.", "He waited until another participant helped him.", "He took a deep breath and continued speaking."], 3,
+    "He paused, took a deep breath, looked at his notes, and continued using his own words — the judges later praised this recovery.", { passage: "p2" }],
+
+  ["reading", "What can we understand about Adrian's character?",
+    ["He is determined and willing to face challenges.", "He is easily discouraged by difficult situations.", "He only values achievements and awards.", "He refuses to accept feedback from others."], 0,
+    "Instead of quitting, he stayed on stage and finished confidently — determined and brave under pressure.", { passage: "p2" }],
+
+  ["reading", "What is the most important lesson from the story?",
+    ["Winning competitions is the best way to build confidence.", "Preparation guarantees that everything will go perfectly.", "Personal growth comes from facing challenges and learning from experiences.", "Students should avoid activities that make them nervous."], 2,
+    "The teacher's reminder is the key line: growth is measured not only by awards but by the courage to face difficult experiences.", { passage: "p2" }],
+
+  ["clause", "Which sentence contains a restrictive adjectival clause?",
+    ["My brother, who lives in Jakarta, is a doctor.", "The book that I borrowed from the library is very interesting.", "Yogyakarta, which is famous for its royal palace, attracts many tourists.", "My teacher, whom everyone respects, will retire next year."], 1,
+    "The clause “that I borrowed from the library” has no commas and identifies WHICH book is meant — restrictive. The other sentences give extra information between commas (non-restrictive)."],
+
+  ["clause", "“The woman ___ car was stolen reported it to the police.” Which relative pronoun completes the sentence correctly?",
+    ["who", "which", "whose", "whom"], 2,
+    "Whose shows possession: the car belongs to the woman. Who/whom refer to people as subject or object, and which refers to things."],
+
+  ["clause", "Which sentence is punctuated correctly, considering that most people have only ONE mother?",
+    ["My mother who works at a bank is very kind.", "My mother, who works at a bank, is very kind.", "My mother, that works at a bank, is very kind.", "My mother who, works at a bank, is very kind."], 1,
+    "“My mother” is already a specific person, so the clause adds extra information → non-restrictive → comma pair. And never use “that” after commas."],
+
+  ["clause", "What is the difference in meaning between these two sentences?\n(1) The students who wore uniforms entered the hall.\n(2) The students, who wore uniforms, entered the hall.",
+    ["(1): all the students wore uniforms; (2): only the students wearing uniforms entered.", "(1): only the students wearing uniforms entered; (2): all the students wore uniforms.", "Both sentences mean exactly the same thing.", "Sentence (2) is grammatically wrong."], 1,
+    "In (1) the clause is restrictive: it narrows down WHICH students entered. In (2) the clause is non-restrictive: ALL the students entered, and “who wore uniforms” just adds information about them."],
+
+  ["clause", "In the sentence “This is the school where my father teaches,” what does the adjectival clause do?",
+    ["It describes the verb “is”.", "It identifies which school is meant.", "It shows possession.", "It completes the noun “father”."], 1,
+    "“Where my father teaches” is a restrictive adjectival clause describing the noun “school” — it tells us which school."],
+
+  ["clause", "Choose the sentences that use restrictive adjectival clauses correctly!",
+    ["Students who participate in extracurricular activities can develop leadership skills.", "My mother, who works at a hospital, enjoys reading novels.", "The devices that use solar energy can help reduce electricity consumption.", "Mount Fuji, which is located in Japan, attracts many tourists."], [0, 2],
+    "Options A and C identify which students and which devices, with no commas — restrictive. Options B and D give extra information between commas — non-restrictive."],
+
+  ["clause", "Choose the sentences that use non-restrictive adjectival clauses correctly!",
+    ["Albert Einstein, who developed the theory of relativity, was a famous physicist.", "People who exercise regularly tend to have healthier lifestyles.", "The Eiffel Tower, which is located in Paris, is visited by millions of tourists.", "Students that submit their assignments late may receive penalties."], [0, 2],
+    "Options A and C describe famous, unique nouns inside comma pairs — non-restrictive. Options B and D have no commas and identify which people or students — restrictive (and “that” cannot be used after commas)."],
+
+  ["pperfect", "She ___ in this school since 2020.",
+    ["study", "has studied", "have studied", "studied"], 1,
+    "“She” takes “has”, and “since 2020” signals the present perfect: has + V3 (studied)."],
+
+  ["pperfect", "They ___ their project yet.",
+    ["haven't finished", "hasn't finished", "didn't finish", "not have finished"], 0,
+    "“They” takes “have not (haven't)”, and “yet” is the signal word for negatives in the present perfect."],
+
+  ["pperfect", "___ your brother ___ his science project yet?",
+    ["Have / submitted", "Has / submitted", "Has / submit", "Have / submit"], 1,
+    "“Your brother” = he, so the question starts with “Has”, followed by the V3 form “submitted”."],
+
+  ["pperfect", "Which sentence uses the present perfect tense correctly?",
+    ["I have seen that movie last night.", "She has visited Bali three times.", "He has went to the market.", "We has finished our homework."], 1,
+    "“Has visited” = has + V3 for life experience. The others are wrong: “last night” needs the past simple; “has went” should be “has gone”; “we” takes “have”, not “has”."],
+
+  ["pperfect", "Choose the sentence that is completely correct.",
+    ["He has lived in Bangka since five years.", "He has lived in Bangka for five years.", "He has live in Bangka for five years.", "He have lived in Bangka for five years."], 1,
+    "“Five years” is a duration → for. “He” takes has + V3 (lived). Every other option breaks at least one rule."],
+
+  ["pperfect", "Choose the sentences that use the present perfect tense correctly!",
+    ["The researchers have discovered a new species of plant.", "She has wrote three articles for the school magazine.", "My classmates have participated in several competitions this year.", "He have completed his homework already."], [0, 2],
+    "Options A and C use have/has + V3 correctly. Option B uses V2 (wrote) instead of V3 (written); option D uses “have” with “he” instead of “has”."],
+
+  ["pperfect", "Read the text:\n“Technology has changed the way students learn and access information. Many schools have introduced digital platforms to support classroom activities. Students have used educational applications to practice different subjects. Teachers have also discovered new ways to make lessons more interactive. However, some students have experienced difficulties because they do not have reliable internet connections.”\nChoose the sentences that are correctly written in the present perfect tense!",
+    ["Many schools have introduced digital platforms to support learning.", "Technology have changed the way students learn.", "Teachers have discovered new ways to make lessons interactive.", "Some students have experience difficulties with internet connections."], [0, 2],
+    "Options A and C follow has/have + V3. Option B is wrong because “Technology” is singular → has changed. Option D is wrong because after “have” you need the V3 form: experienced, not experience."],
+
+  ["verbs", "What are the three verb forms (V1, V2, V3) of the verb “write”?",
+    ["write – wrote – written", "write – written – wrote", "write – writed – written", "writes – wrote – writed"], 0,
+    "V1 write, V2 wrote (past simple), V3 written (past participle) — an irregular verb from the ABC family (all three forms different)."],
+
+  ["verbs", "Which of these verbs is a REGULAR verb?",
+    ["go", "see", "study", "drive"], 2,
+    "Study forms V2 and V3 with -ed: study–studied–studied. Go, see, and drive are all irregular."],
+
+  ["verbs", "The present perfect tense is always formed with have/has + ___.",
+    ["V1 (base form)", "V2 (past simple)", "V3 (past participle)", "the -ing form"], 2,
+    "Have/has + V3: have written, has driven, has bought. V2 is only for the past simple."],
+
+  ["verbs", "“Yesterday my father ___ a new dictionary for me.” Complete with the past simple (V2) of “buy”.",
+    ["buyed", "bought", "boughten", "buys"], 1,
+    "Buy is irregular (ABB family): buy–bought–bought. There is no “buyed” in English."],
+
+  ["verbs", "Which verb family does “cut – cut – cut” belong to?",
+    ["AAA — all three forms are the same", "ABB — V2 and V3 are the same", "ABC — all three forms are different", "ABA — V1 and V3 are the same"], 0,
+    "Cut, put, and hit keep the same form in V1, V2, and V3 — the AAA family."],
+
+  ["verbs", "Choose the sentences that use irregular verbs as the main predicate in the present perfect tense!",
+    ["The students have finished their examination.", "My father has driven to the office this morning.", "She has bought a new dictionary for her English class.", "They have organized a charity event at school."], [1, 2],
+    "“Driven” and “bought” are irregular V3 forms. “Finished” and “organized” are regular verbs (they end in -ed), even though those two sentences are grammatically correct."],
+
+  ["agreement", "Each of the students ___ a dictionary.",
+    ["have", "has", "are having", "were having"], 1,
+    "“Each” is always singular, no matter what follows it: Each of the students HAS a dictionary."],
+
+  ["agreement", "The list of important dates ___ on the classroom wall.",
+    ["is", "are", "were", "have"], 0,
+    "The subject is “list” (singular). “Of important dates” is only a prepositional phrase — cross it out and you will see why “is” is correct."],
+
+  ["agreement", "Neither the teacher nor the students ___ ready for the test.",
+    ["is", "are", "was", "has been"], 1,
+    "With neither...nor (and either...or), the verb agrees with the NEAREST subject — here “the students” (plural) → are."],
+
+  ["agreement", "There ___ many new books on the shelf.",
+    ["is", "are", "was", "has"], 1,
+    "After “there”, the real subject is “many new books” (plural) → are."],
+
+  ["agreement", "Mathematics ___ my favorite subject at school.",
+    ["are", "is", "were", "have"], 1,
+    "Subjects like mathematics, physics, and news look plural but behave as singular → is."],
+
+  ["agreement", "Choose the sentences with CORRECT subject–verb agreement!",
+    ["My father drives to work every day.", "The books on the shelf is dusty.", "Everyone in the class has finished the task.", "Neither of the answers are correct."], [0, 2],
+    "A: “my father” is singular → drives. C: “everyone” is singular → has finished. B is wrong (“books...is”); D is wrong (“neither of the answers” is singular → is, not are)."],
+
+  ["conj", "Which sentence is punctuated correctly?",
+    ["It was raining heavily, however the students continued playing football.", "It was raining heavily; however, the students continued playing football.", "It was raining heavily; however the students continued playing football.", "It was raining heavily, however; the students continued playing football."], 1,
+    "The semicolon–comma sandwich: a semicolon before “however” and a comma after it."],
+
+  ["conj", "“Rina missed the bus; ___, she arrived late to school.” Choose the BEST conjunctive adverb.",
+    ["however", "therefore", "furthermore", "meanwhile"], 1,
+    "Arriving late is the RESULT of missing the bus → therefore."],
+
+  ["conj", "Which conjunctive adverb shows ADDITION (adds another similar idea)?",
+    ["therefore", "furthermore", "however", "otherwise"], 1,
+    "Furthermore (like moreover) adds a similar point. Therefore shows result, however shows contrast, otherwise shows a negative condition."],
+
+  ["conj", "The audience waited for the show to begin; ___, the musicians tuned their instruments.",
+    ["therefore", "meanwhile", "nevertheless", "otherwise"], 1,
+    "Two things happening at the same time → meanwhile."],
+
+  ["conj", "Which of these words is a conjunctive adverb, NOT a coordinating conjunction?",
+    ["but", "so", "or", "however"], 3,
+    "But, so, and or are coordinating conjunctions that join two clauses with just a comma. However is a conjunctive adverb and needs the semicolon–comma sandwich."],
+
+  ["conj", "Choose the sentences that are correctly written!",
+    ["The bag was heavy; therefore, Rina asked for help.", "The bag was heavy, therefore Rina asked for help.", "The bell rang. Then, the students lined up quietly.", "She studied hard, moreover she passed the exam."], [0, 2],
+    "A uses the semicolon–comma sandwich. C starts a new sentence with the adverb plus a comma. B and D are comma splices — a comma alone cannot join two sentences before “therefore” or “moreover”."],
+
+  ["poss", "The toys belong to the children. These are the ___ toys.",
+    ["childrens'", "children's", "childrens", "children"], 1,
+    "“Children” is an irregular plural that does not end in -s, so it takes 's: the children's toys."],
+
+  ["poss", "The bags of the two boys are heavy. Choose the correct possessive sentence.",
+    ["The boy's bags are heavy.", "The boys bags are heavy.", "The boys' bags are heavy.", "The boys's bags are heavy."], 2,
+    "The plural “boys” already ends in -s, so we add only the apostrophe: the boys' bags."],
+
+  ["poss", "Which sentence shows JOINT ownership — one classroom shared by two teachers?",
+    ["Mrs. Amanda's and Mr. Robert's classroom is on the second floor.", "Mrs. Amanda and Mr. Robert's classroom is on the second floor.", "Mrs. Amanda and Mr. Roberts classroom is on the second floor.", "Mrs. Amanda's and Mr. Robert's classrooms are on the second floor."], 1,
+    "Joint ownership → 's only on the LAST name. Option A would mean two different classrooms (separate ownership)."],
+
+  ["poss", "This locker belongs to me. This is ___ locker.",
+    ["mine", "my", "me", "I"], 1,
+    "“My” is a possessive adjective — it comes before the noun “locker”. “Mine” is a possessive pronoun that stands alone: “This locker is mine.”"],
+
+  ["poss", "The dog wagged ___ tail happily.",
+    ["it's", "its'", "its", "its is"], 2,
+    "“Its” (no apostrophe) shows possession. “It's” is short for “it is” — test it by replacing: “The dog wagged it is tail” makes no sense."],
+
+  ["poss", "Choose the sentences that use possessive forms correctly!",
+    ["The children's books are new.", "The boys' bags are heavy.", "Her's is the red locker.", "Lisa and Bella's room is painted blue."], [0, 1, 3],
+    "A: irregular plural “children” → 's. B: plural “boys” → s'. D: joint ownership → 's on the last name. C is wrong: “hers” never takes an apostrophe."],
+
+  ["writing", "Which pair of signal words shows SIMILARITY in a compare-and-contrast paragraph?",
+    ["both / similarly", "however / in contrast", "therefore / consequently", "meanwhile / then"], 0,
+    "Both and similarly show likeness. The others show difference, result, and time."],
+
+  ["writing", "What is the BEST topic sentence for a compare-and-contrast paragraph about two schools?",
+    ["My school has a big library.", "My old school and my new school are different in several ways, but both helped me grow.", "Books are very interesting to read.", "I like my new school more than anything in the world."], 1,
+    "A good topic sentence names BOTH subjects and announces that the paragraph will compare and contrast them."],
+
+  ["writing", "In the OREO plan for a persuasive paragraph, what do the letters stand for?",
+    ["Opening, Result, Ending, Opinion", "Opinion, Reasons, Evidence/Examples, Opinion restated", "Order, Reasons, Explanation, Outline", "Opinion, Repetition, Example, Order"], 1,
+    "O-RE-O: state your Opinion, give Reasons, support with Evidence/Examples, and restate your Opinion at the end."],
+
+  ["writing", "Which sentence is the BEST persuasive sentence?",
+    ["Our school canteen sells fried rice every day.", "I believe our school should add more sports equipment because exercise keeps students healthy and focused.", "Some students play football on Friday afternoon.", "The sports hall is located next to the library."], 1,
+    "It states an opinion (“should”), gives a reason (“because...”), and uses persuasive language. The others are just plain facts."],
+
+  ["writing", "“Cycling to school saves money; ___, it keeps you fit.” Choose the best conjunctive adverb for this persuasive sentence.",
+    ["however", "furthermore", "otherwise", "meanwhile"], 1,
+    "The second idea ADDS another benefit → furthermore (addition)."]
+];
+
+const tfQuestions = [
+
+  ["clause", "In “The girl who sits next to me is my cousin,” the clause “who sits next to me” identifies which girl is meant, so it is a restrictive clause.", true,
+    "The clause is needed to know WHICH girl — essential information, written without commas → restrictive."],
+
+  ["clause", "A non-restrictive adjectival clause gives extra information and is written between commas.", true,
+    "Exactly — non-restrictive clauses add bonus information that you can remove without changing the core meaning."],
+
+  ["clause", "We can use “that” after a comma to introduce a non-restrictive clause.", false,
+    "“That” is only for restrictive clauses. After a comma pair, use who (people) or which (things)."],
+
+  ["clause", "In “Paris, which is the capital of France, is a beautiful city,” the clause is restrictive because it tells us which Paris is meant.", false,
+    "There is only one Paris — proper nouns take non-restrictive clauses. The clause is extra information between commas."],
+
+  ["pperfect", "The present perfect tense is formed with have/has + the past participle (V3).", true,
+    "have/has + V3: have written, has driven, has bought, has finished."],
+
+  ["pperfect", "“She has wrote three articles” is correct because “wrote” is the past form of “write”.", false,
+    "The past form (V2) is wrong here. The present perfect needs V3: “She has WRITTEN three articles.”"],
+
+  ["pperfect", "“Since” is used with a period of time such as “for five years”.", false,
+    "Since + a POINT in time (since 2020, since Monday). For + a DURATION (for five years)."],
+
+  ["pperfect", "“I have met the new student yesterday” is a correct present perfect sentence.", false,
+    "“Yesterday” is finished time, which needs the past simple: “I MET the new student yesterday.”"],
+
+  ["verbs", "The verbs “study” and “walk” are regular verbs.", true,
+    "Both form V2 and V3 with -ed: studied, walked."],
+
+  ["verbs", "The V3 form of “go” is “went”.", false,
+    "Went is V2 (past simple). The V3 (past participle) is “gone” — “She has gone home.”"],
+
+  ["verbs", "Regular verbs form V2 and V3 by adding -ed to the base form.", true,
+    "walk → walked → walked; study → studied → studied; organize → organized → organized."],
+
+  ["agreement", "“Each of the boys have a new bag” shows correct subject–verb agreement.", false,
+    "“Each” is always singular → “Each of the boys HAS a new bag.”"],
+
+  ["agreement", "Uncountable nouns like “water”, “information” and “homework” take a singular verb.", true,
+    "“The water is cold.” “Her homework is difficult.” They look plural to some students, but they are singular."],
+
+  ["agreement", "“Neither the students nor the teacher is late” is correct because the verb agrees with the nearest subject.", true,
+    "With neither...nor, the verb agrees with the subject closest to it — here “the teacher” (singular) → is."],
+
+  ["conj", "A conjunctive adverb like “however” can join two complete sentences after a semicolon.", true,
+    "It was raining; however, we continued playing. Semicolon before, comma after."],
+
+  ["conj", "“The movie was long, however we enjoyed it” is correctly punctuated.", false,
+    "A comma alone before “however” is a comma splice. Correct: “The movie was long; however, we enjoyed it.”"],
+
+  ["poss", "“The childrens' toys” is the correct possessive form of “children”.", false,
+    "“Children” is an irregular plural, so it takes 's: “the children's toys”. “Childrens'” is never correct."],
+
+  ["poss", "“Its” (without an apostrophe) shows possession, while “it's” means “it is”.", true,
+    "The dog wagged its tail. It's raining now. The apostrophe version always stands for it is / it has."],
+
+  ["writing", "“In contrast” and “however” show differences, while “similarly” and “both” show similarities.", true,
+    "That is the basic signal-word toolkit of a compare-and-contrast paragraph."],
+
+  ["writing", "A persuasive paragraph should state an opinion, give reasons, and support them with evidence.", true,
+    "That is the OREO structure: Opinion, Reasons, Evidence, Opinion restated."]
+];
+
+const videoData = [
+  { group: "Grammar videos", videos: [
+    { id: "9EGk6UKdyjI", title: "Relative Clauses: Restrictive or Nonrestrictive?",
+      desc: "Comma or no comma? That or which? A clear revision lesson on restrictive vs non-restrictive adjective clauses." },
+    { id: "vd0yESrQMs0", title: "Learn English Tenses: PRESENT PERFECT",
+      desc: "A complete class on how to form the present perfect, when to use it, and which mistakes to avoid." },
+    { id: "tqJdNykLVss", title: "Present Perfect Tense Made Easy — English Grammar for Beginners",
+      desc: "A simple, friendly lesson for anyone meeting have/has + V3 for the first time." },
+    { id: "KGfTSqU8TE4", title: "10 Rules for Subject–Verb Agreement (with Free Practice)",
+      desc: "The ten most important agreement rules with practice — perfect preparation for tricky-subject questions." },
+    { id: "LEDri90gyy0", title: "What are Regular and Irregular Past Tense Verbs?",
+      desc: "How regular and irregular verbs behave across their forms — great support for learning V1, V2, V3." },
+    { id: "E6TzgjkDKRQ", title: "Conjunctive Adverbs — Grammar Lesson",
+      desc: "What conjunctive adverbs are and why they are punctuated with a semicolon before and a comma after." },
+    { id: "gItYElYA_1s", title: "Apostrophe S: 's or s' — Possessive Nouns in English",
+      desc: "When the apostrophe goes before or after the s — singular and plural possessive nouns explained step by step." },
+    { id: "rF070hPFbas", title: "Possessive Adjectives in English: My, Your, His, Her, Its, Our, Their",
+      desc: "A simple lesson on possessive adjectives with one example sentence for each form." }
+  ]},
+  { group: "Writing videos", videos: [
+    { id: "PkSU_Bzd2KM", title: "The Comparison and Contrast Paragraph",
+      desc: "The basic concept and components of a comparison and contrast paragraph in academic writing." },
+    { id: "rB_XMs-EV58", title: "Compare and Contrast Mini Lesson",
+      desc: "How to compare and contrast characters, ideas, or viewpoints — with usable sentence frames." },
+    { id: "PpeHRFIk7IY", title: "How to Structure a Persuasive Paragraph", ch: "EasyTeaching",
+      desc: "How persuasive texts are built, from the introduction to the body and conclusion." },
+    { id: "hD9arWXIddM", title: "Persuasive Writing for Kids — Episode 1: What Is It?",
+      desc: "What persuasive writing is, what it means to convince a reader, and who you can persuade." }
+  ]}
+];
+
+let currentFilter = "all";
+let tfFilter = "all";
+let score = 0, answered = 0;
+let tfScore = 0, tfAnswered = 0;
+const answeredMap = {};
+const tfAnsweredMap = {};
+const multiSel = {};
+const labels = ["A", "B", "C", "D", "E"];
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function qFigHtml(img) {
+  if (!img) return "";
+  return `<figure class="q-fig"><a href="${img[0]}" target="_blank" rel="noopener" title="Click to enlarge"><img src="${img[0]}" alt="${escapeHtml(img[1])}" loading="lazy"></a><figcaption>${escapeHtml(img[1])}</figcaption></figure>`;
+}
+
+function passageHtml(pKey) {
+  const p = PASSAGES[pKey];
+  if (!p) return "";
+  return `<details class="passage-box"><summary>Reading passage — ${escapeHtml(p.title)} (click to open)</summary><div class="passage-text">${escapeHtml(p.text)}</div></details>`;
+}
+
+function ansLabels(ans) {
+  const arr = Array.isArray(ans) ? ans : [ans];
+  return arr.map(a => labels[a]).join(", ");
+}
+
+function visibleIndexes() {
+  return questions
+    .map((q, i) => ({ q, i }))
+    .filter(x => currentFilter === "all" || x.q[0] === currentFilter)
+    .map(x => x.i);
+}
+
+function renderQuiz() {
+  const list = document.getElementById("quiz-list");
+  const idxs = visibleIndexes();
+  list.innerHTML = "";
+  idxs.forEach((i, pos) => {
+    const [topic, stem, opts, ans, exp] = questions[i];
+    const extra = questions[i][5];
+    const isMulti = Array.isArray(ans);
+    const card = document.createElement("div");
+    card.className = "card";
+    const state = answeredMap[i];
+    const done = state !== undefined;
+    let html = `<div class="question-num">Question ${pos + 1}<span class="topic-tag">${topicNames[topic]}</span>${isMulti ? '<span class="multi-badge">Choose more than one answer</span>' : ""}</div>
+      <div class="question-text">${escapeHtml(stem)}</div>` +
+      (extra && extra.passage ? passageHtml(extra.passage) : "") +
+      (extra && extra.img ? qFigHtml(extra.img) : "") + `
+      <div class="options">`;
+    const sel = (isMulti && !done) ? (multiSel[i] || []) : [];
+    opts.forEach((o, j) => {
+      let cls = "opt";
+      if (done) {
+        const ansArr = Array.isArray(ans) ? ans : [ans];
+        if (ansArr.includes(j)) cls += " correct";
+        if (Array.isArray(ans) && state.sel.includes(j) && !ansArr.includes(j)) cls += " wrong";
+        if (!Array.isArray(ans) && j === state && j !== ans) cls += " wrong";
+      } else if (isMulti && sel.includes(j)) cls += " selected";
+      html += `<button class="${cls}" data-q="${i}" data-o="${j}" ${done ? "disabled" : ""}>${labels[j]}. ${escapeHtml(o)}</button>`;
+    });
+    html += `</div>`;
+    if (isMulti && !done) {
+      const n = sel.length;
+      html += `<button class="check-btn" data-check="${i}">Check answer${n ? " (" + n + " selected)" : ""}</button>`;
+    }
+    if (done) {
+      const ok = Array.isArray(ans) ? state.ok : state === ans;
+      const msg = ok
+        ? (Array.isArray(ans) ? "Exactly right — all the correct options are selected!" : "Correct!")
+        : (Array.isArray(ans) ? `Not quite. The correct options are ${ansLabels(ans)}.` : `Not quite. The answer is ${labels[ans]}.`);
+      html += `<div class="feedback ${ok ? "good" : "bad"}">${msg}</div>`;
+      html += `<div class="explanation show"><strong>Explanation:</strong><br>${escapeHtml(exp)}</div>`;
+    }
+    card.innerHTML = html;
+    list.appendChild(card);
+  });
+  if (idxs.length === 0) list.innerHTML = `<div class="empty">No questions for this topic yet.</div>`;
+}
+
+function updateScore() {
+  score = 0; answered = 0;
+  Object.keys(answeredMap).forEach(k => {
+    answered++;
+    const st = answeredMap[k];
+    if (typeof st === "object") { if (st.ok) score++; }
+    else if (st === questions[k][3]) score++;
+  });
+  document.getElementById("score").textContent = score;
+  document.getElementById("answered").textContent = answered;
+}
+
+function visibleTfIndexes() {
+  return tfQuestions
+    .map((q, i) => ({ q, i }))
+    .filter(x => tfFilter === "all" || x.q[0] === tfFilter)
+    .map(x => x.i);
+}
+
+function renderTF() {
+  const list = document.getElementById("tf-list");
+  const idxs = visibleTfIndexes();
+  list.innerHTML = "";
+  idxs.forEach((i, pos) => {
+    const [topic, stem, isTrue, exp] = tfQuestions[i];
+    const card = document.createElement("div");
+    card.className = "card";
+    const chosen = tfAnsweredMap[i];
+    const done = chosen !== undefined;
+    let html = `<div class="question-num">Statement ${pos + 1}<span class="topic-tag">${topicNames[topic]}</span></div>
+      <div class="question-text">${escapeHtml(stem)}</div>
+      <div class="tf-options">`;
+    const kinds = [["true", "True"], ["false", "False"]];
+    kinds.forEach(([kind, label]) => {
+      let cls = "tf-opt " + kind;
+      if (done) {
+        const correctKind = isTrue ? "true" : "false";
+        if (kind === correctKind) cls += " correct";
+        if (kind === chosen && chosen !== correctKind) cls += " wrong";
+      }
+      html += `<button class="${cls}" data-tf="${i}" data-kind="${kind}" ${done ? "disabled" : ""}>${label}</button>`;
+    });
+    html += `</div>`;
+    if (done) {
+      const correctKind = isTrue ? "true" : "false";
+      const correct = chosen === correctKind;
+      const verdict = isTrue ? "this statement is TRUE." : "this statement is actually FALSE.";
+      html += `<div class="feedback ${correct ? "good" : "bad"}">${correct ? "Exactly right! " + verdict : `Not quite. Actually, ${verdict}`}</div>`;
+      html += `<div class="explanation show"><strong>Explanation:</strong><br>${escapeHtml(exp)}</div>`;
+    }
+    card.innerHTML = html;
+    list.appendChild(card);
+  });
+  if (idxs.length === 0) list.innerHTML = `<div class="empty">No statements for this topic yet.</div>`;
+}
+
+function updateTfScore() {
+  tfScore = 0; tfAnswered = 0;
+  Object.keys(tfAnsweredMap).forEach(k => {
+    tfAnswered++;
+    const isTrue = tfQuestions[k][2];
+    const correctKind = isTrue ? "true" : "false";
+    if (tfAnsweredMap[k] === correctKind) tfScore++;
+  });
+  document.getElementById("tf-score").textContent = tfScore;
+  document.getElementById("tf-answered").textContent = tfAnswered;
+}
+
+function renderVideos() {
+  const wrap = document.getElementById("video-list");
+  let total = 0;
+  wrap.innerHTML = videoData.map(group => {
+    total += group.videos.length;
+    return `<div class="video-group-title"><h2>${group.group}</h2><span class="topic-tag">${group.videos.length} videos</span></div>
+      <div class="video-grid">` +
+      group.videos.map(v => `
+        <div class="video-card">
+          <div class="video-media" data-yt="${v.id}">
+            <button class="video-thumb" aria-label="Play video: ${escapeHtml(v.title)}">
+              <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="Video thumbnail: ${escapeHtml(v.title)}" loading="lazy">
+              <span class="play-tri"></span>
+            </button>
+          </div>
+          <div class="video-info">
+            <h3>${escapeHtml(v.title)}</h3>
+            <p>${escapeHtml(v.desc)}</p>
+            ${v.ch ? `<span class="video-channel">${escapeHtml(v.ch)}</span>` : ""}
+          </div>
+        </div>`).join("") +
+      `</div>`;
+  }).join("");
+  document.getElementById("count-video").textContent = total;
+}
+
+document.getElementById("quiz-list").addEventListener("click", e => {
+  const checkBtn = e.target.closest(".check-btn");
+  if (checkBtn) {
+    const qi = +checkBtn.dataset.check;
+    const ans = questions[qi][3];
+    const sel = (multiSel[qi] || []).slice().sort((a, b) => a - b);
+    const correct = ans.slice().sort((a, b) => a - b);
+    const ok = sel.length === correct.length && sel.every((v, idx) => v === correct[idx]);
+    answeredMap[qi] = { sel, ok };
+    delete multiSel[qi];
+    updateScore();
+    renderQuiz();
+    return;
+  }
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  const qi = +btn.dataset.q, oi = +btn.dataset.o;
+  if (Array.isArray(questions[qi][3])) {
+    const cur = multiSel[qi] || [];
+    const idx = cur.indexOf(oi);
+    if (idx === -1) cur.push(oi); else cur.splice(idx, 1);
+    multiSel[qi] = cur;
+    renderQuiz();
+  } else {
+    answeredMap[qi] = oi;
+    updateScore();
+    renderQuiz();
+  }
+});
+
+document.getElementById("filters").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll("#filters .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  currentFilter = btn.dataset.filter;
+  renderQuiz();
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  Object.keys(answeredMap).forEach(k => delete answeredMap[k]);
+  Object.keys(multiSel).forEach(k => delete multiSel[k]);
+  updateScore();
+  renderQuiz();
+});
+
+document.getElementById("tf-list").addEventListener("click", e => {
+  const btn = e.target.closest(".tf-opt");
+  if (!btn || btn.disabled) return;
+  const qi = +btn.dataset.tf, kind = btn.dataset.kind;
+  tfAnsweredMap[qi] = kind;
+  updateTfScore();
+  renderTF();
+});
+
+document.getElementById("tf-filters").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll("#tf-filters .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  tfFilter = btn.dataset.tffilter;
+  renderTF();
+});
+
+document.getElementById("tf-resetBtn").addEventListener("click", () => {
+  Object.keys(tfAnsweredMap).forEach(k => delete tfAnsweredMap[k]);
+  updateTfScore();
+  renderTF();
+});
+
+document.getElementById("video-list").addEventListener("click", e => {
+  const thumb = e.target.closest(".video-thumb");
+  if (!thumb) return;
+  const media = thumb.closest(".video-media");
+  const yt = media.dataset.yt;
+  media.innerHTML = `<iframe class="video-frame" src="https://www.youtube.com/embed/${yt}?autoplay=1&rel=0" title="Learning video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+});
+
+function showTab(target) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.target === target));
+  document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === target));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => showTab(btn.dataset.target));
+});
+
+document.querySelectorAll("[data-goto]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentFilter = btn.dataset.goto;
+    document.querySelectorAll("#filters .chip").forEach(c => c.classList.toggle("active", c.dataset.filter === currentFilter));
+    renderQuiz();
+    showTab("latihan");
+  });
+});
+
+document.querySelectorAll("[data-tf-goto]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    tfFilter = btn.dataset.tfGoto;
+    document.querySelectorAll("#tf-filters .chip").forEach(c => c.classList.toggle("active", c.dataset.tffilter === tfFilter));
+    renderTF();
+    showTab("benarsalah");
+  });
+});
+
+renderQuiz();
+updateScore();
+renderTF();
+updateTfScore();
+renderVideos();
+document.getElementById("count-pg").textContent = questions.length;
+document.getElementById("count-tf").textContent = tfQuestions.length;
+</script>
+</body>
+</html>
