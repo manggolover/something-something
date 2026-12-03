@@ -342,9 +342,9 @@
   <button class="tab-btn active" data-target="start">Home</button>
   <button class="tab-btn" data-target="materi">Lessons</button>
   <button class="tab-btn" data-target="video">Videos</button>
-  <button class="tab-btn" data-target="mtk">MCQ practice</button>
-  <button class="tab-btn" data-target="uraian">essay practice</button>
-  <button class="tab-btn" data-target="hots">HOTS</button>
+  <button class="tab-btn" data-target="mtk">Multiple Choice</button>
+  <button class="tab-btn" data-target="uraian">Written Problems</button>
+  <button class="tab-btn" data-target="hots">Challenge</button>
   <button class="tab-btn" data-target="tips">Tips &amp; Tricks</button>
 </nav>
 
@@ -484,7 +484,7 @@
         <tr><td>A job must be completed sooner</td><td>workers &times; days stays constant; divide by the new number of days</td><td>Multiple Choice 5: \(15 \times 24 = 360\) worker-days</td></tr>
         <tr><td>A point lies between two other points</td><td>\(PQ + QR = PR\)</td><td>Multiple Choice 6</td></tr>
         <tr><td>Ages with a "times as old" relationship</td><td>two equations; elimination or substitution</td><td>Multiple Choice 9 &bull; father's age challenge</td></tr>
-        <tr><td>Rental cost</td><td>fixed fee + hourly rate &times; duration</td><td>Multiple Choice 25: \(85.000h + 50.000 = 390.000\)</td></tr>
+        <tr><td>Rental cost</td><td>fixed fee + hourly rate &times; duration</td><td>Multiple Choice 25: \(85,000h + 50,000 = 390,000\)</td></tr>
         <tr><td>Competition score</td><td>\(4(\text{correct}) - 2(\text{wrong}) - 1(\text{blank})\)</td><td>Written Problem 5 &bull; Challenge written problem 1</td></tr>
         <tr><td>Exponential growth or decay</td><td>initial amount \(\times 2^n\)</td><td>Written Problem 15 (bacteria) &bull; bacteria and half-life challenges</td></tr>
         <tr><td>Two types of items or rates</td><td>system of equations: two equations, two variables</td><td>Shopping-centre parking challenge</td></tr>
@@ -643,16 +643,16 @@ function typesetMath(el) {
         ],
         throwOnError: false
       });
-    } catch (err) { /* biarkan soal tampil sebagai teks */ }
+    } catch (err) { /* Keep the question visible as plain text. */ }
   }
 }
 document.addEventListener("DOMContentLoaded", () => typesetMath(document.body));
 
 const videoData = [
   { group: "Math: Exponents & Scientific Notation", videos: [
-    { id: "63igPFIZ1aY", title: "Kelas 8 Bab 1: Sifat-Sifat Bilangan Berpangkat (Kurikulum Merdeka)", ch: "Bu And' Channel",
+    { id: "63igPFIZ1aY", title: "Grade 8 Chapter 1: Properties of Exponents (Independent Curriculum)", ch: "Bu And' Channel",
       desc: "A walkthrough of pages 12-15 of an eighth-grade math textbook, closely related to the lessons and practice on this site." },
-    { id: "JZ0yljWy_8s", title: "Trik Kilat Bentuk Baku (Notasi Ilmiah) dalam 4 Menit", ch: "PA Deni JIBAN",
+    { id: "JZ0yljWy_8s", title: "Quick Guide to Standard Form (Scientific Notation) in 4 Minutes", ch: "PA Deni JIBAN",
       desc: "A quick guide to writing scientific notation, with word problems related to the speed-of-light question (Multiple Choice 23)." },
     { id: "kITJ6qH7jS0", title: "Exponent Rules Part 1 (Pre-Algebra)", ch: "Khan Academy", en: true,
       desc: "A classic introduction to exponent rules, explained step by step with simple examples." }
@@ -662,15 +662,15 @@ const videoData = [
       desc: "An introduction to square roots, perfect squares, and simplifying radicals." },
     { id: "GjiA0nGYlLM", title: "Simplifying Square Roots", ch: "Math with Mr. J", en: true,
       desc: "Step-by-step practice simplifying radicals, with examples such as \\(\\sqrt{48} = 4\\sqrt{3}\\)." },
-    { id: "LnY-B5Vd6Bo", title: "Trik Mudah Merasionalkan Penyebut Bentuk Akar", ch: "I-Math Tutorial",
+    { id: "LnY-B5Vd6Bo", title: "An Easy Way to Rationalize Radical Denominators", ch: "I-Math Tutorial",
       desc: "How to rationalize denominators using conjugates, a key skill for Multiple Choice 3 and 10." }
   ]},
   { group: "Math: Algebra & Challenges", videos: [
-    { id: "elYmzdXTGog", title: "Bentuk Aljabar - Konsep Dasar (Kelas 7 SMP)", ch: "Fastest Math",
+    { id: "elYmzdXTGog", title: "Algebraic Expressions - Basic Concepts (Grade 7)", ch: "Fastest Math",
       desc: "Basic algebra for beginners: variables, coefficients, and like terms." },
-    { id: "Th5XDUHz4lI", title: "Faktorisasi Bentuk Aljabar", ch: "Media MTs Ma'arif Ambulu",
+    { id: "Th5XDUHz4lI", title: "Factoring Algebraic Expressions", ch: "Media MTs Ma'arif Ambulu",
       desc: "How to factor algebraic expressions, useful for Multiple Choice 8 and 13 and Written Problems 2 and 12." },
-    { id: "RhavDNThgmM", title: "Tutorial Soal HOTS: Operasi Bentuk Aljabar", ch: "ARMARU2405",
+    { id: "RhavDNThgmM", title: "Higher-Order Thinking Tutorial: Operations with Algebraic Expressions", ch: "ARMARU2405",
       desc: "A worked higher-order thinking problem on algebra, useful to watch before opening the Challenge tab." }
   ]}
 ];
@@ -732,167 +732,167 @@ const mathTopicNames = { eksponen: "Exponents", aljabar: "Algebra", akar: "Radic
 const mathQuestions = [
   { t: "aljabar", q: "1. What is \\(9p - 2q - 3r\\) minus \\(4p - 7q + 5r\\)?",
     opts: ["\\(5p + 5q - 8r\\)", "\\(5p - 9q + 2r\\)", "\\(-5p - 5q + 8r\\)", "\\(13p - 9q + 2r\\)"], ans: 0,
-    steps: ["\"A dari B\" berarti \\(B - A\\), jadi kita hitung \\((9p - 2q - 3r) - (4p - 7q + 5r)\\).", "Hilangkan tanda kurung dengan mengubah setiap tanda di dalamnya: \\(9p - 2q - 3r - 4p + 7q - 5r\\).", "Gabungkan suku-suku sejenis: \\(5p + 5q - 8r\\)."] },
+    steps: ["\"Subtract A from B\" means \\(B - A\\), so calculate \\((9p - 2q - 3r) - (4p - 7q + 5r)\\).", "Remove the parentheses, changing every sign inside: \\(9p - 2q - 3r - 4p + 7q - 5r\\).", "Combine like terms: \\(5p + 5q - 8r\\)."] },
   { t: "aljabar", q: "2. Simplify \\(3m(2m - 4n) - 2(m^2 - 5mn + 3n^2)\\).",
     opts: ["\\(4m^2 - 2mn - 6n^2\\)", "\\(4m^2 - 22mn + 6n^2\\)", "\\(8m^2 - 2mn - 6n^2\\)", "\\(4m^2 - 7mn - 3n^2\\)"], ans: 0,
-    steps: ["Jabarkan \\(3m(2m - 4n) = 6m^2 - 12mn\\).", "Jabarkan \\(-2(m^2 - 5mn + 3n^2) = -2m^2 + 10mn - 6n^2\\).", "Jumlahkan: \\(4m^2 - 2mn - 6n^2\\)."] },
+    steps: ["Expand \\(3m(2m - 4n) = 6m^2 - 12mn\\).", "Expand \\(-2(m^2 - 5mn + 3n^2) = -2m^2 + 10mn - 6n^2\\).", "Add the expressions: \\(4m^2 - 2mn - 6n^2\\)."] },
   { t: "akar", q: "3. A wooden board is \\(\\dfrac{12}{\\sqrt{7} + \\sqrt{3}}\\) meters long. Write its length in rationalized form.",
     opts: ["\\(3(\\sqrt{7} - \\sqrt{3})\\) meters", "\\(4(\\sqrt{7} - \\sqrt{3})\\) meters", "\\(3(\\sqrt{7} + \\sqrt{3})\\) meters", "\\(6(\\sqrt{7} - \\sqrt{3})\\) meters"], ans: 0,
-    steps: ["Kalikan pembilang dan penyebut dengan bentuk sekawan \\((\\sqrt{7} - \\sqrt{3})\\).", "Penyebut: \\((\\sqrt{7} + \\sqrt{3})(\\sqrt{7} - \\sqrt{3}) = 7 - 3 = 4\\).", "Pembilang: \\(12(\\sqrt{7} - \\sqrt{3})\\). Bagi dengan 4: \\(3(\\sqrt{7} - \\sqrt{3})\\)."] },
+    steps: ["Multiply the numerator and denominator by the conjugate, \\((\\sqrt{7} - \\sqrt{3})\\).", "Denominator: \\((\\sqrt{7} + \\sqrt{3})(\\sqrt{7} - \\sqrt{3}) = 7 - 3 = 4\\).", "Numerator: \\(12(\\sqrt{7} - \\sqrt{3})\\). Divide by 4: \\(3(\\sqrt{7} - \\sqrt{3})\\)."] },
   { t: "eksponen", q: "4. Simplify \\(\\dfrac{16^3 \\times 27^2}{8^2 \\times 9^4}\\).",
     opts: ["\\(2^6 \\times 3^{-2}\\)", "\\(2^{18} \\times 3^2\\)", "\\(2^6 \\times 3^2\\)", "\\(2^{10} \\times 3^{-2}\\)"], ans: 0,
-    steps: ["Nyatakan setiap bilangan sebagai pangkat 2 atau 3: \\(16^3 = 2^{12}\\), \\(27^2 = 3^6\\), \\(8^2 = 2^6\\), \\(9^4 = 3^8\\).", "Pembilang: \\(2^{12} \\times 3^6\\). Penyebut: \\(2^6 \\times 3^8\\).", "Kurangkan eksponennya: \\(2^6 \\times 3^{-2}\\)."] },
+    steps: ["Write each number as a power of 2 or 3: \\(16^3 = 2^{12}\\), \\(27^2 = 3^6\\), \\(8^2 = 2^6\\), and \\(9^4 = 3^8\\).", "Numerator: \\(2^{12} \\times 3^6\\). Denominator: \\(2^6 \\times 3^8\\).", "Subtract the exponents: \\(2^6 \\times 3^{-2}\\)."] },
   { t: "cerita", q: "5. A renovation project takes 24 days with 15 workers. How many additional workers are needed to finish it in 18 days?",
     opts: ["15 workers", "10 workers", "20 workers", "5 workers"], ans: 3,
-    steps: ["Total beban kerja \\(= 15 \\times 24 = 360\\) hari-orang.", "Jumlah pekerja yang dibutuhkan untuk 18 hari \\(= 360 \\div 18 = 20\\).", "Pekerja tambahan \\(= 20 - 15 = 5\\)."] },
+    steps: ["Total work \\(= 15 \\times 24 = 360\\) worker-days.", "Workers needed to finish in 18 days \\(= 360 \\div 18 = 20\\).", "Additional workers needed \\(= 20 - 15 = 5\\)."] },
   { t: "cerita", q: "6. Point Q lies between P and R. \\(PQ = (4x - 3)\\) cm, \\(QR = (2x + 7)\\) cm, and \\(PR = 58\\) cm. Find the difference between PQ and QR.",
     opts: ["5 cm", "8 cm", "12 cm", "14 cm"], ans: 1,
-    steps: ["Karena Q berada di antara P dan R: \\(PQ + QR = PR\\), sehingga \\((4x - 3) + (2x + 7) = 58\\).", "\\(6x + 4 = 58\\), jadi \\(x = 9\\).", "\\(PQ = 33\\) cm, \\(QR = 25\\) cm. Selisihnya \\(= 8\\) cm."] },
+    steps: ["Since Q lies between P and R, \\(PQ + QR = PR\\), so \\((4x - 3) + (2x + 7) = 58\\).", "\\(6x + 4 = 58\\), so \\(x = 9\\).", "\\(PQ = 33\\) cm and \\(QR = 25\\) cm. Their difference is 8 cm."] },
   { t: "eksponen", q: "7. Given \\(3^p \\times 3^q = 729\\) and \\(p = q + 2\\), find \\(p \\times q\\).",
     opts: ["6", "8", "12", "16"], ans: 1,
-    steps: ["\\(729 = 3^6\\), sehingga \\(3^{p+q} = 3^6\\) dan \\(p + q = 6\\).", "Substitusikan \\(p = q + 2\\): \\((q + 2) + q = 6\\), sehingga \\(q = 2\\) dan \\(p = 4\\).", "\\(p \\times q = 4 \\times 2 = 8\\)."] },
+    steps: ["\\(729 = 3^6\\), so \\(3^{p+q} = 3^6\\) and \\(p + q = 6\\).", "Substitute \\(p = q + 2\\): \\((q + 2) + q = 6\\), giving \\(q = 2\\) and \\(p = 4\\).", "\\(p \\times q = 4 \\times 2 = 8\\)."] },
   { t: "aljabar", q: "8. Simplify \\(\\dfrac{3x^2 + 5x - 2}{9x^2 - 1}\\).",
     opts: ["\\(\\dfrac{x - 2}{3x - 1}\\)", "\\(\\dfrac{x + 2}{3x - 1}\\)", "\\(\\dfrac{3x - 1}{x + 2}\\)", "\\(\\dfrac{x + 2}{3x + 1}\\)"], ans: 3,
-    steps: ["Faktorkan pembilang: \\(3x^2 + 5x - 2 = (3x - 1)(x + 2)\\).", "Faktorkan penyebut (selisih dua kuadrat): \\(9x^2 - 1 = (3x - 1)(3x + 1)\\).", "Sederhanakan dengan mencoret \\((3x - 1)\\): \\(\\dfrac{x + 2}{3x + 1}\\)."] },
+    steps: ["Factor the numerator: \\(3x^2 + 5x - 2 = (3x - 1)(x + 2)\\).", "Factor the denominator (a difference of squares): \\(9x^2 - 1 = (3x - 1)(3x + 1)\\).", "Cancel \\((3x - 1)\\) to simplify: \\(\\dfrac{x + 2}{3x + 1}\\)."] },
   { t: "cerita", q: "9. A father is 28 years older than his child and is three times the child's age. What will the sum of their ages be in 5 years?",
     opts: ["56 years", "61 years", "66 years", "70 years"], ans: 2,
-    steps: ["Misalkan umur ayah \\(= x\\) dan umur anak \\(= y\\).", "\\(x - y = 28\\) dan \\(x = 3y\\), sehingga \\(3y - y = 28\\), maka \\(y = 14\\) dan \\(x = 42\\).", "Lima tahun lagi: \\((42 + 5) + (14 + 5) = 66\\)."] },
+    steps: ["Let the father's age be \\(x\\) and the child's age be \\(y\\).", "\\(x - y = 28\\) and \\(x = 3y\\), so \\(3y - y = 28\\), giving \\(y = 14\\) and \\(x = 42\\).", "In five years: \\((42 + 5) + (14 + 5) = 66\\)."] },
   { t: "akar", q: "10. Rationalize \\(\\dfrac{18}{\\sqrt{6}}\\) m\u00B2.",
     opts: ["\\(3\\sqrt{6}\\) m\u00B2", "\\(6\\sqrt{3}\\) m\u00B2", "\\(2\\sqrt{6}\\) m\u00B2", "\\(3\\sqrt{3}\\) m\u00B2"], ans: 0,
-    steps: ["Kalikan dengan \\(\\dfrac{\\sqrt{6}}{\\sqrt{6}}\\): \\(\\dfrac{18\\sqrt{6}}{6}\\).", "\\(\\dfrac{18}{6} = 3\\), jadi hasilnya \\(3\\sqrt{6}\\)."] },
+    steps: ["Multiply by \\(\\dfrac{\\sqrt{6}}{\\sqrt{6}}\\): \\(\\dfrac{18\\sqrt{6}}{6}\\).", "\\(\\dfrac{18}{6} = 3\\), so the result is \\(3\\sqrt{6}\\)."] },
   { t: "eksponen", q: "11. Which exponent rule statement is correct?",
     opts: ["\\((5^3)^4 = 5^7\\)", "\\(4^5 \\times 4^{-2} = 4^3\\)", "\\(6^8 : 6^2 = 6^4\\)", "\\(2^3 + 2^3 = 2^6\\)"], ans: 1,
-    steps: ["Periksa setiap pilihan.", "\\((5^3)^4 = 5^{12}\\) (bukan \\(5^7\\)). \\(6^8 : 6^2 = 6^6\\) (bukan \\(6^4\\)). \\(2^3 + 2^3 = 16\\), sedangkan \\(2^6 = 64\\).", "\\(4^5 \\times 4^{-2} = 4^3\\) adalah pernyataan yang benar."] },
+    steps: ["Check each choice.", "\\((5^3)^4 = 5^{12}\\) (not \\(5^7\\)). \\(6^8 : 6^2 = 6^6\\) (not \\(6^4\\)). \\(2^3 + 2^3 = 16\\), while \\(2^6 = 64\\).", "\\(4^5 \\times 4^{-2} = 4^3\\) is the correct statement."] },
   { t: "aljabar", q: "12. Evaluate \\(\\dfrac{2y + 3}{4} - \\dfrac{y - 5}{6}\\).",
     opts: ["\\(\\dfrac{4y + 19}{12}\\)", "\\(\\dfrac{4y - 1}{12}\\)", "\\(\\dfrac{8y + 19}{12}\\)", "\\(\\dfrac{4y + 1}{12}\\)"], ans: 0,
-    steps: ["Gunakan 12 sebagai penyebut yang sama: \\(\\dfrac{3(2y + 3) - 2(y - 5)}{12}\\).", "\\(= \\dfrac{6y + 9 - 2y + 10}{12}\\).", "\\(= \\dfrac{4y + 19}{12}\\)."] },
+    steps: ["Use 12 as the common denominator: \\(\\dfrac{3(2y + 3) - 2(y - 5)}{12}\\).", "\\(= \\dfrac{6y + 9 - 2y + 10}{12}\\).", "\\(= \\dfrac{4y + 19}{12}\\)."] },
   { t: "aljabar", q: "13. Which factorizations are equivalent to \\(6x^2 + 11x - 10\\)?\n(1) \\((3x - 2)(2x + 5)\\)\n(2) \\((6x - 4)\\left(x + \\tfrac{5}{2}\\right)\\)\n(3) \\((3x + 5)(2x - 2)\\)\n(4) \\(2(3x - 2)\\left(x + \\tfrac{5}{2}\\right)\\)",
     opts: ["(1), (3), and (4)", "(1) and (3) only", "(2) and (3) only", "(1), (2), and (4)"], ans: 3,
-    steps: ["Faktorkan terlebih dahulu: \\(6x^2 + 11x - 10 = (3x - 2)(2x + 5)\\).", "(1) sama dengan hasil tersebut, jadi benar.", "(2) \\(= 2(3x - 2) \\cdot \\tfrac{1}{2}(2x + 5) = (3x - 2)(2x + 5)\\), jadi benar.", "(3) \\(= 6x^2 + 4x - 10\\), jadi salah.", "(4) \\(= 2 \\cdot \\tfrac{1}{2} \\cdot (3x - 2)(2x + 5) = (3x - 2)(2x + 5)\\), jadi benar.", "Jadi pernyataan yang benar adalah (1), (2), dan (4)."] },
+    steps: ["First factor the expression: \\(6x^2 + 11x - 10 = (3x - 2)(2x + 5)\\).", "(1) matches the factorization, so it is correct.", "(2) \\(= 2(3x - 2) \\cdot \\tfrac{1}{2}(2x + 5) = (3x - 2)(2x + 5)\\), so it is correct.", "(3) \\(= 6x^2 + 4x - 10\\), so it is incorrect.", "(4) \\(= 2 \\cdot \\tfrac{1}{2} \\cdot (3x - 2)(2x + 5) = (3x - 2)(2x + 5)\\), so it is correct.", "Therefore, (1), (2), and (4) are correct."] },
   { t: "eksponen", q: "14. Express \\(49^3 \\times 343^4\\) as a power with base 7.",
     opts: ["\\(7^{12}\\)", "\\(7^{18}\\)", "\\(7^{24}\\)", "\\(7^{36}\\)"], ans: 1,
     steps: ["\\(49^3 = (7^2)^3 = 7^6\\).", "\\(343^4 = (7^3)^4 = 7^{12}\\).", "\\(7^6 \\times 7^{12} = 7^{18}\\)."] },
   { t: "aljabar", q: "15. Subtract \\(-4k + 9\\) from \\(6k - 5\\).",
     opts: ["\\(10k - 14\\)", "\\(-10k + 14\\)", "\\(2k + 4\\)", "\\(10k + 4\\)"], ans: 0,
-    steps: ["Hitung \\((6k - 5) - (-4k + 9)\\).", "\\(= 6k - 5 + 4k - 9\\).", "\\(= 10k - 14\\)."] },
+    steps: ["Calculate \\((6k - 5) - (-4k + 9)\\).", "\\(= 6k - 5 + 4k - 9\\).", "\\(= 10k - 14\\)."] },
   { t: "aljabar", q: "16. Simplify \\(5(3p - 2q) - 3(4p - 5q)\\).",
     opts: ["\\(3p - 25q\\)", "\\(27p + 5q\\)", "\\(3p + 5q\\)", "\\(3p - 5q\\)"], ans: 2,
-    steps: ["Jabarkan: \\(15p - 10q - 12p + 15q\\).", "Gabungkan suku sejenis: \\(3p + 5q\\)."] },
+    steps: ["Expand: \\(15p - 10q - 12p + 15q\\).", "Combine like terms: \\(3p + 5q\\)."] },
   { t: "eksponen", q: "17. If \\(64^{2n-4} = (-13)^0\\), find \\(n\\).",
     opts: ["0", "1", "2", "4"], ans: 2,
-    steps: ["Setiap bilangan bukan nol yang berpangkat 0 bernilai 1, sehingga \\((-13)^0 = 1\\).", "\\(64 = 2^6\\), sehingga \\(64^{2n-4} = 2^{6(2n-4)}\\).", "Maka \\(6(2n - 4) = 0\\), sehingga \\(2n - 4 = 0\\) dan \\(n = 2\\)."] },
+    steps: ["Any nonzero number raised to the power 0 equals 1, so \\((-13)^0 = 1\\).", "\\(64 = 2^6\\), so \\(64^{2n-4} = 2^{6(2n-4)}\\).", "Therefore, \\(6(2n - 4) = 0\\), so \\(2n - 4 = 0\\) and \\(n = 2\\)."] },
   { t: "eksponen", q: "18. Consider the following statements:\n(1) \\(8^3 \\times 4^5 = 2^{19}\\)\n(2) \\(a^p : a^q = a^{p-q}\\;\\;(a \\neq 0)\\)\n(3) \\(5^{-2} \\times 5^{-3} = \\dfrac{1}{5^6}\\)\n(4) \\((x^3y^2)^4 = x^{12}y^8\\)\nWhich statements are correct?",
-    opts: ["(1), (2), dan (3)", "(1) dan (3) saja", "(1), (2), dan (4)", "(2), (3), dan (4)"], ans: 2,
-    steps: ["(1) \\(8^3 \\times 4^5 = 2^9 \\times 2^{10} = 2^{19}\\), benar.", "(2) Pembagian bilangan berpangkat dengan bilangan pokok sama dilakukan dengan mengurangkan eksponennya, benar.", "(3) \\(5^{-2} \\times 5^{-3} = 5^{-5} = \\dfrac{1}{5^5}\\), bukan \\(\\dfrac{1}{5^6}\\), jadi salah.", "(4) \\((x^3y^2)^4 = x^{12}y^8\\), benar.", "Pernyataan yang benar adalah (1), (2), dan (4)."] },
+    opts: ["(1), (2), and (3)", "(1) and (3) only", "(1), (2), and (4)", "(2), (3), and (4)"], ans: 2,
+    steps: ["(1) \\(8^3 \\times 4^5 = 2^9 \\times 2^{10} = 2^{19}\\), so it is correct.", "(2) When dividing powers with the same base, subtract the exponents; this is correct.", "(3) \\(5^{-2} \\times 5^{-3} = 5^{-5} = \\dfrac{1}{5^5}\\), not \\(\\dfrac{1}{5^6}\\), so it is incorrect.", "(4) \\((x^3y^2)^4 = x^{12}y^8\\), so it is correct.", "The correct statements are (1), (2), and (4)."] },
   { t: "eksponen", q: "19. Given \\(2^{3x-1} = 128\\), find \\(2x + 3\\).",
     opts: ["6", "7", "\\(\\dfrac{25}{3}\\)", "10"], ans: 2,
-    steps: ["\\(128 = 2^7\\), sehingga \\(3x - 1 = 7\\) dan diperoleh \\(x = \\dfrac{8}{3}\\).", "\\(2x + 3 = \\dfrac{16}{3} + 3 = \\dfrac{16}{3} + \\dfrac{9}{3} = \\dfrac{25}{3}\\).", "Jadi nilai dari \\(2x + 3\\) adalah \\(\\dfrac{25}{3}\\) (pilihan C)."] },
+    steps: ["\\(128 = 2^7\\), so \\(3x - 1 = 7\\), giving \\(x = \\dfrac{8}{3}\\).", "\\(2x + 3 = \\dfrac{16}{3} + 3 = \\dfrac{16}{3} + \\dfrac{9}{3} = \\dfrac{25}{3}\\).", "Therefore, \\(2x + 3 = \\dfrac{25}{3}\\) (choice C)."] },
   { t: "eksponen", q: "20. Simplify \\(\\dfrac{12a^4b^{-2}c^5}{18a^3b^3c^2}\\).",
     opts: ["\\(\\dfrac{2ac^3}{3b^5}\\)", "\\(\\dfrac{2c^3}{3a^3b^5}\\)", "\\(\\dfrac{2b^5c^3}{3a^3}\\)", "\\(\\dfrac{3c^3}{2a^3b^5}\\)"], ans: 0,
-    steps: ["Sederhanakan bilangan: \\(\\dfrac{12}{18} = \\dfrac{2}{3}\\).", "\\(a\\): \\(a^4 \\div a^3 = a^1 = a\\).", "\\(b\\): \\(b^{-2} \\div b^3 = b^{-5} = \\dfrac{1}{b^5}\\).", "\\(c\\): \\(c^5 \\div c^2 = c^3\\).", "Hasil: \\(\\dfrac{2ac^3}{3b^5}\\)."] },
+    steps: ["Simplify the coefficients: \\(\\dfrac{12}{18} = \\dfrac{2}{3}\\).", "\\(a\\): \\(a^4 \\div a^3 = a^1 = a\\).", "\\(b\\): \\(b^{-2} \\div b^3 = b^{-5} = \\dfrac{1}{b^5}\\).", "\\(c\\): \\(c^5 \\div c^2 = c^3\\).", "Result: \\(\\dfrac{2ac^3}{3b^5}\\)."] },
   { t: "akar", q: "21. Evaluate \\(3\\sqrt{48} - 2\\sqrt{27} + \\sqrt{75}\\).",
     opts: ["\\(9\\sqrt{3}\\)", "\\(10\\sqrt{3}\\)", "\\(11\\sqrt{3}\\)", "\\(23\\sqrt{3}\\)"], ans: 2,
-    steps: ["Sederhanakan setiap bentuk akar: \\(\\sqrt{48} = 4\\sqrt{3}\\), \\(\\sqrt{27} = 3\\sqrt{3}\\), \\(\\sqrt{75} = 5\\sqrt{3}\\).", "\\(3(4\\sqrt{3}) - 2(3\\sqrt{3}) + 5\\sqrt{3} = 12\\sqrt{3} - 6\\sqrt{3} + 5\\sqrt{3}\\).", "\\(= 11\\sqrt{3}\\)."] },
+    steps: ["Simplify each radical: \\(\\sqrt{48} = 4\\sqrt{3}\\), \\(\\sqrt{27} = 3\\sqrt{3}\\), and \\(\\sqrt{75} = 5\\sqrt{3}\\).", "\\(3(4\\sqrt{3}) - 2(3\\sqrt{3}) + 5\\sqrt{3} = 12\\sqrt{3} - 6\\sqrt{3} + 5\\sqrt{3}\\).", "\\(= 11\\sqrt{3}\\)."] },
   { t: "akar", q: "22. Evaluate \\((2\\sqrt{5} + 3)(2\\sqrt{5} - 3)\\).",
     opts: ["1", "11", "17", "29"], ans: 1,
-    steps: ["Gunakan rumus selisih dua kuadrat: \\((a + b)(a - b) = a^2 - b^2\\).", "\\((2\\sqrt{5})^2 - 3^2 = 20 - 9 = 11\\)."] },
+    steps: ["Use the difference of squares formula: \\((a + b)(a - b) = a^2 - b^2\\).", "\\((2\\sqrt{5})^2 - 3^2 = 20 - 9 = 11\\)."] },
   { t: "eksponen", q: "23. The average distance from a planet to its star is \\(1.5 \\times 10^8\\) km. Light travels at \\(3 \\times 10^5\\) km/s. How long does light take to travel from the star to the planet?",
     opts: ["50 seconds", "500 seconds", "2,000 seconds", "5,000 seconds"], ans: 1,
-    steps: ["Gunakan rumus waktu \\(=\\) jarak \\(\\div\\) kecepatan.", "\\((1{,}5 \\times 10^8) \\div (3 \\times 10^5) = 0{,}5 \\times 10^3 = 500\\) detik."] },
+    steps: ["Use the formula: time \\(=\\) distance \\(\\div\\) speed.", "\\((1.5 \\times 10^8) \\div (3 \\times 10^5) = 0.5 \\times 10^3 = 500\\) seconds."] },
   { t: "cerita", q: "24. A box truck has a 1,200 kg capacity and weighs 140 kg. Each box weighs 35 kg. What is the maximum number of boxes it can carry?",
     opts: ["29 boxes", "30 boxes", "31 boxes", "34 boxes"], ans: 1,
-    steps: ["Kapasitas yang tersisa \\(= 1.200 - 140 = 1.060\\) kg.", "\\(1.060 \\div 35 \\approx 30{,}3\\).", "Kotak harus berupa bilangan bulat, jadi jawabannya 30."] },
+    steps: ["Remaining capacity \\(= 1,200 - 140 = 1,060\\) kg.", "\\(1,060 \\div 35 \\approx 30.3\\).", "The number of boxes must be a whole number, so the answer is 30."] },
   { t: "cerita", q: "25. A futsal court rental costs a fixed Rp50,000 plus Rp85,000 per hour. If the total cost is Rp390,000 for h hours, which equation and rental duration are correct?",
     opts: ["\\(85,000h + 50,000 = 390,000\\); 4 hours", "\\(50,000h + 85,000 = 390,000\\); 4 hours", "\\(85,000h - 50,000 = 390,000\\); 5 hours", "\\(135,000h = 390,000\\); 3 hours"], ans: 0,
-    steps: ["Biaya total \\(=\\) biaya tetap \\(+\\) biaya per jam: \\(85.000h + 50.000 = 390.000\\).", "\\(85.000h = 340.000\\), sehingga \\(h = 4\\) jam."] }
+    steps: ["Total cost \\(=\\) fixed fee \\(+\\) hourly rate: \\(85,000h + 50,000 = 390,000\\).", "\\(85,000h = 340,000\\), so \\(h = 4\\) hours."] }
 ];
 
 const essayData = [
   { t: "akar", q: "1. A rectangular pool is \\((6 + \\sqrt{12})\\) m long and \\((4 + \\sqrt{3})\\) m wide.\na) Find its perimeter in simplest form.\nb) Find its area in simplest form.",
-    steps: ["Ubah \\(\\sqrt{12} = 2\\sqrt{3}\\), sehingga panjang \\(= 6 + 2\\sqrt{3}\\).", "a) Keliling \\(= 2(\\text{panjang} + \\text{lebar}) = 2(10 + 3\\sqrt{3}) = 20 + 6\\sqrt{3}\\) m.", "b) Luas \\(= (6 + 2\\sqrt{3})(4 + \\sqrt{3}) = 24 + 6\\sqrt{3} + 8\\sqrt{3} + 6 = 30 + 14\\sqrt{3}\\) m\u00B2."],
+    steps: ["Simplify \\(\\sqrt{12} = 2\\sqrt{3}\\), so the length is \\(6 + 2\\sqrt{3}\\).", "a) Perimeter \\(= 2(\\text{length} + \\text{width}) = 2(10 + 3\\sqrt{3}) = 20 + 6\\sqrt{3}\\) m.", "b) Area \\(= (6 + 2\\sqrt{3})(4 + \\sqrt{3}) = 24 + 6\\sqrt{3} + 8\\sqrt{3} + 6 = 30 + 14\\sqrt{3}\\) m\u00B2."],
     ans: "a) \\(20 + 6\\sqrt{3}\\) m;   b) \\(30 + 14\\sqrt{3}\\) m\u00B2" },
   { t: "aljabar", q: "2. A rectangular garden has an area of \\((3x^2 + 14x - 24)\\) m\u00B2 and a length of \\((3x - 4)\\) m. Find its width.",
-    steps: ["Faktorkan luasnya: \\(3x^2 + 14x - 24 = (3x - 4)(x + 6)\\).", "Lebar \\(=\\) luas \\(\\div\\) panjang \\(= (x + 6)\\) m."],
+    steps: ["Factor the area expression: \\(3x^2 + 14x - 24 = (3x - 4)(x + 6)\\).", "Width \\(=\\) area \\(\\div\\) length \\(= (x + 6)\\) m."],
     ans: "\\((x + 6)\\) m" },
   { t: "cerita", q: "3. Daniel cycles to a park at 12 km/h and returns at 18 km/h. His total cycling time is 50 minutes. How far is the park from his home?",
-    steps: ["Misalkan jaraknya \\(d\\) km. Ubah 50 menit menjadi \\(\\dfrac{5}{6}\\) jam.", "\\(\\dfrac{d}{12} + \\dfrac{d}{18} = \\dfrac{5}{6}\\). Kalikan semua ruas dengan 36: \\(3d + 2d = 30\\).", "\\(5d = 30\\), sehingga \\(d = 6\\) km."],
+    steps: ["Let the distance be \\(d\\) km. Convert 50 minutes to \\(\\dfrac{5}{6}\\) of an hour.", "\\(\\dfrac{d}{12} + \\dfrac{d}{18} = \\dfrac{5}{6}\\). Multiply both sides by 36: \\(3d + 2d = 30\\).", "\\(5d = 30\\), so \\(d = 6\\) km."],
     ans: "6 km" },
   { t: "akar", q: "4. Mrs. Rina has \\(24\\sqrt{3}\\) dm\u00B2 of batik fabric. She cuts it into \\((3 + \\sqrt{3})\\) equal pieces. Find the area of each piece in simplest form.",
-    steps: ["Luas setiap bagian \\(= \\dfrac{24\\sqrt{3}}{3 + \\sqrt{3}}\\).", "Kalikan dengan bentuk sekawan \\(\\dfrac{3 - \\sqrt{3}}{3 - \\sqrt{3}}\\). Penyebutnya menjadi \\(9 - 3 = 6\\).", "Pembilang: \\(24\\sqrt{3}(3 - \\sqrt{3}) = 72\\sqrt{3} - 72\\). Bagi dengan 6: \\(12\\sqrt{3} - 12\\)."],
-    ans: "\\(12\\sqrt{3} - 12\\) dm\u00B2 (\\(\\approx 8{,}78\\) dm\u00B2)" },
+    steps: ["Area of each piece \\(= \\dfrac{24\\sqrt{3}}{3 + \\sqrt{3}}\\).", "Multiply by the conjugate \\(\\dfrac{3 - \\sqrt{3}}{3 - \\sqrt{3}}\\). The denominator becomes \\(9 - 3 = 6\\).", "Numerator: \\(24\\sqrt{3}(3 - \\sqrt{3}) = 72\\sqrt{3} - 72\\). Divide by 6: \\(12\\sqrt{3} - 12\\)."],
+    ans: "\\(12\\sqrt{3} - 12\\) dm\u00B2 (\\(\\approx 8.78\\) dm\u00B2)" },
   { t: "cerita", q: "5. A competition has 40 questions. A correct answer earns +4 points, an incorrect answer earns \u22122, and an unanswered question earns \u22121.\na) Michelle: 28 correct, 7 incorrect, 5 unanswered.\nb) Kevin: 31 correct, 5 incorrect, 4 unanswered.",
-    steps: ["Model: \\(\\text{skor} = 4(\\text{benar}) - 2(\\text{salah}) - 1(\\text{tidak dijawab})\\).", "a) \\(4(28) - 2(7) - 1(5) = 112 - 14 - 5 = 93\\).", "b) \\(4(31) - 2(5) - 1(4) = 124 - 10 - 4 = 110\\)."],
+    steps: ["Model: \\(\\text{score} = 4(\\text{correct}) - 2(\\text{incorrect}) - 1(\\text{unanswered})\\).", "a) \\(4(28) - 2(7) - 1(5) = 112 - 14 - 5 = 93\\).", "b) \\(4(31) - 2(5) - 1(4) = 124 - 10 - 4 = 110\\)."],
     ans: "a) \\(4(28) - 2(7) - 1(5) = 93\\);   b) \\(4(31) - 2(5) - 1(4) = 110\\)" },
   { t: "eksponen", q: "6. Evaluate \\(27^{2/3} + 16^{3/4} - \\left(\\tfrac{1}{5}\\right)^{-2}\\).",
     steps: ["\\(27^{2/3} = (\\sqrt[3]{27})^2 = 3^2 = 9\\).", "\\(16^{3/4} = (\\sqrt[4]{16})^3 = 2^3 = 8\\).", "\\(\\left(\\tfrac{1}{5}\\right)^{-2} = 5^2 = 25\\).", "\\(9 + 8 - 25 = -8\\)."],
     ans: "\\(-8\\)" },
   { t: "eksponen", q: "7. Express using positive exponents and simplify: \\(\\left(\\dfrac{4x^{-3}y^5z^2}{12x^2y^{-1}z^4}\\right)^2\\).",
-    steps: ["Sederhanakan bagian dalam: \\(\\dfrac{4}{12} = \\dfrac{1}{3}\\); \\(x\\): \\(x^{-3-2} = x^{-5}\\); \\(y\\): \\(y^{5+1} = y^6\\); \\(z\\): \\(z^{2-4} = z^{-2}\\).", "Bagian dalam \\(= \\dfrac{1}{3}x^{-5}y^6z^{-2}\\).", "Kuadratkan: \\(\\dfrac{1}{9}x^{-10}y^{12}z^{-4} = \\dfrac{y^{12}}{9x^{10}z^4}\\)."],
+    steps: ["Simplify the expression inside the parentheses: \\(\\dfrac{4}{12} = \\dfrac{1}{3}\\); for \\(x\\), \\(x^{-3-2} = x^{-5}\\); for \\(y\\), \\(y^{5+1} = y^6\\); for \\(z\\), \\(z^{2-4} = z^{-2}\\).", "The expression inside the parentheses is \\(\\dfrac{1}{3}x^{-5}y^6z^{-2}\\).", "Square it: \\(\\dfrac{1}{9}x^{-10}y^{12}z^{-4} = \\dfrac{y^{12}}{9x^{10}z^4}\\)."],
     ans: "\\(\\dfrac{y^{12}}{9x^{10}z^4}\\)" },
   { t: "eksponen", q: "8. Solve for x: \\(25^{x + 2} = 125^{2x - 4}\\).",
-    steps: ["Nyatakan kedua ruas dengan bilangan pokok 5: \\(25 = 5^2\\), \\(125 = 5^3\\).", "\\(5^{2(x+2)} = 5^{3(2x-4)}\\).", "\\(2x + 4 = 6x - 12\\), sehingga \\(4x = 16\\) dan diperoleh \\(x = 4\\)."],
+    steps: ["Rewrite both sides using base 5: \\(25 = 5^2\\), \\(125 = 5^3\\).", "\\(5^{2(x+2)} = 5^{3(2x-4)}\\).", "\\(2x + 4 = 6x - 12\\), so \\(4x = 16\\) and \\(x = 4\\)."],
     ans: "x = 4" },
   { t: "akar", q: "9. Simplify \\(\\dfrac{10}{\\sqrt{8} - \\sqrt{3}} - 2\\sqrt{18} + \\sqrt{12}\\).",
-    steps: ["Rasionalkan penyebut: \\(\\dfrac{10}{\\sqrt{8} - \\sqrt{3}} = \\dfrac{10(\\sqrt{8} + \\sqrt{3})}{5} = 2\\sqrt{8} + 2\\sqrt{3} = 4\\sqrt{2} + 2\\sqrt{3}\\).", "\\(2\\sqrt{18} = 2 \\cdot 3\\sqrt{2} = 6\\sqrt{2}\\).", "\\(\\sqrt{12} = 2\\sqrt{3}\\).", "Hasilnya: \\(4\\sqrt{2} + 2\\sqrt{3} - 6\\sqrt{2} + 2\\sqrt{3} = 4\\sqrt{3} - 2\\sqrt{2}\\)."],
+    steps: ["Rationalize the denominator: \\(\\dfrac{10}{\\sqrt{8} - \\sqrt{3}} = \\dfrac{10(\\sqrt{8} + \\sqrt{3})}{5} = 2\\sqrt{8} + 2\\sqrt{3} = 4\\sqrt{2} + 2\\sqrt{3}\\).", "\\(2\\sqrt{18} = 2 \\cdot 3\\sqrt{2} = 6\\sqrt{2}\\).", "\\(\\sqrt{12} = 2\\sqrt{3}\\).", "The result is \\(4\\sqrt{2} + 2\\sqrt{3} - 6\\sqrt{2} + 2\\sqrt{3} = 4\\sqrt{3} - 2\\sqrt{2}\\)."],
     ans: "\\(4\\sqrt{3} - 2\\sqrt{2}\\)" },
   { t: "akar", q: "10. A right triangle has legs measuring \\((3\\sqrt{2} + 1)\\) cm and \\((3\\sqrt{2} - 1)\\) cm. Find the hypotenuse in simplest form.",
-    steps: ["Gunakan teorema Pythagoras: \\(c^2 = a^2 + b^2\\).", "\\((3\\sqrt{2} + 1)^2 = 18 + 6\\sqrt{2} + 1 = 19 + 6\\sqrt{2}\\).", "\\((3\\sqrt{2} - 1)^2 = 19 - 6\\sqrt{2}\\).", "Jumlahnya \\(= 38\\), sehingga \\(c = \\sqrt{38}\\) cm."],
+    steps: ["Use the Pythagorean Theorem: \\(c^2 = a^2 + b^2\\).", "\\((3\\sqrt{2} + 1)^2 = 18 + 6\\sqrt{2} + 1 = 19 + 6\\sqrt{2}\\).", "\\((3\\sqrt{2} - 1)^2 = 19 - 6\\sqrt{2}\\).", "Their sum is 38, so \\(c = \\sqrt{38}\\) cm."],
     ans: "\\(\\sqrt{38}\\) cm" },
   { t: "cerita", q: "11. At a school store, 3 notebooks and 2 pens cost Rp23,000. A notebook costs Rp1,000 more than a pen. Find the price of each item.",
-    steps: ["Misalkan harga pulpen \\(= p\\). Maka harga buku tulis \\(= p + 1.000\\).", "\\(3(p + 1.000) + 2p = 23.000\\).", "\\(5p + 3.000 = 23.000\\), sehingga \\(p = 4.000\\).", "Harga buku tulis \\(= 5.000\\)."],
+    steps: ["Let the price of a pen be \\(p\\). Then a notebook costs \\(p + 1,000\\).", "\\(3(p + 1,000) + 2p = 23,000\\).", "\\(5p + 3,000 = 23,000\\), so \\(p = 4,000\\).", "A notebook costs Rp5,000."],
     ans: "Notebook: Rp5,000;  Pen: Rp4,000" },
   { t: "aljabar", q: "12. Simplify \\(\\dfrac{x^2 - 16}{2x^2 + 7x - 4} : \\dfrac{x + 4}{2x - 1}\\).",
-    steps: ["Pembagian diubah menjadi perkalian dengan kebalikan pecahan kedua: \\(\\dfrac{x^2 - 16}{2x^2 + 7x - 4} \\times \\dfrac{2x - 1}{x + 4}\\).", "Faktorkan: \\(x^2 - 16 = (x - 4)(x + 4)\\) dan \\(2x^2 + 7x - 4 = (2x - 1)(x + 4)\\).", "Sederhanakan dengan mencoret \\((x + 4)\\) dan \\((2x - 1)\\): hasilnya \\(\\dfrac{x - 4}{x + 4}\\)."],
+    steps: ["Rewrite the division as multiplication by the reciprocal of the second fraction: \\(\\dfrac{x^2 - 16}{2x^2 + 7x - 4} \\times \\dfrac{2x - 1}{x + 4}\\).", "Factor: \\(x^2 - 16 = (x - 4)(x + 4)\\) and \\(2x^2 + 7x - 4 = (2x - 1)(x + 4)\\).", "Cancel \\((x + 4)\\) and \\((2x - 1)\\) to simplify: \\(\\dfrac{x - 4}{x + 4}\\)."],
     ans: "\\(\\dfrac{x - 4}{x + 4}\\)" },
   { t: "cerita", q: "13. A dormitory's food supply will feed 36 residents for 20 days. After 5 days, 6 residents move out. How many more days will the remaining food last?",
-    steps: ["Total persediaan makanan \\(= 36 \\times 20 = 720\\) orang-hari.", "Makanan yang digunakan selama 5 hari \\(= 36 \\times 5 = 180\\) orang-hari, sehingga tersisa 540.", "Penghuni yang tersisa berjumlah 30 orang: \\(540 \\div 30 = 18\\) hari."],
-    ans: "18 hari lagi" },
+    steps: ["Total food supply \\(= 36 \\times 20 = 720\\) resident-days.", "Food used during the first 5 days \\(= 36 \\times 5 = 180\\) resident-days, leaving 540.", "There are 30 residents left: \\(540 \\div 30 = 18\\) days."],
+    ans: "18 more days" },
   { t: "aljabar", q: "14. A rectangular photo has length \\((3x + 5)\\) cm and width \\((2x - 1)\\) cm. Its perimeter is at most 58 cm and \\(x \\gt \\tfrac{1}{2}\\). Find the range of x and the maximum dimensions.",
-    steps: ["Keliling \\(= 2[(3x + 5) + (2x - 1)] = 10x + 8 \\le 58\\).", "\\(10x \\le 50\\), sehingga \\(x \\le 5\\).", "Gabungkan dengan \\(x \\gt \\tfrac{1}{2}\\): \\(\\tfrac{1}{2} \\lt x \\le 5\\).", "Saat \\(x = 5\\): panjang \\(= 20\\) cm dan lebar \\(= 9\\) cm."],
-    ans: "\\(\\tfrac{1}{2} \\lt x \\le 5\\);  ukuran maksimum \\(20 \\times 9\\) cm" },
+    steps: ["Perimeter \\(= 2[(3x + 5) + (2x - 1)] = 10x + 8 \\le 58\\).", "\\(10x \\le 50\\), so \\(x \\le 5\\).", "Combine this with \\(x \\gt \\tfrac{1}{2}\\): \\(\\tfrac{1}{2} \\lt x \\le 5\\).", "When \\(x = 5\\), the length is 20 cm and the width is 9 cm."],
+    ans: "\\(\\tfrac{1}{2} \\lt x \\le 5\\); maximum dimensions: \\(20 \\times 9\\) cm" },
   { t: "eksponen", q: "15. A bacteria population doubles every 20 minutes. There are 50 bacteria at 8:00 a.m. How many will there be at 10:20 a.m. the same day?",
-    steps: ["Dari pukul 08.00 hingga 10.20 ada 140 menit.", "\\(140 \\div 20 = 7\\) kali pelipatan.", "\\(50 \\times 2^7 = 50 \\times 128 = 6.400\\)."],
-    ans: "6.400 bakteri" }
+    steps: ["From 8:00 a.m. to 10:20 a.m. is 140 minutes.", "\\(140 \\div 20 = 7\\) doublings.", "\\(50 \\times 2^7 = 50 \\times 128 = 6,400\\)."],
+    ans: "6,400 bacteria" }
 ];
 
 const hotsMC = [
   { bab: "Exponents", q: "1. Without calculating the full values, compare \\(2^{50}\\) and \\(5^{20}\\). Which statement is correct?",
     opts: ["\\(2^{50}\\) is greater than \\(5^{20}\\)", "\\(5^{20}\\) is greater than \\(2^{50}\\)", "They are equal", "Cannot be determined without a calculator"], ans: 0,
-    steps: ["Trik: samakan pangkatnya. \\(50 = 5 \\times 10\\), sehingga \\(2^{50} = (2^5)^{10} = 32^{10}\\).", "\\(20 = 2 \\times 10\\), sehingga \\(5^{20} = (5^2)^{10} = 25^{10}\\).", "Keduanya kini berpangkat 10, jadi cukup bandingkan basisnya: \\(32 \\gt 25\\), maka \\(32^{10} \\gt 25^{10}\\).", "Jadi \\(2^{50}\\) lebih besar \u2014 tanpa perlu kalkulator."] },
+    steps: ["Make the exponents match: \\(50 = 5 \\times 10\\), so \\(2^{50} = (2^5)^{10} = 32^{10}\\).", "\\(20 = 2 \\times 10\\), so \\(5^{20} = (5^2)^{10} = 25^{10}\\).", "Both expressions are now raised to the 10th power, so compare the bases: \\(32 \\gt 25\\), which means \\(32^{10} \\gt 25^{10}\\).", "Therefore, \\(2^{50}\\) is greater, without using a calculator."] },
   { bab: "Exponents", q: "2. Four students solve these exponent problems:\n(1) Ali: \\(5^6 : 5^2 = 5^3\\)\n(2) Beni: \\(5^6 : 5^2 = 5^4\\)\n(3) Cita: \\((2^3)^2 = 2^6\\)\n(4) Dita: \\(2^3 + 2^4 = 2^7\\)\nWhich students are correct?",
-    opts: ["Beni dan Cita", "Ali dan Dita", "Beni dan Dita", "Cita dan Dita"], ans: 0,
-    steps: ["Pembagian dengan basis sama: pangkat DIKURANGKAN. \\(5^6 : 5^2 = 5^{6-2} = 5^4\\), jadi Beni benar dan Ali salah.", "Pangkat dari pangkat: pangkat DIKALIKAN. \\((2^3)^2 = 2^{3 \\times 2} = 2^6\\), jadi Cita benar.", "Sifat pangkat TIDAK berlaku untuk penjumlahan: \\(2^3 + 2^4 = 8 + 16 = 24\\), sedangkan \\(2^7 = 128\\). Dita salah.", "Kesimpulan: yang benar adalah Beni dan Cita. Kesalahan Dita adalah jebakan yang paling sering muncul."] },
+    opts: ["Beni and Cita", "Ali and Dita", "Beni and Dita", "Cita and Dita"], ans: 0,
+    steps: ["When dividing powers with the same base, SUBTRACT the exponents: \\(5^6 : 5^2 = 5^{6-2} = 5^4\\). Beni is correct and Ali is not.", "For a power raised to a power, MULTIPLY the exponents: \\((2^3)^2 = 2^{3 \\times 2} = 2^6\\). Cita is correct.", "Exponent rules do NOT apply to addition: \\(2^3 + 2^4 = 8 + 16 = 24\\), while \\(2^7 = 128\\). Dita is incorrect.", "Therefore, Beni and Cita are correct. Dita's error is a common trap."] },
   { bab: "Radicals", q: "3. Without a calculator, arrange \\(8\\), \\(\\sqrt{65}\\), and \\(3\\sqrt{7}\\) from least to greatest.",
     opts: ["\\(3\\sqrt{7},\\ 8,\\ \\sqrt{65}\\)", "\\(8,\\ 3\\sqrt{7},\\ \\sqrt{65}\\)", "\\(3\\sqrt{7},\\ \\sqrt{65},\\ 8\\)", "\\(8,\\ \\sqrt{65},\\ 3\\sqrt{7}\\)"], ans: 0,
-    steps: ["Ubah semua bilangan ke bentuk akar agar mudah dibandingkan: \\(8 = \\sqrt{64}\\).", "\\(3\\sqrt{7} = \\sqrt{9 \\times 7} = \\sqrt{63}\\). Ingat: \\(a\\sqrt{b} = \\sqrt{a^2 \\times b}\\).", "Sekarang bandingkan angka di dalam akar: \\(\\sqrt{63}, \\sqrt{64}, \\sqrt{65}\\) dan \\(63 \\lt 64 \\lt 65\\).", "Jadi urutan dari terkecil: \\(3\\sqrt{7}\\), lalu 8, lalu \\(\\sqrt{65}\\)."] },
+    steps: ["Rewrite each number as a radical to make comparison easier: \\(8 = \\sqrt{64}\\).", "\\(3\\sqrt{7} = \\sqrt{9 \\times 7} = \\sqrt{63}\\). Recall that \\(a\\sqrt{b} = \\sqrt{a^2 \\times b}\\).", "Now compare the numbers under the roots: \\(\\sqrt{63}, \\sqrt{64}, \\sqrt{65}\\), and \\(63 \\lt 64 \\lt 65\\).", "From least to greatest: \\(3\\sqrt{7}\\), then 8, then \\(\\sqrt{65}\\)."] },
   { bab: "Pythagorean Theorem & Radicals", q: "4. A 6 m ladder leans against a wall, with its foot 2 m from the wall. How high up the wall does it reach?",
     opts: ["\\(4\\sqrt{2}\\) m", "\\(5\\sqrt{2}\\) m", "\\(\\sqrt{34}\\) m", "\\(3\\sqrt{3}\\) m"], ans: 0,
-    steps: ["Tangga, dinding, dan tanah membentuk segitiga siku-siku: tangga adalah sisi miring (6 m).", "Tinggi dinding \\(= \\sqrt{6^2 - 2^2} = \\sqrt{36 - 4} = \\sqrt{32}\\).", "Sederhanakan: \\(\\sqrt{32} = \\sqrt{16 \\times 2} = 4\\sqrt{2} \\approx 5{,}66\\) m.", "Analisis HOTS: jika kaki tangga digeser mendekat menjadi 1 m, tinggi menjadi \\(\\sqrt{36 - 1} = \\sqrt{35} \\approx 5{,}92\\) m \u2014 tangga NAIK. Makin tegak tangga berdiri, makin tinggi ujungnya."] },
+    steps: ["The ladder, wall, and ground form a right triangle. The ladder is the hypotenuse (6 m).", "Height up the wall \\(= \\sqrt{6^2 - 2^2} = \\sqrt{36 - 4} = \\sqrt{32}\\).", "Simplify: \\(\\sqrt{32} = \\sqrt{16 \\times 2} = 4\\sqrt{2} \\approx 5.66\\) m.", "Further insight: if the ladder's foot moves closer, to 1 m from the wall, its height becomes \\(\\sqrt{36 - 1} = \\sqrt{35} \\approx 5.92\\) m. The ladder reaches HIGHER as it stands more upright."] },
   { bab: "Number Patterns", q: "5. Rectangular tables are placed in one long row in a school cafeteria. One table seats 6, two tables seat 8, and three tables seat 10. Find a formula for the number of seats for n tables.",
     opts: ["\\(2n + 4\\)", "\\(4n + 2\\)", "\\(6n\\)", "\\(2(n + 1)\\)"], ans: 0,
-    steps: ["Perhatikan polanya: 6, 8, 10 \u2014 naik tetap 2 setiap meja ditambah. Pola naik tetap \u2192 bentuknya \\(a \\times n + c\\) dengan \\(a = 2\\).", "Substitusi \\(n = 1\\): \\(2(1) + c = 6\\), sehingga \\(c = 4\\). Rumusnya \\(2n + 4\\).", "Uji dengan \\(n = 2\\): \\(2(2) + 4 = 8\\) \u2713 dan \\(n = 3\\): \\(2(3) + 4 = 10\\) \u2713.", "Perhatikan jebakan \\(4n + 2\\): benar untuk \\(n = 1\\) (6), tetapi salah untuk \\(n = 2\\) (10, seharusnya 8). Selalu uji pola pada n yang kedua!", "Info tambahan: agar dapat 40 kursi, \\(2n + 4 = 40\\) sehingga \\(n = 18\\) meja."] },
+    steps: ["The sequence is 6, 8, 10: it increases by 2 for each additional table. A constant increase suggests a formula \\(a \\times n + c\\), with \\(a = 2\\).", "Substitute \\(n = 1\\): \\(2(1) + c = 6\\), so \\(c = 4\\). The formula is \\(2n + 4\\).", "Check \\(n = 2\\): \\(2(2) + 4 = 8\\) \u2713, and \\(n = 3\\): \\(2(3) + 4 = 10\\) \u2713.", "Watch out for \\(4n + 2\\): it works for \\(n = 1\\) (6) but not for \\(n = 2\\) (10 instead of 8). Always test the pattern with the second value of n!", "For 40 seats, solve \\(2n + 4 = 40\\), giving \\(n = 18\\) tables."] },
   { bab: "Systems of Linear Equations", q: "6. At a shopping centre, Ani pays Rp19,000 to park 2 motorcycles and 3 cars. Bela pays Rp11,000 to park 4 motorcycles and 1 car for the same duration. What are the parking rates for one motorcycle and one car?",
-    opts: ["Rp1.400 dan Rp5.400", "Rp1.500 dan Rp5.000", "Rp2.000 dan Rp4.600", "Rp1.200 dan Rp5.600"], ans: 0,
-    steps: ["Misalkan tarif motor \\(= m\\) dan tarif mobil \\(= M\\). Susun dua persamaan: \\(2m + 3M = 19.000\\) dan \\(4m + M = 11.000\\).", "Dari persamaan kedua: \\(M = 11.000 - 4m\\) (substitusi).", "Masukkan ke persamaan pertama: \\(2m + 3(11.000 - 4m) = 19.000\\) sehingga \\(2m + 33.000 - 12m = 19.000\\).", "\\(-10m = -14.000\\), sehingga \\(m = 1.400\\). Maka \\(M = 11.000 - 4(1.400) = 5.400\\).", "Periksa: \\(2(1.400) + 3(5.400) = 2.800 + 16.200 = 19.000\\) \u2713 dan \\(4(1.400) + 5.400 = 11.000\\) \u2713."] },
+    opts: ["Rp1,400 and Rp5,400", "Rp1,500 and Rp5,000", "Rp2,000 and Rp4,600", "Rp1,200 and Rp5,600"], ans: 0,
+    steps: ["Let the motorcycle rate be \\(m\\) and the car rate be \\(M\\). The equations are \\(2m + 3M = 19,000\\) and \\(4m + M = 11,000\\).", "From the second equation: \\(M = 11,000 - 4m\\) (substitution).", "Substitute into the first equation: \\(2m + 3(11,000 - 4m) = 19,000\\), so \\(2m + 33,000 - 12m = 19,000\\).", "\\(-10m = -14,000\\), so \\(m = 1,400\\). Then \\(M = 11,000 - 4(1,400) = 5,400\\).", "Check: \\(2(1,400) + 3(5,400) = 2,800 + 16,200 = 19,000\\) \u2713 and \\(4(1,400) + 5,400 = 11,000\\) \u2713."] },
   { bab: "Pythagorean Theorem", q: "7. Consider these sets of triangle side lengths:\n(1) 6, 8, 10\n(2) 7, 24, 25\n(3) 5, 12, 14\n(4) 9, 12, 15\nWhich sets MUST form right triangles?",
-    opts: ["(1), (2), dan (4)", "(1) dan (2) saja", "(1), (2), dan (3)", "(2), (3), dan (4)"], ans: 0,
-    steps: ["Syarat siku-siku: kuadrat sisi TERPANJANG = jumlah kuadrat dua sisi lainnya.", "(1) \\(6^2 + 8^2 = 36 + 64 = 100 = 10^2\\) \u2713.", "(2) \\(7^2 + 24^2 = 49 + 576 = 625 = 25^2\\) \u2713.", "(3) \\(5^2 + 12^2 = 25 + 144 = 169\\), sedangkan \\(14^2 = 196\\). Karena \\(169 \\neq 196\\), kelompok ini bukan siku-siku \u2717.", "(4) \\(9^2 + 12^2 = 81 + 144 = 225 = 15^2\\) \u2713.", "Jadi kelompok (1), (2), dan (4). Angka-angka ini disebut tripel Pythagoras."] },
+    opts: ["(1), (2), and (4)", "(1) and (2) only", "(1), (2), and (3)", "(2), (3), and (4)"], ans: 0,
+    steps: ["For a right triangle, the square of the LONGEST side equals the sum of the squares of the other two sides.", "(1) \\(6^2 + 8^2 = 36 + 64 = 100 = 10^2\\) \u2713.", "(2) \\(7^2 + 24^2 = 49 + 576 = 625 = 25^2\\) \u2713.", "(3) \\(5^2 + 12^2 = 25 + 144 = 169\\), while \\(14^2 = 196\\). Since \\(169 \\neq 196\\), this is not a right triangle \u2717.", "(4) \\(9^2 + 12^2 = 81 + 144 = 225 = 15^2\\) \u2713.", "Therefore, sets (1), (2), and (4) work. These are called Pythagorean triples."] },
   { bab: "Exponents", q: "8. A bacteria population doubles every 20 minutes. There are 50 bacteria at 8:00 a.m. At what time does the population FIRST exceed 12,800?",
     opts: ["10:20 a.m.", "10:40 a.m.", "11:00 a.m.", "11:20 a.m."], ans: 2,
-    steps: ["Setiap 20 menit = 1 kali pelipatan, jadi setelah \\(n\\) pelipatan jumlahnya \\(50 \\times 2^n\\).", "Tulis urutannya: \\(2^7 = 128\\) sehingga \\(50 \\times 128 = 6.400\\) (pukul 10.20, masih di bawah).", "\\(2^8 = 256\\) sehingga \\(50 \\times 256 = 12.800\\) (pukul 10.40) \u2014 ini TEPAT 12.800, belum MELEBIHI.", "\\(2^9 = 512\\) sehingga \\(50 \\times 512 = 25.600\\) (pukul 11.00) \u2014 baru melebihi 12.800.", "Jawabannya pukul 11.00. Kata kunci \"melebihi\" membuat 10.40 menjadi jebakan."] },
+    steps: ["Each 20 minutes is one doubling, so after \\(n\\) doublings the population is \\(50 \\times 2^n\\).", "List the values: \\(2^7 = 128\\), so \\(50 \\times 128 = 6,400\\) at 10:20 a.m., still below the target.", "\\(2^8 = 256\\), so \\(50 \\times 256 = 12,800\\) at 10:40 a.m. This is EXACTLY 12,800, not MORE THAN 12,800.", "\\(2^9 = 512\\), so \\(50 \\times 512 = 25,600\\) at 11:00 a.m., which is the first value above 12,800.", "The answer is 11:00 a.m. The word \"exceed\" makes 10:40 a.m. a trap."] },
   { bab: "Scientific Notation", q: "9. Three galaxies are at these distances: \\(P = 1.5 \\times 10^8\\) km, \\(Q = 2.25 \\times 10^8\\) km, and \\(R = 7.5 \\times 10^7\\) km. Light travels at \\(3 \\times 10^5\\) km/s. Which statement about travel times is correct?",
     opts: ["Galaxy Q takes the longest: 750 seconds", "Galaxy R takes the longest: 250 seconds", "Galaxy P takes longer than galaxy Q", "All travel times are equal"], ans: 0,
-    steps: ["Rumus: waktu \\(=\\) jarak \\(\\div\\) kecepatan. Saat membagi notasi ilmiah, bagi angkanya dan kurangkan pangkatnya.", "P: \\((1{,}5 \\times 10^8) \\div (3 \\times 10^5) = 0{,}5 \\times 10^3 = 500\\) detik.", "Q: \\((2{,}25 \\times 10^8) \\div (3 \\times 10^5) = 0{,}75 \\times 10^3 = 750\\) detik.", "R: \\((7{,}5 \\times 10^7) \\div (3 \\times 10^5) = 2{,}5 \\times 10^2 = 250\\) detik.", "Urutan waktu: R (250), lalu P (500), lalu Q (750). Jadi galaksi Q paling lama, 750 detik."] },
+    steps: ["Formula: time \\(=\\) distance \\(\\div\\) speed. When dividing scientific notation, divide the coefficients and subtract the exponents.", "P: \\((1.5 \\times 10^8) \\div (3 \\times 10^5) = 0.5 \\times 10^3 = 500\\) seconds.", "Q: \\((2.25 \\times 10^8) \\div (3 \\times 10^5) = 0.75 \\times 10^3 = 750\\) seconds.", "R: \\((7.5 \\times 10^7) \\div (3 \\times 10^5) = 2.5 \\times 10^2 = 250\\) seconds.", "Travel times from shortest to longest are R (250), P (500), and Q (750). Galaxy Q takes the longest: 750 seconds."] },
   { bab: "Algebra & Systems of Equations", q: "10. A father is three times as old as his child and their age difference is 28 years. In k years, the father will be exactly twice as old as the child. Find k.",
     opts: ["7 years", "10 years", "14 years", "28 years"], ans: 2,
-    steps: ["Misalkan umur anak \\(= y\\) dan ayah \\(= 3y\\). Selisih: \\(3y - y = 28\\) sehingga \\(y = 14\\), ayah \\(= 42\\).", "Setelah \\(k\\) tahun: \\(42 + k = 2(14 + k)\\).", "\\(42 + k = 28 + 2k\\) sehingga \\(k = 14\\).", "Periksa: 14 tahun lagi ayah 56 dan anak 28; \\(56 = 2 \\times 28\\) \u2713. Perhatikan rasio umur terus mengecil (3\u00D7 \u2192 2\u00D7) seiring waktu \u2014 itulah ciri soal umur."] }
+    steps: ["Let the child's age be \\(y\\) and the father's age be \\(3y\\). Their difference is \\(3y - y = 28\\), so \\(y = 14\\) and the father is 42.", "After \\(k\\) years: \\(42 + k = 2(14 + k)\\).", "\\(42 + k = 28 + 2k\\), so \\(k = 14\\).", "Check: in 14 years, the father will be 56 and the child 28; \\(56 = 2 \\times 28\\) \u2713. The age ratio decreases over time (from 3\u00D7 to 2\u00D7), which is typical of age problems."] }
 ];
 
 const hotsEssay = [
   { bab: "Systems of Equations & Algebra", q: "1. A math contest has 40 questions: a correct answer earns +4 points, an incorrect answer earns \u22122, and an unanswered question earns \u22121.\na) Student A answers EVERY question and scores 106. How many answers were correct and incorrect?\nb) If unanswered questions are changed to 0 points (no penalty), with the same answers, what is the new score? Explain why it increases.",
-    steps: ["a) Misalkan benar \\(= b\\) dan salah \\(= s\\). Karena semua soal dijawab: \\(b + s = 40\\).", "Skor: \\(4b - 2s = 106\\). Substitusi \\(s = 40 - b\\): \\(4b - 2(40 - b) = 106\\).", "\\(4b - 80 + 2b = 106\\) sehingga \\(6b = 186\\), diperoleh \\(b = 31\\) dan \\(s = 9\\).", "Periksa: \\(4(31) - 2(9) = 124 - 18 = 106\\) \u2713 dengan \\(31 + 9 = 40\\) \u2713.", "b) Dengan sistem baru: skor \\(= 4(31) + 0(9) + 0(0) = 124\\). Skor naik 18 karena penalti salah \\((2 \\times 9 = 18)\\) hilang.", "Kesimpulan HOTS: penalti dibuat supaya menebak gegabah menjadi tidak menguntungkan. Dengan penalti \u22122, menebak hanya menguntungkan jika peluang benar cukup besar (sekitar lebih dari \\(\\tfrac{1}{3}\\))."] },
+    steps: ["a) Let the number correct be \\(b\\) and incorrect be \\(s\\). Since every question was answered: \\(b + s = 40\\).", "Score equation: \\(4b - 2s = 106\\). Substitute \\(s = 40 - b\\): \\(4b - 2(40 - b) = 106\\).", "\\(4b - 80 + 2b = 106\\), so \\(6b = 186\\), giving \\(b = 31\\) and \\(s = 9\\).", "Check: \\(4(31) - 2(9) = 124 - 18 = 106\\) \u2713 and \\(31 + 9 = 40\\) \u2713.", "b) With the new scoring system: \\(4(31) + 0(9) + 0(0) = 124\\). The score increases by 18 because the penalty for 9 incorrect answers is removed: \\(2 \\times 9 = 18\\).", "Higher-order insight: penalties discourage careless guessing. With a \u22122 penalty, guessing is beneficial only when the chance of being correct is high enough (more than about \\(\\tfrac{1}{3}\\))."] },
   { bab: "Applying Exponents", q: "2. A 160 mg dose of medicine in the body halves every hour (its half-life).\na) Write a formula for the amount remaining after t hours.\nb) How many milligrams remain after 5 hours?\nc) After how many hours is the amount FIRST LESS THAN 5 mg? Explain.",
-    steps: ["a) Meluruh setengah = dikalikan \\(\\tfrac{1}{2}\\) setiap jam, jadi sisa \\(= 160 \\times \\left(\\tfrac{1}{2}\\right)^t = 160 \\times 2^{-t}\\). Ini kebalikan dari pertumbuhan bakteri (tapi pola pangkatnya sama).", "b) Setelah 5 jam: \\(160 \\times 2^{-5} = \\dfrac{160}{32} = 5\\) mg.", "c) Pada \\(t = 5\\) sisa obat TEPAT 5 mg (belum kurang dari 5). Pada \\(t = 6\\): \\(\\dfrac{160}{64} = 2{,}5\\) mg, sudah kurang dari 5 mg.", "Jadi pertama kali kurang dari 5 mg adalah setelah 6 jam. Seperti di soal bakteri, kata \"kurang dari\" membuat nilai tepat pada batas menjadi jebakan."] }
+    steps: ["a) Halving means multiplying by \\(\\tfrac{1}{2}\\) each hour, so the amount remaining is \\(160 \\times \\left(\\tfrac{1}{2}\\right)^t = 160 \\times 2^{-t}\\). This is the reverse of bacterial growth, but follows the same exponent pattern.", "b) After 5 hours: \\(160 \\times 2^{-5} = \\dfrac{160}{32} = 5\\) mg.", "c) At \\(t = 5\\), exactly 5 mg remains (not less than 5). At \\(t = 6\\): \\(\\dfrac{160}{64} = 2.5\\) mg, which is less than 5 mg.", "The amount is first below 5 mg after 6 hours. As in the bacteria problem, the phrase \"less than\" makes the exact boundary value a trap."] }
 ];
 
 let mtkFilter = "all";
