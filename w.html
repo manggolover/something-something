@@ -930,7 +930,7 @@ function renderMtk() {
     if (done) {
       const correct = chosen === item.ans;
       html += `<div class="feedback ${correct ? "good" : "bad"}">${correct ? "Correct!" : `Not quite. The answer is ${labels[item.ans]}.`}</div>`;
-      html += `<div class="explanation show"><strong>Solution steps:</strong><ol>${item.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol></div>`;
+      html += `<div class="explanation show"><strong>Step-by-step solution:</strong><ol>${item.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol></div>`;
     }
     card.innerHTML = html;
     list.appendChild(card);
@@ -984,7 +984,7 @@ function renderEssays() {
       <div class="question-text">${escapeHtml(item.q.replace(/^\d+\.\s*/, ""))}</div>
       <button class="btn secondary" data-essay="${i}">Show solution</button>
       <div class="explanation" id="ea-${i}">
-        <strong>Solution steps:</strong>
+        <strong>Step-by-step solution:</strong>
         <ol>${item.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
         <p><strong>Final answer:</strong> ${escapeHtml(item.ans)}</p>
       </div>`;
