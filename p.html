@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Math Thingamabab &mdash; Matematika SMP</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>
   :root {
     --bg: #f0fdf4;
@@ -318,12 +321,13 @@
   .math-divider h2 { color: white; margin-top: 0; }
   .math-divider p { margin: 6px 0 0; opacity: 0.93; }
   .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
-  .formula { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 12px; font-family: Consolas, monospace; font-size: 0.95rem; }
-  .formula strong { display: block; font-family: system-ui, sans-serif; margin-bottom: 4px; color: var(--primary-dark); }
+  .formula { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 12px; font-size: 0.98rem; line-height: 2; }
+  .formula strong { display: block; font-family: system-ui, sans-serif; margin-bottom: 6px; color: var(--primary-dark); }
   .pointer { margin-top: 12px; font-size: 0.9rem; color: var(--primary); font-weight: 600; }
   .explanation ol { margin: 6px 0 0 18px; padding: 0; }
   .explanation li { margin-bottom: 4px; }
   .explanation p { margin: 8px 0 0; }
+  .katex { font-size: 1.06em; }
 </style>
 </head>
 <body>
@@ -331,6 +335,7 @@
 <header>
   <h1>Math Thingamabab</h1>
   <p>Eksponen &bull; Bentuk Akar &bull; Aljabar &bull; Pola Bilangan &bull; SPLDV &bull; Pythagoras &bull; Notasi Ilmiah &mdash; Materi, video, dan latihan soal</p>
+  <div class="lang-switch"><span class="current" aria-current="page">Bahasa Indonesia</span> | <a href="w.html" hreflang="en">English</a></div>
 </header>
 
 <nav class="tabs">
@@ -365,7 +370,7 @@
       <div class="topic-card">
         <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fa0a1a4a7b70.jpg" alt="Tulisan rumus eksponen di papan tulis">
         <h3>Bilangan Berpangkat &amp; Notasi Ilmiah</h3>
-        <p>Sifat-sifat eksponen, pangkat nol &amp; negatif, notasi ilmiah, dan trik menyamakan basis seperti 2^(3x&minus;1) = 128.</p>
+        <p>Sifat-sifat eksponen, pangkat nol &amp; negatif, notasi ilmiah, dan trik menyamakan basis seperti \(2^{3x-1} = 128\).</p>
         <div class="btn-row">
           <button class="btn" data-mtk-goto="eksponen">Latihan PG</button>
           <button class="btn secondary" data-hots-goto="hots">Soal HOTS</button>
@@ -374,7 +379,7 @@
       <div class="topic-card">
         <img class="topic-thumb" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d7a1c6b86dbd.jpg" alt="Persamaan matematika ditulis di buku catatan">
         <h3>Aljabar &amp; Faktorisasi</h3>
-        <p>Suku sejenis, operasi bentuk aljabar, dan faktorisasi bentuk kuadrat ax&sup2; + bx + c.</p>
+        <p>Suku sejenis, operasi bentuk aljabar, dan faktorisasi bentuk kuadrat \(ax^2 + bx + c\).</p>
         <div class="btn-row">
           <button class="btn" data-mtk-goto="aljabar">Latihan PG</button>
           <button class="btn secondary" data-uraian-goto="uraian">Soal Uraian</button>
@@ -398,6 +403,7 @@
           <button class="btn secondary" data-uraian-goto="uraian">Soal Uraian</button>
         </div>
       </div>
+    </div>
   </section>
 
 
@@ -411,54 +417,54 @@
       <h2>M1. Rumus penting untuk diingat</h2>
       <p>Enam kelompok rumus ini dipakai berulang kali di seluruh soal matematika situs ini. Tidak perlu dihafal sekaligus &mdash; kembali ke halaman ini setiap kali kamu macet di satu soal, dan rumusnya akan terangkat dengan sendirinya karena sering dipakai.</p>
       <div class="formula-grid">
-        <div class="formula"><strong>Sifat-sifat eksponen</strong>a&#7505; &times; a&#8319; = a&#7505;&#8319;&#8314;&#8319;<br>a&#7505; &divide; a&#8319; = a&#7505;&#8315;&#8319;<br>(a&#7505;)&#8319; = a&#7505;&#215;&#8319;<br>a&#8304; = 1<br>a&#8315;&#8319; = 1/a&#8319;</div>
-        <div class="formula"><strong>Akar kuadrat</strong>&radic;a &times; &radic;b = &radic;(ab)<br>&radic;48 = 4&radic;3<br>a&radic;b &plusmn; c&radic;b = (a &plusmn; c)&radic;b</div>
-        <div class="formula"><strong>Selisih dua kuadrat</strong>(a + b)(a &minus; b) = a&sup2; &minus; b&sup2;</div>
-        <div class="formula"><strong>Rumus kecepatan</strong>jarak = kecepatan &times; waktu<br>waktu = jarak &divide; kecepatan</div>
-        <div class="formula"><strong>Merasionalkan penyebut</strong>1/(&radic;a + &radic;b) = (&radic;a &minus; &radic;b)/(a &minus; b)</div>
-        <div class="formula"><strong>Faktorisasi</strong>ax&sup2; + bx + c: cari dua bilangan yang hasil kalinya a&middot;c dan jumlahnya b</div>
+        <div class="formula"><strong>Sifat-sifat eksponen</strong>\(a^m \times a^n = a^{m+n}\)<br>\(a^m \div a^n = a^{m-n}\)<br>\((a^m)^n = a^{m \times n}\)<br>\(a^0 = 1\)<br>\(a^{-n} = \dfrac{1}{a^n}\)</div>
+        <div class="formula"><strong>Akar kuadrat</strong>\(\sqrt{a} \times \sqrt{b} = \sqrt{ab}\)<br>\(\sqrt{48} = 4\sqrt{3}\)<br>\(a\sqrt{b} \pm c\sqrt{b} = (a \pm c)\sqrt{b}\)</div>
+        <div class="formula"><strong>Selisih dua kuadrat</strong>\((a + b)(a - b) = a^2 - b^2\)</div>
+        <div class="formula"><strong>Rumus kecepatan</strong>\(\text{jarak} = \text{kecepatan} \times \text{waktu}\)<br>\(\text{waktu} = \text{jarak} \div \text{kecepatan}\)</div>
+        <div class="formula"><strong>Merasionalkan penyebut</strong>\(\dfrac{1}{\sqrt{a} + \sqrt{b}} = \dfrac{\sqrt{a} - \sqrt{b}}{a - b}\)</div>
+        <div class="formula"><strong>Faktorisasi</strong>\(ax^2 + bx + c\): cari dua bilangan yang hasil kalinya \(a \cdot c\) dan jumlahnya \(b\)</div>
       </div>
     </div>
 
     <div class="card">
       <h2>M2. Aljabar: suku, variabel, dan faktorisasi</h2>
-      <p>Aljabar adalah cara menuliskan bilangan yang <em>belum diketahui</em>. Huruf seperti <strong>p, x, atau y</strong> disebut <strong>variabel</strong> &mdash; bayangkan sebagai "kotak misteri" yang berisi sebuah bilangan. Angka yang menempel di depan variabel disebut <strong>koefisien</strong> (pada 4p, angka 4 adalah koefisien), dan angka yang berdiri sendiri tanpa huruf disebut <strong>konstanta</strong>. Satu potongan bentuk aljabar yang dipisahkan tanda + atau &minus; disebut <strong>suku</strong>: bentuk 4p &minus; 7q + 5r punya tiga suku.</p>
-      <p><strong>Suku sejenis</strong> adalah suku yang variabel DAN pangkatnya sama; hanya suku sejenis yang boleh dijumlahkan atau dikurangkan. 9p &minus; 4p = 5p bisa digabung, tetapi 5p dan 5p&sup2; tidak bisa &mdash; pangkatnya berbeda. Tiga kebiasaan yang paling sering bikin salah:</p>
+      <p>Aljabar adalah cara menuliskan bilangan yang <em>belum diketahui</em>. Huruf seperti <strong>p, x, atau y</strong> disebut <strong>variabel</strong> &mdash; bayangkan sebagai "kotak misteri" yang berisi sebuah bilangan. Angka yang menempel di depan variabel disebut <strong>koefisien</strong> (pada \(4p\), angka 4 adalah koefisien), dan angka yang berdiri sendiri tanpa huruf disebut <strong>konstanta</strong>. Satu potongan bentuk aljabar yang dipisahkan tanda + atau &minus; disebut <strong>suku</strong>: bentuk \(4p - 7q + 5r\) punya tiga suku.</p>
+      <p><strong>Suku sejenis</strong> adalah suku yang variabel DAN pangkatnya sama; hanya suku sejenis yang boleh dijumlahkan atau dikurangkan. \(9p - 4p = 5p\) bisa digabung, tetapi \(5p\) dan \(5p^2\) tidak bisa &mdash; pangkatnya berbeda. Tiga kebiasaan yang paling sering bikin salah:</p>
       <table class="cmp">
         <tr><th>Kesalahan umum</th><th>Contoh salah</th><th>Cara benar</th></tr>
-        <tr><td>Menggabungkan suku yang tidak sejenis</td><td>3p + 5q = 8pq</td><td>3p + 5q tetap ditulis apa adanya (sudah paling sederhana)</td></tr>
-        <tr><td>Lupa membalik SEMUA tanda di dalam kurung minus</td><td>9p &minus; (4p &minus; 7q) = 5p &minus; 7q</td><td>9p &minus; 4p + 7q = 5p + 7q (minus bertemu minus menjadi plus)</td></tr>
-        <tr><td>Mengalikan pangkat saat mengalikan suku</td><td>x&sup2; &middot; x&sup3; = x&#8310;</td><td>x&sup2; &middot; x&sup3; = x&#8317; (pangkat diJUMLAHKAN saat perkalian)</td></tr>
+        <tr><td>Menggabungkan suku yang tidak sejenis</td><td>\(3p + 5q = 8pq\)</td><td>\(3p + 5q\) tetap ditulis apa adanya (sudah paling sederhana)</td></tr>
+        <tr><td>Lupa membalik SEMUA tanda di dalam kurung minus</td><td>\(9p - (4p - 7q) = 5p - 7q\)</td><td>\(9p - 4p + 7q = 5p + 7q\) (minus bertemu minus menjadi plus)</td></tr>
+        <tr><td>Mengalikan pangkat saat mengalikan suku</td><td>\(x^2 \cdot x^3 = x^6\)</td><td>\(x^2 \cdot x^3 = x^5\) (pangkat diJUMLAHKAN saat perkalian)</td></tr>
       </table>
-      <div class="why-box">Dua kata kunci soal: <strong>"dikurangkan dari"</strong> berarti urutannya dibalik (A dikurangkan dari B = B &minus; A), dan <strong>"sederhanakan"</strong> berarti gabungkan semua suku sejenis sampai tidak ada yang bisa digabung lagi.</div>
-      <p><strong>Faktorisasi</strong> adalah kebalikan dari menjumlah: dari bentuk panjang kita kembali ke bentuk perkalian. Untuk ax&sup2; + bx + c, cari dua bilangan yang <em>dikalikan</em> hasilnya a&middot;c dan <em>dijumlahkan</em> hasilnya b. Contoh: 3x&sup2; + 5x &minus; 2 &rarr; a&middot;c = 3&middot;(&minus;2) = &minus;6 dan b = 5; dua bilangan itu adalah 6 dan &minus;1, sehingga hasilnya (3x &minus; 1)(x + 2). Periksa selalu dengan menjabarkan kembali.</p>
+      <div class="why-box">Dua kata kunci soal: <strong>"dikurangkan dari"</strong> berarti urutannya dibalik (A dikurangkan dari B \(= B - A\)), dan <strong>"sederhanakan"</strong> berarti gabungkan semua suku sejenis sampai tidak ada yang bisa digabung lagi.</div>
+      <p><strong>Faktorisasi</strong> adalah kebalikan dari menjumlah: dari bentuk panjang kita kembali ke bentuk perkalian. Untuk \(ax^2 + bx + c\), cari dua bilangan yang <em>dikalikan</em> hasilnya \(a \cdot c\) dan <em>dijumlahkan</em> hasilnya \(b\). Contoh: \(3x^2 + 5x - 2\) &rarr; \(a \cdot c = 3 \times (-2) = -6\) dan \(b = 5\); dua bilangan itu adalah 6 dan &minus;1, sehingga hasilnya \((3x - 1)(x + 2)\). Periksa selalu dengan menjabarkan kembali.</p>
       <p class="pointer">Dijelaskan lewat soal &rarr; Latihan PG no. 1, 2, 8, 12, 13, 15, 16 &bull; Soal Uraian no. 2, 12, 14</p>
     </div>
 
     <div class="card">
       <h2>M3. Angka berpangkat (eksponen) dan notasi ilmiah</h2>
-      <p><strong>Pangkat</strong> (disebut juga <strong>eksponen</strong>) adalah perkalian berulang yang ditulis singkat: 2&#8308; = 2 &times; 2 &times; 2 &times; 2 = 16. Angka 2 disebut <strong>bilangan pokok</strong> (basis) dan angka 4 disebut <strong>pangkat</strong>. Dengan sifat-sifat di bawah, perhitungan panjang bisa dipersingkat tanpa menghitung nilainya satu per satu:</p>
+      <p><strong>Pangkat</strong> (disebut juga <strong>eksponen</strong>) adalah perkalian berulang yang ditulis singkat: \(2^4 = 2 \times 2 \times 2 \times 2 = 16\). Angka 2 disebut <strong>bilangan pokok</strong> (basis) dan angka 4 disebut <strong>pangkat</strong>. Dengan sifat-sifat di bawah, perhitungan panjang bisa dipersingkat tanpa menghitung nilainya satu per satu:</p>
       <table class="cmp">
         <tr><th>Sifat</th><th>Bentuk</th><th>Contoh</th></tr>
-        <tr><td>Perkalian basis sama</td><td>a&#7505; &times; a&#8319; = a&#7505;&#8319;&#8314;&#8319;</td><td>2&sup3; &times; 2&#8308; = 2&#8311;</td></tr>
-        <tr><td>Pembagian basis sama</td><td>a&#7505; : a&#8319; = a&#7505;&#8315;&#8319;</td><td>5&#8310; : 5&sup2; = 5&#8308;</td></tr>
-        <tr><td>Pangkat dari pangkat</td><td>(a&#7505;)&#8319; = a&#7505;&#215;&#8319;</td><td>(3&sup2;)&sup3; = 3&#8310;</td></tr>
-        <tr><td>Pangkat nol</td><td>a&#8304; = 1 (a &ne; 0)</td><td>129&#8304; = 1</td></tr>
-        <tr><td>Pangkat negatif</td><td>a&#8315;&#8319; = 1/a&#8319;</td><td>2&#8315;&sup3; = 1/2&sup3; = 1/8</td></tr>
-        <tr><td>Pangkat pecahan</td><td>a^(m/n) = (akar pangkat n dari a) dipangkatkan m</td><td>27^(2/3) = (akar pangkat 3 dari 27)&sup2; = 3&sup2; = 9</td></tr>
+        <tr><td>Perkalian basis sama</td><td>\(a^m \times a^n = a^{m+n}\)</td><td>\(2^3 \times 2^4 = 2^7\)</td></tr>
+        <tr><td>Pembagian basis sama</td><td>\(a^m : a^n = a^{m-n}\)</td><td>\(5^6 : 5^2 = 5^4\)</td></tr>
+        <tr><td>Pangkat dari pangkat</td><td>\((a^m)^n = a^{m \times n}\)</td><td>\((3^2)^3 = 3^6\)</td></tr>
+        <tr><td>Pangkat nol</td><td>\(a^0 = 1\) (a &ne; 0)</td><td>\(129^0 = 1\)</td></tr>
+        <tr><td>Pangkat negatif</td><td>\(a^{-n} = \dfrac{1}{a^n}\)</td><td>\(2^{-3} = \dfrac{1}{2^3} = \dfrac{1}{8}\)</td></tr>
+        <tr><td>Pangkat pecahan</td><td>\(a^{m/n} = \sqrt[n]{a^m}\)</td><td>\(27^{2/3} = (\sqrt[3]{27})^2 = 3^2 = 9\)</td></tr>
       </table>
-      <div class="note-box">Jebakan paling sering muncul: <strong>a&#7505; + a&#8319; TIDAK sama dengan a&#7505;&#8319;&#8314;&#8319;</strong>. Sifat pangkat hanya berlaku untuk PERKALIAN dan PEMBAGIAN. 2&sup3; + 2&#8308; = 8 + 16 = 24, bukan 2&#8311; = 128. Kalau kamu melihat tanda + atau &minus; antara dua pangkat, hitung nilainya masing-masing dulu.</div>
-      <p><strong>Notasi ilmiah</strong> (bentuk baku) adalah cara menulis bilangan sangat besar/kecil sebagai a &times; 10&#8319; dengan syarat 1 &le; a &lt; 10. Contoh: jarak 150.000.000 km ditulis 1,5 &times; 10&#8312;. Saat membagi dua notasi ilmiah, bagi angkanya dan KURANGKAN pangkatnya: (1,5 &times; 10&#8312;) &divide; (3 &times; 10&#8317;) = 0,5 &times; 10&sup3; = 500.</p>
-      <div class="why-box">Taktik soal "cari nilai x" (mis. 2^(3x&minus;1) = 128): nyatakan ruas kanan dengan bilangan pokok yang SAMA (128 = 2&#8311;), lalu karena basisnya sama, pangkatnya boleh disamakan: 3x &minus; 1 = 7. Trik ini dipakai di hampir semua soal eksponen di situs ini.</div>
+      <div class="note-box">Jebakan paling sering muncul: <strong>\(a^m + a^n\) TIDAK sama dengan \(a^{m+n}\)</strong>. Sifat pangkat hanya berlaku untuk PERKALIAN dan PEMBAGIAN. \(2^3 + 2^4 = 8 + 16 = 24\), bukan \(2^7 = 128\). Kalau kamu melihat tanda + atau &minus; antara dua pangkat, hitung nilainya masing-masing dulu.</div>
+      <p><strong>Notasi ilmiah</strong> (bentuk baku) adalah cara menulis bilangan sangat besar/kecil sebagai \(a \times 10^n\) dengan syarat \(1 \le a \lt 10\). Contoh: jarak 150.000.000 km ditulis \(1{,}5 \times 10^8\). Saat membagi dua notasi ilmiah, bagi angkanya dan KURANGKAN pangkatnya: \((1{,}5 \times 10^8) \div (3 \times 10^5) = 0{,}5 \times 10^3 = 500\).</p>
+      <div class="why-box">Taktik soal "cari nilai x" (mis. \(2^{3x-1} = 128\)): nyatakan ruas kanan dengan bilangan pokok yang SAMA (\(128 = 2^7\)), lalu karena basisnya sama, pangkatnya boleh disamakan: \(3x - 1 = 7\). Trik ini dipakai di hampir semua soal eksponen di situs ini.</div>
       <p class="pointer">Dijelaskan lewat soal &rarr; Latihan PG no. 4, 7, 11, 14, 17, 18, 19, 20, 23 &bull; Soal Uraian no. 6, 7, 8, 15 &bull; Soal HOTS</p>
     </div>
 
     <div class="card">
       <h2>M4. Bentuk akar: menyederhanakan, menghitung, merasionalkan</h2>
-      <p><strong>Bentuk akar</strong> adalah bilangan yang mengandung tanda akar dan nilainya bukan bilangan rasional, misalnya &radic;3, 2&radic;5, atau 4&radic;3. Ia bukan "bilangan aneh" &mdash; hanya cara jujur menulis bilangan yang nilainya tidak persis kalau dibulatkan (misalnya &radic;3 &asymp; 1,732...). Karena itu jawaban soal biasanya diminta <em>dalam bentuk akar paling sederhana</em>, bukan desimal.</p>
-      <p><strong>Menyederhanakan:</strong> uraikan bilangan di dalam akar menjadi hasil kali bilangan kuadrat sempurna dengan bilangan lain: &radic;48 = &radic;(16 &middot; 3) = &radic;16 &middot; &radic;3 = 4&radic;3. Setelah semua suku disederhanakan, &radic;3 dengan &radic;3 menjadi suku sejenis dan boleh dijumlah/dikurang seperti aljabar biasa.</p>
-      <p><strong>Mengalikan:</strong> gunakan &radic;a &middot; &radic;b = &radic;(ab), dan jika bentuknya (a + b)(a &minus; b) gunakan selisih dua kuadrat: (2&radic;5 + 3)(2&radic;5 &minus; 3) = (2&radic;5)&sup2; &minus; 3&sup2; = 20 &minus; 9 = 11. Hasil akhirnya bahkan tidak mengandung akar lagi.</p>
-      <p><strong>Merasionalkan penyebut</strong> artinya menghilangkan akar dari bawah pecahan. Caranya: kalikan atas-bawah dengan <strong>bentuk sekawan</strong> penyebutnya. Sekawan = bentuk yang sama tetapi tandanya dibalik: sekawan (&radic;7 + &radic;3) adalah (&radic;7 &minus; &radic;3). Saat dikalikan, penyebut menjadi selisih dua kuadrat: (&radic;7 + &radic;3)(&radic;7 &minus; &radic;3) = 7 &minus; 3 = 4 &mdash; akarnya hilang. Contoh lengkap: 12/(&radic;7 + &radic;3) = 12(&radic;7 &minus; &radic;3)/4 = 3(&radic;7 &minus; &radic;3).</p>
+      <p><strong>Bentuk akar</strong> adalah bilangan yang mengandung tanda akar dan nilainya bukan bilangan rasional, misalnya \(\sqrt{3}\), \(2\sqrt{5}\), atau \(4\sqrt{3}\). Ia bukan "bilangan aneh" &mdash; hanya cara jujur menulis bilangan yang nilainya tidak persis kalau dibulatkan (misalnya \(\sqrt{3} \approx 1{,}732\ldots\)). Karena itu jawaban soal biasanya diminta <em>dalam bentuk akar paling sederhana</em>, bukan desimal.</p>
+      <p><strong>Menyederhanakan:</strong> uraikan bilangan di dalam akar menjadi hasil kali bilangan kuadrat sempurna dengan bilangan lain: \(\sqrt{48} = \sqrt{16 \cdot 3} = \sqrt{16} \cdot \sqrt{3} = 4\sqrt{3}\). Setelah semua suku disederhanakan, \(\sqrt{3}\) dengan \(\sqrt{3}\) menjadi suku sejenis dan boleh dijumlah/dikurang seperti aljabar biasa.</p>
+      <p><strong>Mengalikan:</strong> gunakan \(\sqrt{a} \cdot \sqrt{b} = \sqrt{ab}\), dan jika bentuknya \((a + b)(a - b)\) gunakan selisih dua kuadrat: \((2\sqrt{5} + 3)(2\sqrt{5} - 3) = (2\sqrt{5})^2 - 3^2 = 20 - 9 = 11\). Hasil akhirnya bahkan tidak mengandung akar lagi.</p>
+      <p><strong>Merasionalkan penyebut</strong> artinya menghilangkan akar dari bawah pecahan. Caranya: kalikan atas-bawah dengan <strong>bentuk sekawan</strong> penyebutnya. Sekawan = bentuk yang sama tetapi tandanya dibalik: sekawan \((\sqrt{7} + \sqrt{3})\) adalah \((\sqrt{7} - \sqrt{3})\). Saat dikalikan, penyebut menjadi selisih dua kuadrat: \((\sqrt{7} + \sqrt{3})(\sqrt{7} - \sqrt{3}) = 7 - 3 = 4\) &mdash; akarnya hilang. Contoh lengkap: \(\dfrac{12}{\sqrt{7} + \sqrt{3}} = \dfrac{12(\sqrt{7} - \sqrt{3})}{4} = 3(\sqrt{7} - \sqrt{3})\).</p>
       <div class="why-box">Bentuk akar sering muncul berpasangan dengan <strong>Teorema Pythagoras</strong> (mencari sisi miring segitiga siku-siku) dan soal keliling/luas bangun datar: biarkan sisi berbentuk akar selama menghitung, lalu sederhanakan di akhir supaya hasilnya ringkas.</div>
       <p class="pointer">Dijelaskan lewat soal &rarr; Latihan PG no. 3, 10, 21, 22 &bull; Soal Uraian no. 1, 4, 9, 10 &bull; Soal HOTS (tangga bersandar)</p>
     </div>
@@ -472,15 +478,15 @@
         <span class="step">3. Susun model (persamaan)</span><span class="arr">&rarr;</span>
         <span class="step">4. Selesaikan &amp; periksa</span>
       </div>
-      <p>Langkah 2 adalah kuncinya: tulis dengan jelas, misalnya "umur anak = y, umur ayah = 3y". Langkah 4 bukan sekadar mencocokkan pilihan &mdash; masukkan jawabanmu kembali ke cerita dan pastikan masuk akal (jawaban pekerja tidak mungkin 0,5 orang; jawaban umur tidak mungkin negatif).</p>
+      <p>Langkah 2 adalah kuncinya: tulis dengan jelas, misalnya "umur anak \(= y\), umur ayah \(= 3y\)". Langkah 4 bukan sekadar mencocokkan pilihan &mdash; masukkan jawabanmu kembali ke cerita dan pastikan masuk akal (jawaban pekerja tidak mungkin 0,5 orang; jawaban umur tidak mungkin negatif).</p>
       <table class="cmp">
         <tr><th>Situasi yang sering muncul</th><th>Model matematika</th><th>Contoh di situs ini</th></tr>
-        <tr><td>Pekerjaan harus selesai lebih cepat</td><td>pekerja &times; hari tetap sama, dibagi hari baru</td><td>PG no. 5: 15 &times; 24 = 360 hari-orang</td></tr>
-        <tr><td>Titik di antara dua titik lain</td><td>PQ + QR = PR</td><td>PG no. 6</td></tr>
+        <tr><td>Pekerjaan harus selesai lebih cepat</td><td>pekerja &times; hari tetap sama, dibagi hari baru</td><td>PG no. 5: \(15 \times 24 = 360\) hari-orang</td></tr>
+        <tr><td>Titik di antara dua titik lain</td><td>\(PQ + QR = PR\)</td><td>PG no. 6</td></tr>
         <tr><td>Umur "x kali lipat" dengan selisih</td><td>dua persamaan, eliminasi/substitusi</td><td>PG no. 9 &bull; HOTS umur ayah</td></tr>
-        <tr><td>Biaya sewa</td><td>biaya tetap + tarif per jam &times; lama</td><td>PG no. 25: 85.000h + 50.000 = 390.000</td></tr>
-        <tr><td>Skor lomba</td><td>4(benar) &minus; 2(salah) &minus; 1(kosong)</td><td>Uraian no. 5 &bull; HOTS uraian no. 1</td></tr>
-        <tr><td>Pertumbuhan/meluruh berlipat</td><td>jumlah awal &times; 2&#8319;</td><td>Uraian no. 15 (bakteri) &bull; HOTS bakteri &amp; paruh waktu</td></tr>
+        <tr><td>Biaya sewa</td><td>biaya tetap + tarif per jam &times; lama</td><td>PG no. 25: \(85.000h + 50.000 = 390.000\)</td></tr>
+        <tr><td>Skor lomba</td><td>\(4(\text{benar}) - 2(\text{salah}) - 1(\text{kosong})\)</td><td>Uraian no. 5 &bull; HOTS uraian no. 1</td></tr>
+        <tr><td>Pertumbuhan/meluruh berlipat</td><td>jumlah awal \(\times 2^n\)</td><td>Uraian no. 15 (bakteri) &bull; HOTS bakteri &amp; paruh waktu</td></tr>
         <tr><td>Dua jenis barang/tarif sekaligus</td><td>SPLDV: dua persamaan, dua variabel</td><td>HOTS parkir mall</td></tr>
       </table>
       <p class="pointer">Dijelaskan lewat soal &rarr; Latihan PG no. 5, 6, 9, 24, 25 &bull; Soal Uraian no. 3, 5, 11, 13 (no. 14 memakai pertidaksamaan linear)</p>
@@ -558,28 +564,28 @@
       <p>Garisbawahi kata-kata penting, seperti "dari", "paling sederhana", atau "rasional". Kata-kata tersebut menunjukkan apa yang harus kamu lakukan.</p>
     </div>
     <div class="card tip-card">
-      <h3>2. "A dari B" berarti B &minus; A</h3>
+      <h3>2. "A dari B" berarti \(B - A\)</h3>
       <p>"Kurangkan A dari B" berarti B dikurangi A. Bilangan setelah kata "dari" adalah bilangan yang ditulis terlebih dahulu.</p>
     </div>
     <div class="card tip-card">
       <h3>3. Jika bilangan pokoknya sama, samakan eksponennya</h3>
-      <p>Jika kedua ruas memiliki bilangan pokok yang sama, seperti 2, 3, atau 5, bilangan pokoknya dapat dihilangkan lalu eksponennya disamakan. Contoh: 2^(3x&minus;1) = 2&#8311; berarti 3x &minus; 1 = 7.</p>
+      <p>Jika kedua ruas memiliki bilangan pokok yang sama, seperti 2, 3, atau 5, bilangan pokoknya dapat dihilangkan lalu eksponennya disamakan. Contoh: \(2^{3x-1} = 2^7\) berarti \(3x - 1 = 7\).</p>
     </div>
     <div class="card tip-card">
       <h3>4. Ubah bilangan besar menjadi bentuk pangkat</h3>
-      <p>Uraikan bilangan menjadi hasil kali faktor-faktor prima. Contoh: 49&sup3; = (7&sup2;)&sup3; = 7&#8310; dan 343 = 7&sup3;.</p>
+      <p>Uraikan bilangan menjadi hasil kali faktor-faktor prima. Contoh: \(49^3 = (7^2)^3 = 7^6\) dan \(343 = 7^3\).</p>
     </div>
     <div class="card tip-card">
       <h3>5. Hilangkan akar dari penyebut</h3>
-      <p>Kalikan pembilang dan penyebut dengan bentuk sekawan. Contoh: 1/(&radic;7 + &radic;3) &times; (&radic;7 &minus; &radic;3)/(&radic;7 &minus; &radic;3). Penyebutnya menjadi 7 &minus; 3 = 4.</p>
+      <p>Kalikan pembilang dan penyebut dengan bentuk sekawan. Contoh: \(\dfrac{1}{\sqrt{7} + \sqrt{3}} \times \dfrac{\sqrt{7} - \sqrt{3}}{\sqrt{7} - \sqrt{3}}\). Penyebutnya menjadi \(7 - 3 = 4\).</p>
     </div>
     <div class="card tip-card">
       <h3>6. Sederhanakan bentuk akar terlebih dahulu</h3>
-      <p>Uraikan bilangan di dalam akar menjadi hasil kali bilangan kuadrat sempurna dan bilangan lainnya. &radic;48 = &radic;(16 &middot; 3) = 4&radic;3. Setelah itu, suku-suku sejenis dapat dijumlahkan atau dikurangkan.</p>
+      <p>Uraikan bilangan di dalam akar menjadi hasil kali bilangan kuadrat sempurna dan bilangan lainnya. \(\sqrt{48} = \sqrt{16 \cdot 3} = 4\sqrt{3}\). Setelah itu, suku-suku sejenis dapat dijumlahkan atau dikurangkan.</p>
     </div>
     <div class="card tip-card">
       <h3>7. Gunakan variabel untuk umur atau jumlah yang belum diketahui</h3>
-      <p>Tuliskan "ayah = x" dan "anak = y" sebelum menyusun persamaan. Cara ini memudahkan penyelesaian soal cerita.</p>
+      <p>Tuliskan "ayah \(= x\)" dan "anak \(= y\)" sebelum menyusun persamaan. Cara ini memudahkan penyelesaian soal cerita.</p>
     </div>
     <div class="card tip-card">
       <h3>8. Periksa dengan mengganti variabel menggunakan bilangan sederhana</h3>
@@ -587,7 +593,7 @@
     </div>
     <div class="card tip-card">
       <h3>9. Perhatikan tanda minus</h3>
-      <p>Saat mengurangkan seluruh bentuk aljabar, ubah tanda setiap suku di dalam kurung. &minus;(4p &minus; 7q + 5r) = &minus;4p + 7q &minus; 5r.</p>
+      <p>Saat mengurangkan seluruh bentuk aljabar, ubah tanda setiap suku di dalam kurung. \(-(4p - 7q + 5r) = -4p + 7q - 5r\).</p>
     </div>
     <div class="card tip-card">
       <h3>10. Soal perbandingan waktu kerja</h3>
@@ -627,6 +633,21 @@ document.addEventListener("keydown", event => {
   }
 }, true);
 
+// Render all \( ... \) LaTeX inside a container as proper equations (KaTeX).
+function typesetMath(el) {
+  if (typeof renderMathInElement === "function") {
+    try {
+      renderMathInElement(el, {
+        delimiters: [
+          { left: "\\(", right: "\\)", display: false }
+        ],
+        throwOnError: false
+      });
+    } catch (err) { /* biarkan soal tampil sebagai teks */ }
+  }
+}
+document.addEventListener("DOMContentLoaded", () => typesetMath(document.body));
+
 const videoData = [
   { group: "Matematika: Eksponen & Notasi Ilmiah", videos: [
     { id: "63igPFIZ1aY", title: "Kelas 8 Bab 1: Sifat-Sifat Bilangan Berpangkat (Kurikulum Merdeka)", ch: "Bu And' Channel",
@@ -640,7 +661,7 @@ const videoData = [
     { id: "JHHnSrkLehM", title: "Square Roots: Intro, Perfect Squares, and Simplifying", ch: "Math with Mr. J", en: true,
       desc: "Mulai dari nol: apa itu akar kuadrat, bilangan kuadrat sempurna, dan cara menyederhanakannya." },
     { id: "GjiA0nGYlLM", title: "Simplifying Square Roots", ch: "Math with Mr. J", en: true,
-      desc: "Latihan menyederhanakan bentuk akar langkah demi langkah, contohnya seperti √48 = 4√3." },
+      desc: "Latihan menyederhanakan bentuk akar langkah demi langkah, contohnya seperti \\(\\sqrt{48} = 4\\sqrt{3}\\)." },
     { id: "LnY-B5Vd6Bo", title: "Trik Mudah Merasionalkan Penyebut Bentuk Akar", ch: "I-Math Tutorial",
       desc: "Khusus trik merasionalkan penyebut dengan bentuk sekawan - inti soal PG no. 3 dan 10." }
   ]},
@@ -709,171 +730,170 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
 const mathTopicNames = { eksponen: "Eksponen", aljabar: "Aljabar", akar: "Bentuk Akar", cerita: "Soal Cerita" };
 
 const mathQuestions = [
-  { t: "aljabar", q: "1. Hasil pengurangan 4p − 7q + 5r dari 9p − 2q − 3r adalah ....",
-    opts: ["5p + 5q − 8r", "5p − 9q + 2r", "−5p − 5q + 8r", "13p − 9q + 2r"], ans: 0,
-    steps: ["\"A dari B\" berarti B − A, jadi kita hitung (9p − 2q − 3r) − (4p − 7q + 5r).", "Hilangkan tanda kurung dengan mengubah setiap tanda di dalamnya: 9p − 2q − 3r − 4p + 7q − 5r.", "Gabungkan suku-suku sejenis: 5p + 5q − 8r."] },
-  { t: "aljabar", q: "2. Bentuk sederhana dari 3m(2m − 4n) − 2(m² − 5mn + 3n²) adalah ....",
-    opts: ["4m² − 2mn − 6n²", "4m² − 22mn + 6n²", "8m² − 2mn − 6n²", "4m² − 7mn − 3n²"], ans: 0,
-    steps: ["Jabarkan 3m(2m − 4n) = 6m² − 12mn.", "Jabarkan −2(m² − 5mn + 3n²) = −2m² + 10mn − 6n².", "Jumlahkan: 4m² − 2mn − 6n²."] },
-  { t: "akar", q: "3. Papan kayu panjang 12/(√7 + √3) meter. Bentuk rasional panjangnya adalah ....",
-    opts: ["3(√7 − √3) meter", "4(√7 − √3) meter", "3(√7 + √3) meter", "6(√7 − √3) meter"], ans: 0,
-    steps: ["Kalikan pembilang dan penyebut dengan bentuk sekawan (√7 − √3).", "Penyebut: (√7 + √3)(√7 − √3) = 7 − 3 = 4.", "Pembilang: 12(√7 − √3). Bagi dengan 4: 3(√7 − √3)."] },
-  { t: "eksponen", q: "4. Bentuk sederhana dari (16³ × 27²) / (8² × 9⁴) adalah ....",
-    opts: ["2⁶ × 3⁻²", "2¹⁸ × 3²", "2⁶ × 3²", "2¹⁰ × 3⁻²"], ans: 0,
-    steps: ["Nyatakan setiap bilangan sebagai pangkat 2 atau 3: 16³ = 2¹², 27² = 3⁶, 8² = 2⁶, 9⁴ = 3⁸.", "Pembilang: 2¹² × 3⁶. Penyebut: 2⁶ × 3⁸.", "Kurangkan eksponennya: 2⁶ × 3⁻²."] },
+  { t: "aljabar", q: "1. Hasil pengurangan \\(4p - 7q + 5r\\) dari \\(9p - 2q - 3r\\) adalah ....",
+    opts: ["\\(5p + 5q - 8r\\)", "\\(5p - 9q + 2r\\)", "\\(-5p - 5q + 8r\\)", "\\(13p - 9q + 2r\\)"], ans: 0,
+    steps: ["\"A dari B\" berarti \\(B - A\\), jadi kita hitung \\((9p - 2q - 3r) - (4p - 7q + 5r)\\).", "Hilangkan tanda kurung dengan mengubah setiap tanda di dalamnya: \\(9p - 2q - 3r - 4p + 7q - 5r\\).", "Gabungkan suku-suku sejenis: \\(5p + 5q - 8r\\)."] },
+  { t: "aljabar", q: "2. Bentuk sederhana dari \\(3m(2m - 4n) - 2(m^2 - 5mn + 3n^2)\\) adalah ....",
+    opts: ["\\(4m^2 - 2mn - 6n^2\\)", "\\(4m^2 - 22mn + 6n^2\\)", "\\(8m^2 - 2mn - 6n^2\\)", "\\(4m^2 - 7mn - 3n^2\\)"], ans: 0,
+    steps: ["Jabarkan \\(3m(2m - 4n) = 6m^2 - 12mn\\).", "Jabarkan \\(-2(m^2 - 5mn + 3n^2) = -2m^2 + 10mn - 6n^2\\).", "Jumlahkan: \\(4m^2 - 2mn - 6n^2\\)."] },
+  { t: "akar", q: "3. Papan kayu panjang \\(\\dfrac{12}{\\sqrt{7} + \\sqrt{3}}\\) meter. Bentuk rasional panjangnya adalah ....",
+    opts: ["\\(3(\\sqrt{7} - \\sqrt{3})\\) meter", "\\(4(\\sqrt{7} - \\sqrt{3})\\) meter", "\\(3(\\sqrt{7} + \\sqrt{3})\\) meter", "\\(6(\\sqrt{7} - \\sqrt{3})\\) meter"], ans: 0,
+    steps: ["Kalikan pembilang dan penyebut dengan bentuk sekawan \\((\\sqrt{7} - \\sqrt{3})\\).", "Penyebut: \\((\\sqrt{7} + \\sqrt{3})(\\sqrt{7} - \\sqrt{3}) = 7 - 3 = 4\\).", "Pembilang: \\(12(\\sqrt{7} - \\sqrt{3})\\). Bagi dengan 4: \\(3(\\sqrt{7} - \\sqrt{3})\\)."] },
+  { t: "eksponen", q: "4. Bentuk sederhana dari \\(\\dfrac{16^3 \\times 27^2}{8^2 \\times 9^4}\\) adalah ....",
+    opts: ["\\(2^6 \\times 3^{-2}\\)", "\\(2^{18} \\times 3^2\\)", "\\(2^6 \\times 3^2\\)", "\\(2^{10} \\times 3^{-2}\\)"], ans: 0,
+    steps: ["Nyatakan setiap bilangan sebagai pangkat 2 atau 3: \\(16^3 = 2^{12}\\), \\(27^2 = 3^6\\), \\(8^2 = 2^6\\), \\(9^4 = 3^8\\).", "Pembilang: \\(2^{12} \\times 3^6\\). Penyebut: \\(2^6 \\times 3^8\\).", "Kurangkan eksponennya: \\(2^6 \\times 3^{-2}\\)."] },
   { t: "cerita", q: "5. Proyek renovasi selesai dalam 24 hari dengan 15 pekerja. Agar selesai dalam 18 hari, banyaknya pekerja tambahan adalah ....",
     opts: ["15 orang", "10 orang", "20 orang", "5 orang"], ans: 3,
-    steps: ["Total beban kerja = 15 × 24 = 360 hari-orang.", "Jumlah pekerja yang dibutuhkan untuk 18 hari = 360 ÷ 18 = 20.", "Pekerja tambahan = 20 − 15 = 5."] },
-  { t: "cerita", q: "6. Titik Q terletak di antara P dan R. PQ = (4x − 3) cm, QR = (2x + 7) cm, PR = 58 cm. Selisih PQ dan QR adalah ....",
+    steps: ["Total beban kerja \\(= 15 \\times 24 = 360\\) hari-orang.", "Jumlah pekerja yang dibutuhkan untuk 18 hari \\(= 360 \\div 18 = 20\\).", "Pekerja tambahan \\(= 20 - 15 = 5\\)."] },
+  { t: "cerita", q: "6. Titik Q terletak di antara P dan R. \\(PQ = (4x - 3)\\) cm, \\(QR = (2x + 7)\\) cm, \\(PR = 58\\) cm. Selisih PQ dan QR adalah ....",
     opts: ["5 cm", "8 cm", "12 cm", "14 cm"], ans: 1,
-    steps: ["Karena Q berada di antara P dan R: PQ + QR = PR, sehingga (4x − 3) + (2x + 7) = 58.", "6x + 4 = 58, jadi x = 9.", "PQ = 33 cm, QR = 25 cm. Selisihnya = 8 cm."] },
-  { t: "eksponen", q: "7. Diketahui 3^p × 3^q = 729 dan p = q + 2. Nilai p × q adalah ....",
+    steps: ["Karena Q berada di antara P dan R: \\(PQ + QR = PR\\), sehingga \\((4x - 3) + (2x + 7) = 58\\).", "\\(6x + 4 = 58\\), jadi \\(x = 9\\).", "\\(PQ = 33\\) cm, \\(QR = 25\\) cm. Selisihnya \\(= 8\\) cm."] },
+  { t: "eksponen", q: "7. Diketahui \\(3^p \\times 3^q = 729\\) dan \\(p = q + 2\\). Nilai \\(p \\times q\\) adalah ....",
     opts: ["6", "8", "12", "16"], ans: 1,
-    steps: ["729 = 3⁶, sehingga 3^(p+q) = 3⁶ dan p + q = 6.", "Substitusikan p = q + 2: (q + 2) + q = 6, sehingga q = 2 dan p = 4.", "p × q = 4 × 2 = 8."] },
-  { t: "aljabar", q: "8. Bentuk sederhana dari (3x² + 5x − 2) / (9x² − 1) adalah ....",
-    opts: ["(x − 2)/(3x − 1)", "(x + 2)/(3x − 1)", "(3x − 1)/(x + 2)", "(x + 2)/(3x + 1)"], ans: 3,
-    steps: ["Faktorkan pembilang: 3x² + 5x − 2 = (3x − 1)(x + 2).", "Faktorkan penyebut (selisih dua kuadrat): 9x² − 1 = (3x − 1)(3x + 1).", "Sederhanakan dengan mencoret (3x − 1): (x + 2)/(3x + 1)."] },
+    steps: ["\\(729 = 3^6\\), sehingga \\(3^{p+q} = 3^6\\) dan \\(p + q = 6\\).", "Substitusikan \\(p = q + 2\\): \\((q + 2) + q = 6\\), sehingga \\(q = 2\\) dan \\(p = 4\\).", "\\(p \\times q = 4 \\times 2 = 8\\)."] },
+  { t: "aljabar", q: "8. Bentuk sederhana dari \\(\\dfrac{3x^2 + 5x - 2}{9x^2 - 1}\\) adalah ....",
+    opts: ["\\(\\dfrac{x - 2}{3x - 1}\\)", "\\(\\dfrac{x + 2}{3x - 1}\\)", "\\(\\dfrac{3x - 1}{x + 2}\\)", "\\(\\dfrac{x + 2}{3x + 1}\\)"], ans: 3,
+    steps: ["Faktorkan pembilang: \\(3x^2 + 5x - 2 = (3x - 1)(x + 2)\\).", "Faktorkan penyebut (selisih dua kuadrat): \\(9x^2 - 1 = (3x - 1)(3x + 1)\\).", "Sederhanakan dengan mencoret \\((3x - 1)\\): \\(\\dfrac{x + 2}{3x + 1}\\)."] },
   { t: "cerita", q: "9. Selisih umur ayah dan anak adalah 28 tahun. Jika umur ayah tiga kali umur anaknya, jumlah umur mereka 5 tahun lagi adalah ....",
     opts: ["56 tahun", "61 tahun", "66 tahun", "70 tahun"], ans: 2,
-    steps: ["Misalkan umur ayah = x dan umur anak = y.", "x − y = 28 dan x = 3y, sehingga 3y − y = 28, maka y = 14 dan x = 42.", "Lima tahun lagi: (42 + 5) + (14 + 5) = 66."] },
-  { t: "akar", q: "10. Bentuk rasional dari 18/√6 m² adalah ....",
-    opts: ["3√6 m²", "6√3 m²", "2√6 m²", "3√3 m²"], ans: 0,
-    steps: ["Kalikan dengan √6/√6: 18√6 / 6.", "18/6 = 3, jadi hasilnya 3√6."] },
+    steps: ["Misalkan umur ayah \\(= x\\) dan umur anak \\(= y\\).", "\\(x - y = 28\\) dan \\(x = 3y\\), sehingga \\(3y - y = 28\\), maka \\(y = 14\\) dan \\(x = 42\\).", "Lima tahun lagi: \\((42 + 5) + (14 + 5) = 66\\)."] },
+  { t: "akar", q: "10. Bentuk rasional dari \\(\\dfrac{18}{\\sqrt{6}}\\) m\u00B2 adalah ....",
+    opts: ["\\(3\\sqrt{6}\\) m\u00B2", "\\(6\\sqrt{3}\\) m\u00B2", "\\(2\\sqrt{6}\\) m\u00B2", "\\(3\\sqrt{3}\\) m\u00B2"], ans: 0,
+    steps: ["Kalikan dengan \\(\\dfrac{\\sqrt{6}}{\\sqrt{6}}\\): \\(\\dfrac{18\\sqrt{6}}{6}\\).", "\\(\\dfrac{18}{6} = 3\\), jadi hasilnya \\(3\\sqrt{6}\\)."] },
   { t: "eksponen", q: "11. Sifat operasi bilangan berpangkat yang benar adalah ....",
-    opts: ["(5³)⁴ = 5⁷", "4⁵ × 4⁻² = 4³", "6⁸ : 6² = 6⁴", "2³ + 2³ = 2⁶"], ans: 1,
-    steps: ["Periksa setiap pilihan.", "(5³)⁴ = 5¹² (bukan 5⁷). 6⁸ : 6² = 6⁶ (bukan 6⁴). 2³ + 2³ = 16, sedangkan 2⁶ = 64.", "4⁵ × 4⁻² = 4³ adalah pernyataan yang benar."] },
-  { t: "aljabar", q: "12. Hasil dari (2y + 3)/4 − (y − 5)/6 adalah ....",
-    opts: ["(4y + 19)/12", "(4y − 1)/12", "(8y + 19)/12", "(4y + 1)/12"], ans: 0,
-    steps: ["Gunakan 12 sebagai penyebut yang sama: 3(2y + 3) − 2(y − 5), seluruhnya dibagi 12.", "= (6y + 9 − 2y + 10)/12.", "= (4y + 19)/12."] },
-  { t: "aljabar", q: "13. Bentuk pemfaktoran yang ekuivalen dengan 6x² + 11x − 10 adalah ....\n(1) (3x − 2)(2x + 5)\n(2) (6x − 4)(x + 5/2)\n(3) (3x + 5)(2x − 2)\n(4) 2(3x − 2)(x + 5/2)",
+    opts: ["\\((5^3)^4 = 5^7\\)", "\\(4^5 \\times 4^{-2} = 4^3\\)", "\\(6^8 : 6^2 = 6^4\\)", "\\(2^3 + 2^3 = 2^6\\)"], ans: 1,
+    steps: ["Periksa setiap pilihan.", "\\((5^3)^4 = 5^{12}\\) (bukan \\(5^7\\)). \\(6^8 : 6^2 = 6^6\\) (bukan \\(6^4\\)). \\(2^3 + 2^3 = 16\\), sedangkan \\(2^6 = 64\\).", "\\(4^5 \\times 4^{-2} = 4^3\\) adalah pernyataan yang benar."] },
+  { t: "aljabar", q: "12. Hasil dari \\(\\dfrac{2y + 3}{4} - \\dfrac{y - 5}{6}\\) adalah ....",
+    opts: ["\\(\\dfrac{4y + 19}{12}\\)", "\\(\\dfrac{4y - 1}{12}\\)", "\\(\\dfrac{8y + 19}{12}\\)", "\\(\\dfrac{4y + 1}{12}\\)"], ans: 0,
+    steps: ["Gunakan 12 sebagai penyebut yang sama: \\(\\dfrac{3(2y + 3) - 2(y - 5)}{12}\\).", "\\(= \\dfrac{6y + 9 - 2y + 10}{12}\\).", "\\(= \\dfrac{4y + 19}{12}\\)."] },
+  { t: "aljabar", q: "13. Bentuk pemfaktoran yang ekuivalen dengan \\(6x^2 + 11x - 10\\) adalah ....\n(1) \\((3x - 2)(2x + 5)\\)\n(2) \\((6x - 4)\\left(x + \\tfrac{5}{2}\\right)\\)\n(3) \\((3x + 5)(2x - 2)\\)\n(4) \\(2(3x - 2)\\left(x + \\tfrac{5}{2}\\right)\\)",
     opts: ["(1), (3), dan (4)", "(1) dan (3) saja", "(2) dan (3) saja", "(1), (2), dan (4)"], ans: 3,
-    steps: ["Faktorkan terlebih dahulu: 6x² + 11x − 10 = (3x − 2)(2x + 5).", "(1) sama dengan hasil tersebut, jadi benar.", "(2) = 2(3x − 2) · ½(2x + 5) = (3x − 2)(2x + 5), jadi benar.", "(3) = 6x² + 4x − 10, jadi salah.", "(4) = 2 · ½ · (3x − 2)(2x + 5) = (3x − 2)(2x + 5), jadi benar.", "Jadi pernyataan yang benar adalah (1), (2), dan (4)."] },
-  { t: "eksponen", q: "14. Hasil dari 49³ × 343⁴ dalam bentuk pangkat dengan basis 7 adalah ....",
-    opts: ["7¹²", "7¹⁸", "7²⁴", "7³⁶"], ans: 1,
-    steps: ["49³ = (7²)³ = 7⁶.", "343⁴ = (7³)⁴ = 7¹².", "7⁶ × 7¹² = 7¹⁸."] },
-  { t: "aljabar", q: "15. Jika −4k + 9 dikurangkan dari 6k − 5, hasilnya adalah ....",
-    opts: ["10k − 14", "−10k + 14", "2k + 4", "10k + 4"], ans: 0,
-    steps: ["Hitung (6k − 5) − (−4k + 9).", "= 6k − 5 + 4k − 9.", "= 10k − 14."] },
-  { t: "aljabar", q: "16. Bentuk sederhana dari 5(3p − 2q) − 3(4p − 5q) adalah ....",
-    opts: ["3p − 25q", "27p + 5q", "3p + 5q", "3p − 5q"], ans: 2,
-    steps: ["Jabarkan: 15p − 10q − 12p + 15q.", "Gabungkan suku sejenis: 3p + 5q."] },
-  { t: "eksponen", q: "17. Jika 64^(2n−4) = (−13)⁰, nilai n adalah ....",
+    steps: ["Faktorkan terlebih dahulu: \\(6x^2 + 11x - 10 = (3x - 2)(2x + 5)\\).", "(1) sama dengan hasil tersebut, jadi benar.", "(2) \\(= 2(3x - 2) \\cdot \\tfrac{1}{2}(2x + 5) = (3x - 2)(2x + 5)\\), jadi benar.", "(3) \\(= 6x^2 + 4x - 10\\), jadi salah.", "(4) \\(= 2 \\cdot \\tfrac{1}{2} \\cdot (3x - 2)(2x + 5) = (3x - 2)(2x + 5)\\), jadi benar.", "Jadi pernyataan yang benar adalah (1), (2), dan (4)."] },
+  { t: "eksponen", q: "14. Hasil dari \\(49^3 \\times 343^4\\) dalam bentuk pangkat dengan basis 7 adalah ....",
+    opts: ["\\(7^{12}\\)", "\\(7^{18}\\)", "\\(7^{24}\\)", "\\(7^{36}\\)"], ans: 1,
+    steps: ["\\(49^3 = (7^2)^3 = 7^6\\).", "\\(343^4 = (7^3)^4 = 7^{12}\\).", "\\(7^6 \\times 7^{12} = 7^{18}\\)."] },
+  { t: "aljabar", q: "15. Jika \\(-4k + 9\\) dikurangkan dari \\(6k - 5\\), hasilnya adalah ....",
+    opts: ["\\(10k - 14\\)", "\\(-10k + 14\\)", "\\(2k + 4\\)", "\\(10k + 4\\)"], ans: 0,
+    steps: ["Hitung \\((6k - 5) - (-4k + 9)\\).", "\\(= 6k - 5 + 4k - 9\\).", "\\(= 10k - 14\\)."] },
+  { t: "aljabar", q: "16. Bentuk sederhana dari \\(5(3p - 2q) - 3(4p - 5q)\\) adalah ....",
+    opts: ["\\(3p - 25q\\)", "\\(27p + 5q\\)", "\\(3p + 5q\\)", "\\(3p - 5q\\)"], ans: 2,
+    steps: ["Jabarkan: \\(15p - 10q - 12p + 15q\\).", "Gabungkan suku sejenis: \\(3p + 5q\\)."] },
+  { t: "eksponen", q: "17. Jika \\(64^{2n-4} = (-13)^0\\), nilai \\(n\\) adalah ....",
     opts: ["0", "1", "2", "4"], ans: 2,
-    steps: ["Setiap bilangan bukan nol yang berpangkat 0 bernilai 1, sehingga (−13)⁰ = 1.", "64 = 2⁶, sehingga 64^(2n−4) = 2^(6(2n−4)).", "Maka 6(2n − 4) = 0, sehingga 2n − 4 = 0 dan n = 2."] },
-  { t: "eksponen", q: "18. Perhatikan pernyataan berikut:\n(1) 8³ × 4⁵ = 2¹⁹\n(2) aᵖ : aᑫ = aᵖ⁻ᑫ (a ≠ 0)\n(3) 5⁻² × 5⁻³ = 1/5⁶\n(4) (x³y²)⁴ = x¹²y⁸\nPernyataan yang benar adalah ....",
+    steps: ["Setiap bilangan bukan nol yang berpangkat 0 bernilai 1, sehingga \\((-13)^0 = 1\\).", "\\(64 = 2^6\\), sehingga \\(64^{2n-4} = 2^{6(2n-4)}\\).", "Maka \\(6(2n - 4) = 0\\), sehingga \\(2n - 4 = 0\\) dan \\(n = 2\\)."] },
+  { t: "eksponen", q: "18. Perhatikan pernyataan berikut:\n(1) \\(8^3 \\times 4^5 = 2^{19}\\)\n(2) \\(a^p : a^q = a^{p-q}\\;\\;(a \\neq 0)\\)\n(3) \\(5^{-2} \\times 5^{-3} = \\dfrac{1}{5^6}\\)\n(4) \\((x^3y^2)^4 = x^{12}y^8\\)\nPernyataan yang benar adalah ....",
     opts: ["(1), (2), dan (3)", "(1) dan (3) saja", "(1), (2), dan (4)", "(2), (3), dan (4)"], ans: 2,
-    steps: ["(1) 8³ × 4⁵ = 2⁹ × 2¹⁰ = 2¹⁹, benar.", "(2) Pembagian bilangan berpangkat dengan bilangan pokok sama dilakukan dengan mengurangkan eksponennya, benar.", "(3) 5⁻² × 5⁻³ = 5⁻⁵ = 1/5⁵, bukan 1/5⁶, jadi salah.", "(4) (x³y²)⁴ = x¹²y⁸, benar.", "Pernyataan yang benar adalah (1), (2), dan (4)."] },
-  { t: "eksponen", q: "19. Diketahui 2^(3x−1) = 128. Nilai dari 2x + 3 adalah ....",
-    opts: ["6", "7", "25/3", "10"], ans: 2,
-    steps: ["128 = 2⁷, sehingga 3x − 1 = 7 dan diperoleh x = 8/3.", "2x + 3 = 16/3 + 3 = 16/3 + 9/3 = 25/3.", "Jadi nilai dari 2x + 3 adalah 25/3 (pilihan C)."] },
-  { t: "eksponen", q: "20. Bentuk paling sederhana dari (12a⁴b⁻²c⁵) / (18a³b³c²) adalah ....",
-    opts: ["2ac³ / (3b⁵)", "2c³ / (3a³b⁵)", "2b⁵c³ / (3a³)", "3c³ / (2a³b⁵)"], ans: 0,
-    steps: ["Sederhanakan bilangan: 12/18 = 2/3.", "a: a⁴ ÷ a³ = a¹ = a.", "b: b⁻² ÷ b³ = b⁻⁵ = 1/b⁵.", "c: c⁵ ÷ c² = c³.", "Hasil: 2ac³ / (3b⁵)."] },
-  { t: "akar", q: "21. Hasil dari 3√48 − 2√27 + √75 adalah ....",
-    opts: ["9√3", "10√3", "11√3", "23√3"], ans: 2,
-    steps: ["Sederhanakan setiap bentuk akar: √48 = 4√3, √27 = 3√3, √75 = 5√3.", "3(4√3) − 2(3√3) + 5√3 = 12√3 − 6√3 + 5√3.", "= 11√3."] },
-  { t: "akar", q: "22. Hasil perkalian (2√5 + 3)(2√5 − 3) adalah ....",
+    steps: ["(1) \\(8^3 \\times 4^5 = 2^9 \\times 2^{10} = 2^{19}\\), benar.", "(2) Pembagian bilangan berpangkat dengan bilangan pokok sama dilakukan dengan mengurangkan eksponennya, benar.", "(3) \\(5^{-2} \\times 5^{-3} = 5^{-5} = \\dfrac{1}{5^5}\\), bukan \\(\\dfrac{1}{5^6}\\), jadi salah.", "(4) \\((x^3y^2)^4 = x^{12}y^8\\), benar.", "Pernyataan yang benar adalah (1), (2), dan (4)."] },
+  { t: "eksponen", q: "19. Diketahui \\(2^{3x-1} = 128\\). Nilai dari \\(2x + 3\\) adalah ....",
+    opts: ["6", "7", "\\(\\dfrac{25}{3}\\)", "10"], ans: 2,
+    steps: ["\\(128 = 2^7\\), sehingga \\(3x - 1 = 7\\) dan diperoleh \\(x = \\dfrac{8}{3}\\).", "\\(2x + 3 = \\dfrac{16}{3} + 3 = \\dfrac{16}{3} + \\dfrac{9}{3} = \\dfrac{25}{3}\\).", "Jadi nilai dari \\(2x + 3\\) adalah \\(\\dfrac{25}{3}\\) (pilihan C)."] },
+  { t: "eksponen", q: "20. Bentuk paling sederhana dari \\(\\dfrac{12a^4b^{-2}c^5}{18a^3b^3c^2}\\) adalah ....",
+    opts: ["\\(\\dfrac{2ac^3}{3b^5}\\)", "\\(\\dfrac{2c^3}{3a^3b^5}\\)", "\\(\\dfrac{2b^5c^3}{3a^3}\\)", "\\(\\dfrac{3c^3}{2a^3b^5}\\)"], ans: 0,
+    steps: ["Sederhanakan bilangan: \\(\\dfrac{12}{18} = \\dfrac{2}{3}\\).", "\\(a\\): \\(a^4 \\div a^3 = a^1 = a\\).", "\\(b\\): \\(b^{-2} \\div b^3 = b^{-5} = \\dfrac{1}{b^5}\\).", "\\(c\\): \\(c^5 \\div c^2 = c^3\\).", "Hasil: \\(\\dfrac{2ac^3}{3b^5}\\)."] },
+  { t: "akar", q: "21. Hasil dari \\(3\\sqrt{48} - 2\\sqrt{27} + \\sqrt{75}\\) adalah ....",
+    opts: ["\\(9\\sqrt{3}\\)", "\\(10\\sqrt{3}\\)", "\\(11\\sqrt{3}\\)", "\\(23\\sqrt{3}\\)"], ans: 2,
+    steps: ["Sederhanakan setiap bentuk akar: \\(\\sqrt{48} = 4\\sqrt{3}\\), \\(\\sqrt{27} = 3\\sqrt{3}\\), \\(\\sqrt{75} = 5\\sqrt{3}\\).", "\\(3(4\\sqrt{3}) - 2(3\\sqrt{3}) + 5\\sqrt{3} = 12\\sqrt{3} - 6\\sqrt{3} + 5\\sqrt{3}\\).", "\\(= 11\\sqrt{3}\\)."] },
+  { t: "akar", q: "22. Hasil perkalian \\((2\\sqrt{5} + 3)(2\\sqrt{5} - 3)\\) adalah ....",
     opts: ["1", "11", "17", "29"], ans: 1,
-    steps: ["Gunakan rumus selisih dua kuadrat: (a + b)(a − b) = a² − b².", "(2√5)² − 3² = 20 − 9 = 11."] },
-  { t: "eksponen", q: "23. Jarak rata-rata planet ke bintang 1,5 × 10⁸ km. Kecepatan cahaya 3 × 10⁵ km/detik. Waktu cahaya dari bintang ke planet adalah ....",
+    steps: ["Gunakan rumus selisih dua kuadrat: \\((a + b)(a - b) = a^2 - b^2\\).", "\\((2\\sqrt{5})^2 - 3^2 = 20 - 9 = 11\\)."] },
+  { t: "eksponen", q: "23. Jarak rata-rata planet ke bintang \\(1{,}5 \\times 10^8\\) km. Kecepatan cahaya \\(3 \\times 10^5\\) km/detik. Waktu cahaya dari bintang ke planet adalah ....",
     opts: ["50 detik", "500 detik", "2.000 detik", "5.000 detik"], ans: 1,
-    steps: ["Gunakan rumus waktu = jarak ÷ kecepatan.", "(1,5 × 10⁸) ÷ (3 × 10⁵) = 0,5 × 10³ = 500 detik."] },
+    steps: ["Gunakan rumus waktu \\(=\\) jarak \\(\\div\\) kecepatan.", "\\((1{,}5 \\times 10^8) \\div (3 \\times 10^5) = 0{,}5 \\times 10^3 = 500\\) detik."] },
   { t: "cerita", q: "24. Mobil boks dengan kapasitas 1.200 kg. Berat mobil 140 kg. Setiap kotak 35 kg. Banyak kotak maksimal yang dapat diangkut adalah ....",
     opts: ["29 kotak", "30 kotak", "31 kotak", "34 kotak"], ans: 1,
-    steps: ["Kapasitas yang tersisa = 1.200 − 140 = 1.060 kg.", "1.060 ÷ 35 ≈ 30,3.", "Kotak harus berupa bilangan bulat, jadi jawabannya 30."] },
+    steps: ["Kapasitas yang tersisa \\(= 1.200 - 140 = 1.060\\) kg.", "\\(1.060 \\div 35 \\approx 30{,}3\\).", "Kotak harus berupa bilangan bulat, jadi jawabannya 30."] },
   { t: "cerita", q: "25. Sewa lapangan futsal: biaya tetap Rp50.000 + Rp85.000 per jam. Total yang dibayar Rp390.000 untuk h jam. Model matematika dan lama sewa adalah ....",
-    opts: ["85.000h + 50.000 = 390.000; 4 jam", "50.000h + 85.000 = 390.000; 4 jam", "85.000h − 50.000 = 390.000; 5 jam", "135.000h = 390.000; 3 jam"], ans: 0,
-    steps: ["Biaya total = biaya tetap + biaya per jam: 85.000h + 50.000 = 390.000.", "85.000h = 340.000, sehingga h = 4 jam."] }
+    opts: ["\\(85.000h + 50.000 = 390.000\\); 4 jam", "\\(50.000h + 85.000 = 390.000\\); 4 jam", "\\(85.000h - 50.000 = 390.000\\); 5 jam", "\\(135.000h = 390.000\\); 3 jam"], ans: 0,
+    steps: ["Biaya total \\(=\\) biaya tetap \\(+\\) biaya per jam: \\(85.000h + 50.000 = 390.000\\).", "\\(85.000h = 340.000\\), sehingga \\(h = 4\\) jam."] }
 ];
 
 const essayData = [
-  { t: "akar", q: "1. Sebuah kolam berbentuk persegi panjang memiliki panjang (6 + √12) m dan lebar (4 + √3) m.\na) Tentukan kelilingnya dalam bentuk paling sederhana.\nb) Tentukan luasnya dalam bentuk paling sederhana.",
-    steps: ["Ubah √12 = 2√3, sehingga panjang = 6 + 2√3.", "a) Keliling = 2(panjang + lebar) = 2(10 + 3√3) = 20 + 6√3 m.", "b) Luas = (6 + 2√3)(4 + √3) = 24 + 6√3 + 8√3 + 6 = 30 + 14√3 m²."],
-    ans: "a) 20 + 6√3 m     b) 30 + 14√3 m²" },
-  { t: "aljabar", q: "2. Sebuah kebun berbentuk persegi panjang memiliki luas (3x² + 14x − 24) m² dan panjang (3x − 4) m. Tentukan lebarnya.",
-    steps: ["Faktorkan luasnya: 3x² + 14x − 24 = (3x − 4)(x + 6).", "Lebar = luas ÷ panjang = (x + 6) m."],
-    ans: "(x + 6) m" },
+  { t: "akar", q: "1. Sebuah kolam berbentuk persegi panjang memiliki panjang \\((6 + \\sqrt{12})\\) m dan lebar \\((4 + \\sqrt{3})\\) m.\na) Tentukan kelilingnya dalam bentuk paling sederhana.\nb) Tentukan luasnya dalam bentuk paling sederhana.",
+    steps: ["Ubah \\(\\sqrt{12} = 2\\sqrt{3}\\), sehingga panjang \\(= 6 + 2\\sqrt{3}\\).", "a) Keliling \\(= 2(\\text{panjang} + \\text{lebar}) = 2(10 + 3\\sqrt{3}) = 20 + 6\\sqrt{3}\\) m.", "b) Luas \\(= (6 + 2\\sqrt{3})(4 + \\sqrt{3}) = 24 + 6\\sqrt{3} + 8\\sqrt{3} + 6 = 30 + 14\\sqrt{3}\\) m\u00B2."],
+    ans: "a) \\(20 + 6\\sqrt{3}\\) m;   b) \\(30 + 14\\sqrt{3}\\) m\u00B2" },
+  { t: "aljabar", q: "2. Sebuah kebun berbentuk persegi panjang memiliki luas \\((3x^2 + 14x - 24)\\) m\u00B2 dan panjang \\((3x - 4)\\) m. Tentukan lebarnya.",
+    steps: ["Faktorkan luasnya: \\(3x^2 + 14x - 24 = (3x - 4)(x + 6)\\).", "Lebar \\(=\\) luas \\(\\div\\) panjang \\(= (x + 6)\\) m."],
+    ans: "\\((x + 6)\\) m" },
   { t: "cerita", q: "3. Daniel bersepeda ke taman dengan kecepatan 12 km/jam. Ia pulang dengan kecepatan 18 km/jam. Total waktu bersepeda adalah 50 menit. Tentukan jaraknya.",
-    steps: ["Misalkan jaraknya d km. Ubah 50 menit menjadi 5/6 jam.", "d/12 + d/18 = 5/6. Kalikan semua ruas dengan 36: 3d + 2d = 30.", "5d = 30, sehingga d = 6 km."],
+    steps: ["Misalkan jaraknya \\(d\\) km. Ubah 50 menit menjadi \\(\\dfrac{5}{6}\\) jam.", "\\(\\dfrac{d}{12} + \\dfrac{d}{18} = \\dfrac{5}{6}\\). Kalikan semua ruas dengan 36: \\(3d + 2d = 30\\).", "\\(5d = 30\\), sehingga \\(d = 6\\) km."],
     ans: "6 km" },
-  { t: "akar", q: "4. Ibu Rina memiliki kain batik seluas 24√3 dm². Kain itu dipotong menjadi (3 + √3) bagian yang sama. Tentukan luas setiap bagian dalam bentuk paling sederhana.",
-    steps: ["Luas setiap bagian = 24√3 / (3 + √3).", "Kalikan dengan bentuk sekawan (3 − √3)/(3 − √3). Penyebutnya menjadi 9 − 3 = 6.", "Pembilang: 24√3(3 − √3) = 72√3 − 72. Bagi dengan 6: 12√3 − 12."],
-    ans: "12√3 − 12 dm² (≈ 8,78 dm²)" },
-  { t: "cerita", q: "5. Sebuah olimpiade memiliki 40 soal. Jawaban benar mendapat nilai +4, jawaban salah mendapat −2, dan soal yang tidak dijawab mendapat −1.\na) Michelle: 28 benar, 7 salah, 5 tidak dijawab.\nb) Kevin: 31 benar, 5 salah, 4 tidak dijawab.",
-    steps: ["Model: skor = 4(jawaban benar) + (−2)(jawaban salah) + (−1)(tidak dijawab).", "a) 4(28) − 2(7) − 1(5) = 112 − 14 − 5 = 93.", "b) 4(31) − 2(5) − 1(4) = 124 − 10 − 4 = 110."],
-    ans: "a) 4(28) − 2(7) − 1(5) = 93     b) 4(31) − 2(5) − 1(4) = 110" },
-  { t: "eksponen", q: "6. Hitung nilai: 27^(2/3) + 16^(3/4) − (1/5)^(−2).",
-    steps: ["27^(2/3) = (∛27)² = 3² = 9.", "16^(3/4) = (⁴√16)³ = 2³ = 8.", "(1/5)^(−2) = 5² = 25.", "9 + 8 − 25 = −8."],
-    ans: "−8" },
-  { t: "eksponen", q: "7. Nyatakan dengan eksponen positif dan sederhanakan: ( 4x⁻³y⁵z² / (12x²y⁻¹z⁴) )²",
-    steps: ["Sederhanakan bagian dalam: 4/12 = 1/3. x: x⁻³⁻² = x⁻⁵. y: y⁵⁺¹ = y⁶. z: z²⁻⁴ = z⁻².", "Bagian dalam = (1/3)x⁻⁵y⁶z⁻².", "Kuadratkan: (1/9)x⁻¹⁰y¹²z⁻⁴ = y¹² / (9x¹⁰z⁴)."],
-    ans: "y¹² / (9x¹⁰z⁴)" },
-  { t: "eksponen", q: "8. Tentukan x: 25^(x + 2) = 125^(2x − 4).",
-    steps: ["Nyatakan kedua ruas dengan bilangan pokok 5: 25 = 5², 125 = 5³.", "5^(2(x+2)) = 5^(3(2x−4)).", "2x + 4 = 6x − 12, sehingga 16 = 4x dan diperoleh x = 4."],
+  { t: "akar", q: "4. Ibu Rina memiliki kain batik seluas \\(24\\sqrt{3}\\) dm\u00B2. Kain itu dipotong menjadi \\((3 + \\sqrt{3})\\) bagian yang sama. Tentukan luas setiap bagian dalam bentuk paling sederhana.",
+    steps: ["Luas setiap bagian \\(= \\dfrac{24\\sqrt{3}}{3 + \\sqrt{3}}\\).", "Kalikan dengan bentuk sekawan \\(\\dfrac{3 - \\sqrt{3}}{3 - \\sqrt{3}}\\). Penyebutnya menjadi \\(9 - 3 = 6\\).", "Pembilang: \\(24\\sqrt{3}(3 - \\sqrt{3}) = 72\\sqrt{3} - 72\\). Bagi dengan 6: \\(12\\sqrt{3} - 12\\)."],
+    ans: "\\(12\\sqrt{3} - 12\\) dm\u00B2 (\\(\\approx 8{,}78\\) dm\u00B2)" },
+  { t: "cerita", q: "5. Sebuah olimpiade memiliki 40 soal. Jawaban benar mendapat nilai +4, jawaban salah mendapat \u22122, dan soal yang tidak dijawab mendapat \u22121.\na) Michelle: 28 benar, 7 salah, 5 tidak dijawab.\nb) Kevin: 31 benar, 5 salah, 4 tidak dijawab.",
+    steps: ["Model: \\(\\text{skor} = 4(\\text{benar}) - 2(\\text{salah}) - 1(\\text{tidak dijawab})\\).", "a) \\(4(28) - 2(7) - 1(5) = 112 - 14 - 5 = 93\\).", "b) \\(4(31) - 2(5) - 1(4) = 124 - 10 - 4 = 110\\)."],
+    ans: "a) \\(4(28) - 2(7) - 1(5) = 93\\);   b) \\(4(31) - 2(5) - 1(4) = 110\\)" },
+  { t: "eksponen", q: "6. Hitung nilai: \\(27^{2/3} + 16^{3/4} - \\left(\\tfrac{1}{5}\\right)^{-2}\\).",
+    steps: ["\\(27^{2/3} = (\\sqrt[3]{27})^2 = 3^2 = 9\\).", "\\(16^{3/4} = (\\sqrt[4]{16})^3 = 2^3 = 8\\).", "\\(\\left(\\tfrac{1}{5}\\right)^{-2} = 5^2 = 25\\).", "\\(9 + 8 - 25 = -8\\)."],
+    ans: "\\(-8\\)" },
+  { t: "eksponen", q: "7. Nyatakan dengan eksponen positif dan sederhanakan: \\(\\left(\\dfrac{4x^{-3}y^5z^2}{12x^2y^{-1}z^4}\\right)^2\\).",
+    steps: ["Sederhanakan bagian dalam: \\(\\dfrac{4}{12} = \\dfrac{1}{3}\\); \\(x\\): \\(x^{-3-2} = x^{-5}\\); \\(y\\): \\(y^{5+1} = y^6\\); \\(z\\): \\(z^{2-4} = z^{-2}\\).", "Bagian dalam \\(= \\dfrac{1}{3}x^{-5}y^6z^{-2}\\).", "Kuadratkan: \\(\\dfrac{1}{9}x^{-10}y^{12}z^{-4} = \\dfrac{y^{12}}{9x^{10}z^4}\\)."],
+    ans: "\\(\\dfrac{y^{12}}{9x^{10}z^4}\\)" },
+  { t: "eksponen", q: "8. Tentukan x: \\(25^{x + 2} = 125^{2x - 4}\\).",
+    steps: ["Nyatakan kedua ruas dengan bilangan pokok 5: \\(25 = 5^2\\), \\(125 = 5^3\\).", "\\(5^{2(x+2)} = 5^{3(2x-4)}\\).", "\\(2x + 4 = 6x - 12\\), sehingga \\(4x = 16\\) dan diperoleh \\(x = 4\\)."],
     ans: "x = 4" },
-  { t: "akar", q: "9. Sederhanakan: 10/(√8 − √3) − 2√18 + √12.",
-    steps: ["Rasionalkan penyebut: 10/(√8 − √3) = 10(√8 + √3)/5 = 2√8 + 2√3 = 4√2 + 2√3.", "2√18 = 2 · 3√2 = 6√2.", "√12 = 2√3.", "Hasilnya: 4√2 + 2√3 − 6√2 + 2√3 = 4√3 − 2√2."],
-    ans: "4√3 − 2√2" },
-  { t: "akar", q: "10. Sebuah segitiga siku-siku memiliki panjang sisi-sisi tegak (3√2 + 1) cm dan (3√2 − 1) cm. Tentukan panjang sisi miringnya dalam bentuk paling sederhana.",
-    steps: ["Gunakan teorema Pythagoras: c² = a² + b².", "(3√2 + 1)² = 18 + 6√2 + 1 = 19 + 6√2.", "(3√2 − 1)² = 19 − 6√2.", "Jumlahnya = 38, sehingga c = √38 cm."],
-    ans: "√38 cm" },
+  { t: "akar", q: "9. Sederhanakan: \\(\\dfrac{10}{\\sqrt{8} - \\sqrt{3}} - 2\\sqrt{18} + \\sqrt{12}\\).",
+    steps: ["Rasionalkan penyebut: \\(\\dfrac{10}{\\sqrt{8} - \\sqrt{3}} = \\dfrac{10(\\sqrt{8} + \\sqrt{3})}{5} = 2\\sqrt{8} + 2\\sqrt{3} = 4\\sqrt{2} + 2\\sqrt{3}\\).", "\\(2\\sqrt{18} = 2 \\cdot 3\\sqrt{2} = 6\\sqrt{2}\\).", "\\(\\sqrt{12} = 2\\sqrt{3}\\).", "Hasilnya: \\(4\\sqrt{2} + 2\\sqrt{3} - 6\\sqrt{2} + 2\\sqrt{3} = 4\\sqrt{3} - 2\\sqrt{2}\\)."],
+    ans: "\\(4\\sqrt{3} - 2\\sqrt{2}\\)" },
+  { t: "akar", q: "10. Sebuah segitiga siku-siku memiliki panjang sisi-sisi tegak \\((3\\sqrt{2} + 1)\\) cm dan \\((3\\sqrt{2} - 1)\\) cm. Tentukan panjang sisi miringnya dalam bentuk paling sederhana.",
+    steps: ["Gunakan teorema Pythagoras: \\(c^2 = a^2 + b^2\\).", "\\((3\\sqrt{2} + 1)^2 = 18 + 6\\sqrt{2} + 1 = 19 + 6\\sqrt{2}\\).", "\\((3\\sqrt{2} - 1)^2 = 19 - 6\\sqrt{2}\\).", "Jumlahnya \\(= 38\\), sehingga \\(c = \\sqrt{38}\\) cm."],
+    ans: "\\(\\sqrt{38}\\) cm" },
   { t: "cerita", q: "11. Di koperasi sekolah, harga 3 buku tulis dan 2 pulpen adalah Rp23.000. Harga sebuah buku tulis Rp1.000 lebih mahal daripada sebuah pulpen. Tentukan harga masing-masing.",
-    steps: ["Misalkan harga pulpen = p. Maka harga buku tulis = p + 1.000.", "3(p + 1.000) + 2p = 23.000.", "5p + 3.000 = 23.000, sehingga p = 4.000.", "Harga buku tulis = 5.000."],
-    ans: "Buku tulis: Rp5.000    Pulpen: Rp4.000" },
-  { t: "aljabar", q: "12. Sederhanakan: (x² − 16)/(2x² + 7x − 4) : (x + 4)/(2x − 1).",
-    steps: ["Pembagian diubah menjadi perkalian dengan kebalikan pecahan.", "Faktorkan: x² − 16 = (x − 4)(x + 4). 2x² + 7x − 4 = (2x − 1)(x + 4).", "Sederhanakan dengan mencoret (x + 4) dan (2x − 1): (x − 4)/(x + 4)."],
-    ans: "(x − 4)/(x + 4)" },
+    steps: ["Misalkan harga pulpen \\(= p\\). Maka harga buku tulis \\(= p + 1.000\\).", "\\(3(p + 1.000) + 2p = 23.000\\).", "\\(5p + 3.000 = 23.000\\), sehingga \\(p = 4.000\\).", "Harga buku tulis \\(= 5.000\\)."],
+    ans: "Buku tulis: Rp5.000;  Pulpen: Rp4.000" },
+  { t: "aljabar", q: "12. Sederhanakan: \\(\\dfrac{x^2 - 16}{2x^2 + 7x - 4} : \\dfrac{x + 4}{2x - 1}\\).",
+    steps: ["Pembagian diubah menjadi perkalian dengan kebalikan pecahan kedua: \\(\\dfrac{x^2 - 16}{2x^2 + 7x - 4} \\times \\dfrac{2x - 1}{x + 4}\\).", "Faktorkan: \\(x^2 - 16 = (x - 4)(x + 4)\\) dan \\(2x^2 + 7x - 4 = (2x - 1)(x + 4)\\).", "Sederhanakan dengan mencoret \\((x + 4)\\) dan \\((2x - 1)\\): hasilnya \\(\\dfrac{x - 4}{x + 4}\\)."],
+    ans: "\\(\\dfrac{x - 4}{x + 4}\\)" },
   { t: "cerita", q: "13. Persediaan makanan di asrama cukup untuk 36 penghuni selama 20 hari. Setelah 5 hari, 6 penghuni pindah dan tidak kembali. Berapa hari lagi persediaan makanan itu akan bertahan?",
-    steps: ["Total persediaan makanan = 36 × 20 = 720 orang-hari.", "Makanan yang digunakan selama 5 hari = 36 × 5 = 180 orang-hari, sehingga tersisa 540.", "Penghuni yang tersisa berjumlah 30 orang: 540 ÷ 30 = 18 hari."],
+    steps: ["Total persediaan makanan \\(= 36 \\times 20 = 720\\) orang-hari.", "Makanan yang digunakan selama 5 hari \\(= 36 \\times 5 = 180\\) orang-hari, sehingga tersisa 540.", "Penghuni yang tersisa berjumlah 30 orang: \\(540 \\div 30 = 18\\) hari."],
     ans: "18 hari lagi" },
-  { t: "aljabar", q: "14. Sebuah foto berbentuk persegi panjang dengan panjang (3x + 5) cm dan lebar (2x − 1) cm. Kelilingnya paling besar 58 cm dan x > ½. Tentukan rentang nilai x dan ukuran maksimumnya.",
-    steps: ["Keliling = 2[(3x + 5) + (2x − 1)] = 10x + 8 ≤ 58.", "10x ≤ 50, sehingga x ≤ 5.", "Gabungkan dengan x > ½: ½ < x ≤ 5.", "Saat x = 5: panjang = 20 cm dan lebar = 9 cm."],
-    ans: "½ < x ≤ 5; ukuran maksimum 20 cm × 9 cm" },
+  { t: "aljabar", q: "14. Sebuah foto berbentuk persegi panjang dengan panjang \\((3x + 5)\\) cm dan lebar \\((2x - 1)\\) cm. Kelilingnya paling besar 58 cm dan \\(x \\gt \\tfrac{1}{2}\\). Tentukan rentang nilai x dan ukuran maksimumnya.",
+    steps: ["Keliling \\(= 2[(3x + 5) + (2x - 1)] = 10x + 8 \\le 58\\).", "\\(10x \\le 50\\), sehingga \\(x \\le 5\\).", "Gabungkan dengan \\(x \\gt \\tfrac{1}{2}\\): \\(\\tfrac{1}{2} \\lt x \\le 5\\).", "Saat \\(x = 5\\): panjang \\(= 20\\) cm dan lebar \\(= 9\\) cm."],
+    ans: "\\(\\tfrac{1}{2} \\lt x \\le 5\\);  ukuran maksimum \\(20 \\times 9\\) cm" },
   { t: "eksponen", q: "15. Jumlah bakteri menjadi dua kali lipat setiap 20 menit. Pada pukul 08.00 terdapat 50 bakteri. Berapa jumlah bakteri pada pukul 10.20 di hari yang sama?",
-    steps: ["Dari pukul 08.00 hingga 10.20 ada 140 menit.", "140 ÷ 20 = 7 kali pelipatan.", "50 × 2⁷ = 50 × 128 = 6.400."],
+    steps: ["Dari pukul 08.00 hingga 10.20 ada 140 menit.", "\\(140 \\div 20 = 7\\) kali pelipatan.", "\\(50 \\times 2^7 = 50 \\times 128 = 6.400\\)."],
     ans: "6.400 bakteri" }
 ];
 
 const hotsMC = [
-  { bab: "Bilangan Berpangkat", q: "1. Tanpa menghitung nilainya secara penuh, bandingkan 2⁵⁰ dan 5²⁰. Pernyataan yang benar adalah ....",
-    opts: ["2⁵⁰ lebih besar dari 5²⁰", "5²⁰ lebih besar dari 2⁵⁰", "Keduanya sama besar", "Tidak dapat ditentukan tanpa kalkulator"], ans: 0,
-    steps: ["Trik: samakan pangkatnya. 50 = 5 × 10, sehingga 2⁵⁰ = (2⁵)¹⁰ = 32¹⁰.", "20 = 2 × 10, sehingga 5²⁰ = (5²)¹⁰ = 25¹⁰.", "Keduanya kini berpangkat 10, jadi cukup bandingkan basisnya: 32 > 25, maka 32¹⁰ > 25¹⁰.", "Jadi 2⁵⁰ lebih besar — tanpa perlu kalkulator."] },
-  { bab: "Bilangan Berpangkat", q: "2. Empat siswa mengerjakan soal sifat pangkat berikut:\n(1) Ali: 5⁶ : 5² = 5³\n(2) Beni: 5⁶ : 5² = 5⁴\n(3) Cita: (2³)² = 2⁶\n(4) Dita: 2³ + 2⁴ = 2⁷\nSiswa yang jawabannya benar adalah ....",
+  { bab: "Bilangan Berpangkat", q: "1. Tanpa menghitung nilainya secara penuh, bandingkan \\(2^{50}\\) dan \\(5^{20}\\). Pernyataan yang benar adalah ....",
+    opts: ["\\(2^{50}\\) lebih besar dari \\(5^{20}\\)", "\\(5^{20}\\) lebih besar dari \\(2^{50}\\)", "Keduanya sama besar", "Tidak dapat ditentukan tanpa kalkulator"], ans: 0,
+    steps: ["Trik: samakan pangkatnya. \\(50 = 5 \\times 10\\), sehingga \\(2^{50} = (2^5)^{10} = 32^{10}\\).", "\\(20 = 2 \\times 10\\), sehingga \\(5^{20} = (5^2)^{10} = 25^{10}\\).", "Keduanya kini berpangkat 10, jadi cukup bandingkan basisnya: \\(32 \\gt 25\\), maka \\(32^{10} \\gt 25^{10}\\).", "Jadi \\(2^{50}\\) lebih besar \u2014 tanpa perlu kalkulator."] },
+  { bab: "Bilangan Berpangkat", q: "2. Empat siswa mengerjakan soal sifat pangkat berikut:\n(1) Ali: \\(5^6 : 5^2 = 5^3\\)\n(2) Beni: \\(5^6 : 5^2 = 5^4\\)\n(3) Cita: \\((2^3)^2 = 2^6\\)\n(4) Dita: \\(2^3 + 2^4 = 2^7\\)\nSiswa yang jawabannya benar adalah ....",
     opts: ["Beni dan Cita", "Ali dan Dita", "Beni dan Dita", "Cita dan Dita"], ans: 0,
-    steps: ["Pembagian dengan basis sama: pangkat DIKURANGKAN. 5⁶ : 5² = 5⁶⁻² = 5⁴, jadi Beni benar dan Ali salah.", "Pangkat dari pangkat: pangkat DIKALIKAN. (2³)² = 2³ˣ² = 2⁶, jadi Cita benar.", "Sifat pangkat TIDAK berlaku untuk penjumlahan: 2³ + 2⁴ = 8 + 16 = 24, sedangkan 2⁷ = 128. Dita salah.", "Kesimpulan: yang benar adalah Beni dan Cita. Kesalahan Dita adalah jebakan yang paling sering muncul."] },
-  { bab: "Bentuk Akar", q: "3. Tanpa kalkulator, urutan bilangan dari terkecil ke terbesar untuk 8, √65, dan 3√7 adalah ....",
-    opts: ["3√7, 8, √65", "8, 3√7, √65", "3√7, √65, 8", "8, √65, 3√7"], ans: 0,
-    steps: ["Ubah semua bilangan ke bentuk akar agar mudah dibandingkan: 8 = √64.", "3√7 = √(9 × 7) = √63. Ingat: a√b = √(a² × b).", "Sekarang bandingkan angka di dalam akar: √63, √64, √65 → 63 < 64 < 65.", "Jadi urutan dari terkecil: 3√7, lalu 8, lalu √65."] },
+    steps: ["Pembagian dengan basis sama: pangkat DIKURANGKAN. \\(5^6 : 5^2 = 5^{6-2} = 5^4\\), jadi Beni benar dan Ali salah.", "Pangkat dari pangkat: pangkat DIKALIKAN. \\((2^3)^2 = 2^{3 \\times 2} = 2^6\\), jadi Cita benar.", "Sifat pangkat TIDAK berlaku untuk penjumlahan: \\(2^3 + 2^4 = 8 + 16 = 24\\), sedangkan \\(2^7 = 128\\). Dita salah.", "Kesimpulan: yang benar adalah Beni dan Cita. Kesalahan Dita adalah jebakan yang paling sering muncul."] },
+  { bab: "Bentuk Akar", q: "3. Tanpa kalkulator, urutan bilangan dari terkecil ke terbesar untuk \\(8\\), \\(\\sqrt{65}\\), dan \\(3\\sqrt{7}\\) adalah ....",
+    opts: ["\\(3\\sqrt{7},\\ 8,\\ \\sqrt{65}\\)", "\\(8,\\ 3\\sqrt{7},\\ \\sqrt{65}\\)", "\\(3\\sqrt{7},\\ \\sqrt{65},\\ 8\\)", "\\(8,\\ \\sqrt{65},\\ 3\\sqrt{7}\\)"], ans: 0,
+    steps: ["Ubah semua bilangan ke bentuk akar agar mudah dibandingkan: \\(8 = \\sqrt{64}\\).", "\\(3\\sqrt{7} = \\sqrt{9 \\times 7} = \\sqrt{63}\\). Ingat: \\(a\\sqrt{b} = \\sqrt{a^2 \\times b}\\).", "Sekarang bandingkan angka di dalam akar: \\(\\sqrt{63}, \\sqrt{64}, \\sqrt{65}\\) dan \\(63 \\lt 64 \\lt 65\\).", "Jadi urutan dari terkecil: \\(3\\sqrt{7}\\), lalu 8, lalu \\(\\sqrt{65}\\)."] },
   { bab: "Teorema Pythagoras & Bentuk Akar", q: "4. Tangga sepanjang 6 m bersandar pada dinding, dengan kaki tangga berjarak 2 m dari dinding. Tinggi ujung tangga dari tanah adalah ....",
-    opts: ["4√2 m", "5√2 m", "√34 m", "3√3 m"], ans: 0,
-    steps: ["Tangga, dinding, dan tanah membentuk segitiga siku-siku: tangga adalah sisi miring (6 m).", "Tinggi dinding = √(6² − 2²) = √(36 − 4) = √32.", "Sederhanakan: √32 = √(16 × 2) = 4√2 ≈ 5,66 m.", "Analisis HOTS: jika kaki tangga digeser mendekat menjadi 1 m, tinggi menjadi √(36 − 1) = √35 ≈ 5,92 m — tangga NAIK. Makin tegak tangga berdiri, makin tinggi ujungnya."] },
+    opts: ["\\(4\\sqrt{2}\\) m", "\\(5\\sqrt{2}\\) m", "\\(\\sqrt{34}\\) m", "\\(3\\sqrt{3}\\) m"], ans: 0,
+    steps: ["Tangga, dinding, dan tanah membentuk segitiga siku-siku: tangga adalah sisi miring (6 m).", "Tinggi dinding \\(= \\sqrt{6^2 - 2^2} = \\sqrt{36 - 4} = \\sqrt{32}\\).", "Sederhanakan: \\(\\sqrt{32} = \\sqrt{16 \\times 2} = 4\\sqrt{2} \\approx 5{,}66\\) m.", "Analisis HOTS: jika kaki tangga digeser mendekat menjadi 1 m, tinggi menjadi \\(\\sqrt{36 - 1} = \\sqrt{35} \\approx 5{,}92\\) m \u2014 tangga NAIK. Makin tegak tangga berdiri, makin tinggi ujungnya."] },
   { bab: "Pola Bilangan", q: "5. Di kantin sekolah, meja persegi panjang digabung menjadi satu baris panjang. Pola kursinya: 1 meja dapat 6 kursi, 2 meja dapat 8 kursi, 3 meja dapat 10 kursi. Rumus banyak kursi untuk n meja adalah ....",
-    opts: ["2n + 4", "4n + 2", "6n", "2(n + 1)"], ans: 0,
-    steps: ["Perhatikan polanya: 6, 8, 10 — naik tetap 2 setiap meja ditambah. Pola naik tetap → bentuknya an × n + c dengan a = 2.", "Substitusi n = 1: 2(1) + c = 6, sehingga c = 4. Rumusnya 2n + 4.", "Uji dengan n = 2: 2(2) + 4 = 8 ✓ dan n = 3: 2(3) + 4 = 10 ✓.", "Perhatikan jebakan 4n + 2: benar untuk n = 1 (6), tetapi salah untuk n = 2 (10, seharusnya 8). Selalu uji pola pada n yang kedua!", "Info tambahan: agar dapat 40 kursi, 2n + 4 = 40 sehingga n = 18 meja."] },
+    opts: ["\\(2n + 4\\)", "\\(4n + 2\\)", "\\(6n\\)", "\\(2(n + 1)\\)"], ans: 0,
+    steps: ["Perhatikan polanya: 6, 8, 10 \u2014 naik tetap 2 setiap meja ditambah. Pola naik tetap \u2192 bentuknya \\(a \\times n + c\\) dengan \\(a = 2\\).", "Substitusi \\(n = 1\\): \\(2(1) + c = 6\\), sehingga \\(c = 4\\). Rumusnya \\(2n + 4\\).", "Uji dengan \\(n = 2\\): \\(2(2) + 4 = 8\\) \u2713 dan \\(n = 3\\): \\(2(3) + 4 = 10\\) \u2713.", "Perhatikan jebakan \\(4n + 2\\): benar untuk \\(n = 1\\) (6), tetapi salah untuk \\(n = 2\\) (10, seharusnya 8). Selalu uji pola pada n yang kedua!", "Info tambahan: agar dapat 40 kursi, \\(2n + 4 = 40\\) sehingga \\(n = 18\\) meja."] },
   { bab: "SPLDV (Sistem Persamaan Linear Dua Variabel)", q: "6. Di pusat perbelanjaan, Tante Ani membayar Rp19.000 untuk parkir 2 motor dan 3 mobil. Tante Bela membayar Rp11.000 untuk parkir 4 motor dan 1 mobil (lama parkir sama). Tarif parkir satu motor dan satu mobil adalah ....",
     opts: ["Rp1.400 dan Rp5.400", "Rp1.500 dan Rp5.000", "Rp2.000 dan Rp4.600", "Rp1.200 dan Rp5.600"], ans: 0,
-    steps: ["Misalkan tarif motor = m dan tarif mobil = M. Susun dua persamaan: 2m + 3M = 19.000 dan 4m + M = 11.000.", "Dari persamaan kedua: M = 11.000 − 4m (substitusi).", "Masukkan ke persamaan pertama: 2m + 3(11.000 − 4m) = 19.000 → 2m + 33.000 − 12m = 19.000.", "−10m = −14.000, sehingga m = 1.400. Maka M = 11.000 − 4(1.400) = 5.400.", "Periksa: 2(1.400) + 3(5.400) = 2.800 + 16.200 = 19.000 ✓ dan 4(1.400) + 5.400 = 11.000 ✓."] },
+    steps: ["Misalkan tarif motor \\(= m\\) dan tarif mobil \\(= M\\). Susun dua persamaan: \\(2m + 3M = 19.000\\) dan \\(4m + M = 11.000\\).", "Dari persamaan kedua: \\(M = 11.000 - 4m\\) (substitusi).", "Masukkan ke persamaan pertama: \\(2m + 3(11.000 - 4m) = 19.000\\) sehingga \\(2m + 33.000 - 12m = 19.000\\).", "\\(-10m = -14.000\\), sehingga \\(m = 1.400\\). Maka \\(M = 11.000 - 4(1.400) = 5.400\\).", "Periksa: \\(2(1.400) + 3(5.400) = 2.800 + 16.200 = 19.000\\) \u2713 dan \\(4(1.400) + 5.400 = 11.000\\) \u2713."] },
   { bab: "Teorema Pythagoras", q: "7. Perhatikan kelompok sisi segitiga berikut:\n(1) 6, 8, 10\n(2) 7, 24, 25\n(3) 5, 12, 14\n(4) 9, 12, 15\nKelompok yang PASTI membentuk segitiga siku-siku adalah ....",
     opts: ["(1), (2), dan (4)", "(1) dan (2) saja", "(1), (2), dan (3)", "(2), (3), dan (4)"], ans: 0,
-    steps: ["Syarat siku-siku: kuadrat sisi TERPANJANG = jumlah kuadrat dua sisi lainnya.", "(1) 6² + 8² = 36 + 64 = 100 = 10² ✓.", "(2) 7² + 24² = 49 + 576 = 625 = 25² ✓.", "(3) 5² + 12² = 25 + 144 = 169, sedangkan 14² = 196. 169 ≠ 196, jadi bukan siku-siku ✗.", "(4) 9² + 12² = 81 + 144 = 225 = 15² ✓.", "Jadi kelompok (1), (2), dan (4). Angka-angka ini disebut tripel Pythagoras."] },
+    steps: ["Syarat siku-siku: kuadrat sisi TERPANJANG = jumlah kuadrat dua sisi lainnya.", "(1) \\(6^2 + 8^2 = 36 + 64 = 100 = 10^2\\) \u2713.", "(2) \\(7^2 + 24^2 = 49 + 576 = 625 = 25^2\\) \u2713.", "(3) \\(5^2 + 12^2 = 25 + 144 = 169\\), sedangkan \\(14^2 = 196\\). Karena \\(169 \\neq 196\\), kelompok ini bukan siku-siku \u2717.", "(4) \\(9^2 + 12^2 = 81 + 144 = 225 = 15^2\\) \u2713.", "Jadi kelompok (1), (2), dan (4). Angka-angka ini disebut tripel Pythagoras."] },
   { bab: "Bilangan Berpangkat", q: "8. Jumlah bakteri menjadi dua kali lipat setiap 20 menit. Pukul 08.00 terdapat 50 bakteri. Untuk PERTAMA KALI jumlah bakteri melebihi 12.800 terjadi pada pukul ....",
     opts: ["Pukul 10.20", "Pukul 10.40", "Pukul 11.00", "Pukul 11.20"], ans: 2,
-    steps: ["Setiap 20 menit = 1 kali pelipatan, jadi setelah n pelipatan jumlahnya 50 × 2ⁿ.", "Tulis urutannya: 2⁷ = 128 → 50 × 128 = 6.400 (pukul 10.20, masih di bawah).", "2⁸ = 256 → 50 × 256 = 12.800 (pukul 10.40) — ini TEPAT 12.800, belum MELEBIHI.", "2⁹ = 512 → 50 × 512 = 25.600 (pukul 11.00) — baru melebihi 12.800.", "Jawabannya pukul 11.00. Kata kunci \"melebihi\" membuat 10.40 menjadi jebakan."] },
-  { bab: "Notasi Ilmiah (Bentuk Baku)", q: "9. Tiga galaksi berjarak: P = 1,5 × 10⁸ km, Q = 2,25 × 10⁸ km, R = 7,5 × 10⁷ km. Kecepatan cahaya 3 × 10⁵ km/detik. Pernyataan yang benar tentang waktu tempuh cahaya adalah ....",
+    steps: ["Setiap 20 menit = 1 kali pelipatan, jadi setelah \\(n\\) pelipatan jumlahnya \\(50 \\times 2^n\\).", "Tulis urutannya: \\(2^7 = 128\\) sehingga \\(50 \\times 128 = 6.400\\) (pukul 10.20, masih di bawah).", "\\(2^8 = 256\\) sehingga \\(50 \\times 256 = 12.800\\) (pukul 10.40) \u2014 ini TEPAT 12.800, belum MELEBIHI.", "\\(2^9 = 512\\) sehingga \\(50 \\times 512 = 25.600\\) (pukul 11.00) \u2014 baru melebihi 12.800.", "Jawabannya pukul 11.00. Kata kunci \"melebihi\" membuat 10.40 menjadi jebakan."] },
+  { bab: "Notasi Ilmiah (Bentuk Baku)", q: "9. Tiga galaksi berjarak: \\(P = 1{,}5 \\times 10^8\\) km, \\(Q = 2{,}25 \\times 10^8\\) km, \\(R = 7{,}5 \\times 10^7\\) km. Kecepatan cahaya \\(3 \\times 10^5\\) km/detik. Pernyataan yang benar tentang waktu tempuh cahaya adalah ....",
     opts: ["Galaksi Q paling lama: 750 detik", "Galaksi R paling lama: 250 detik", "Galaksi P lebih lama dari galaksi Q", "Semua waktu tempuhnya sama"], ans: 0,
-    steps: ["Rumus: waktu = jarak ÷ kecepatan. Saat membagi notasi ilmiah, bagi angkanya dan kurangkan pangkatnya.", "P: (1,5 × 10⁸) ÷ (3 × 10⁵) = 0,5 × 10³ = 500 detik.", "Q: (2,25 × 10⁸) ÷ (3 × 10⁵) = 0,75 × 10³ = 750 detik.", "R: (7,5 × 10⁷) ÷ (3 × 10⁵) = 2,5 × 10² = 250 detik.", "Urutan waktu: R (250) < P (500) < Q (750). Jadi galaksi Q paling lama, 750 detik."] },
+    steps: ["Rumus: waktu \\(=\\) jarak \\(\\div\\) kecepatan. Saat membagi notasi ilmiah, bagi angkanya dan kurangkan pangkatnya.", "P: \\((1{,}5 \\times 10^8) \\div (3 \\times 10^5) = 0{,}5 \\times 10^3 = 500\\) detik.", "Q: \\((2{,}25 \\times 10^8) \\div (3 \\times 10^5) = 0{,}75 \\times 10^3 = 750\\) detik.", "R: \\((7{,}5 \\times 10^7) \\div (3 \\times 10^5) = 2{,}5 \\times 10^2 = 250\\) detik.", "Urutan waktu: R (250), lalu P (500), lalu Q (750). Jadi galaksi Q paling lama, 750 detik."] },
   { bab: "Aljabar & SPLDV", q: "10. Umur ayah tiga kali umur anaknya dan selisih umur mereka 28 tahun. Setelah k tahun, umur ayah akan tepat dua kali umur anaknya. Nilai k adalah ....",
     opts: ["7 tahun", "10 tahun", "14 tahun", "28 tahun"], ans: 2,
-    steps: ["Misalkan umur anak = y dan ayah = 3y. Selisih: 3y − y = 28 → y = 14, ayah = 42.", "Setelah k tahun: (42 + k) = 2 × (14 + k).", "42 + k = 28 + 2k → 42 − 28 = 2k − k → k = 14.", "Periksa: 14 tahun lagi ayah 56 dan anak 28; 56 = 2 × 28 ✓. Perhatikan rasio umur terus mengecil (3× → 2×) seiring waktu — itulah ciri soal umur."] }
+    steps: ["Misalkan umur anak \\(= y\\) dan ayah \\(= 3y\\). Selisih: \\(3y - y = 28\\) sehingga \\(y = 14\\), ayah \\(= 42\\).", "Setelah \\(k\\) tahun: \\(42 + k = 2(14 + k)\\).", "\\(42 + k = 28 + 2k\\) sehingga \\(k = 14\\).", "Periksa: 14 tahun lagi ayah 56 dan anak 28; \\(56 = 2 \\times 28\\) \u2713. Perhatikan rasio umur terus mengecil (3\u00D7 \u2192 2\u00D7) seiring waktu \u2014 itulah ciri soal umur."] }
 ];
 
 const hotsEssay = [
-  { bab: "SPLDV & Aljabar", q: "1. Lomba matematika berisi 40 soal: jawaban benar bernilai +4, salah −2, dan tidak dijawab −1.\na) Siswa A menjawab SEMUA soal dan mendapat skor 106. Berapa banyak jawaban benar dan salahnya?\nb) Jika sistem penilaian diubah menjadi \"tidak dijawab bernilai 0 (tanpa penalti)\" dengan jawaban siswa A sama, berapa skor barunya? Jelaskan mengapa skornya naik.",
-    steps: ["a) Misalkan benar = b dan salah = s. Karena semua soal dijawab: b + s = 40.", "Skor: 4b − 2s = 106. Substitusi s = 40 − b: 4b − 2(40 − b) = 106.", "4b − 80 + 2b = 106 → 6b = 186 → b = 31, sehingga s = 9.", "Periksa: 4(31) − 2(9) = 124 − 18 = 106 ✓ dengan 31 + 9 = 40 ✓.", "b) Dengan sistem baru: skor = 4(31) + 0(9) + 0(0) = 124. Skor naik 18 karena penalti salah (2 × 9 = 18) hilang.", "Kesimpulan HOTS: penalti dibuat supaya menebak gegabah menjadi tidak menguntungkan. Dengan penalti −2, menebak hanya menguntungkan jika peluang benar cukup besar (sekitar lebih dari 1/3)."] },
+  { bab: "SPLDV & Aljabar", q: "1. Lomba matematika berisi 40 soal: jawaban benar bernilai +4, salah \u22122, dan tidak dijawab \u22121.\na) Siswa A menjawab SEMUA soal dan mendapat skor 106. Berapa banyak jawaban benar dan salahnya?\nb) Jika sistem penilaian diubah menjadi \"tidak dijawab bernilai 0 (tanpa penalti)\" dengan jawaban siswa A sama, berapa skor barunya? Jelaskan mengapa skornya naik.",
+    steps: ["a) Misalkan benar \\(= b\\) dan salah \\(= s\\). Karena semua soal dijawab: \\(b + s = 40\\).", "Skor: \\(4b - 2s = 106\\). Substitusi \\(s = 40 - b\\): \\(4b - 2(40 - b) = 106\\).", "\\(4b - 80 + 2b = 106\\) sehingga \\(6b = 186\\), diperoleh \\(b = 31\\) dan \\(s = 9\\).", "Periksa: \\(4(31) - 2(9) = 124 - 18 = 106\\) \u2713 dengan \\(31 + 9 = 40\\) \u2713.", "b) Dengan sistem baru: skor \\(= 4(31) + 0(9) + 0(0) = 124\\). Skor naik 18 karena penalti salah \\((2 \\times 9 = 18)\\) hilang.", "Kesimpulan HOTS: penalti dibuat supaya menebak gegabah menjadi tidak menguntungkan. Dengan penalti \u22122, menebak hanya menguntungkan jika peluang benar cukup besar (sekitar lebih dari \\(\\tfrac{1}{3}\\))."] },
   { bab: "Bilangan Berpangkat (penerapan)", q: "2. Sebanyak 160 mg obat di dalam tubuh meluruh menjadi setengahnya setiap 1 jam (paruh waktu).\na) Tuliskan rumus banyak obat yang tersisa setelah t jam.\nb) Berapa mg obat yang tersisa setelah 5 jam?\nc) Untuk pertama kalinya sisa obat KURANG DARI 5 mg terjadi setelah berapa jam? Jelaskan.",
-    steps: ["a) Meluruh setengah = dikalikan 1/2 setiap jam, jadi sisa = 160 × (1/2)^t = 160 × 2^(−t). Ini kebalikan dari pertumbuhan bakteri (tapi pola pangkatnya sama).", "b) Setelah 5 jam: 160 × 2^(−5) = 160/32 = 5 mg.", "c) Pada t = 5 sisa obat TEPAT 5 mg (belum kurang dari 5). Pada t = 6: 160/64 = 2,5 mg < 5 mg.", "Jadi pertama kali kurang dari 5 mg adalah setelah 6 jam. Seperti di soal bakteri, kata \"kurang dari\" membuat nilai tepat pada batas menjadi jebakan."] }
+    steps: ["a) Meluruh setengah = dikalikan \\(\\tfrac{1}{2}\\) setiap jam, jadi sisa \\(= 160 \\times \\left(\\tfrac{1}{2}\\right)^t = 160 \\times 2^{-t}\\). Ini kebalikan dari pertumbuhan bakteri (tapi pola pangkatnya sama).", "b) Setelah 5 jam: \\(160 \\times 2^{-5} = \\dfrac{160}{32} = 5\\) mg.", "c) Pada \\(t = 5\\) sisa obat TEPAT 5 mg (belum kurang dari 5). Pada \\(t = 6\\): \\(\\dfrac{160}{64} = 2{,}5\\) mg, sudah kurang dari 5 mg.", "Jadi pertama kali kurang dari 5 mg adalah setelah 6 jam. Seperti di soal bakteri, kata \"kurang dari\" membuat nilai tepat pada batas menjadi jebakan."] }
 ];
-
 
 let mtkFilter = "all";
 const mtkAnswered = {};
@@ -916,6 +936,7 @@ function renderMtk() {
     list.appendChild(card);
   });
   if (idxs.length === 0) list.innerHTML = `<div class="empty">Belum ada soal untuk topik ini.</div>`;
+  typesetMath(list);
 }
 
 function updateMtkScore() {
@@ -969,6 +990,7 @@ function renderEssays() {
       </div>`;
     list.appendChild(card);
   });
+  typesetMath(list);
 }
 
 document.getElementById("essay-list").addEventListener("click", e => {
@@ -1022,6 +1044,7 @@ function renderHots() {
       </div>`;
     list.appendChild(card);
   });
+  typesetMath(list);
 }
 
 function updateHotsScore() {
